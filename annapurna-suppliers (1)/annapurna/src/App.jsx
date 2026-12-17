@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
+import {
+  Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
+  MessageCircle, Eye, Plus, Minus, X, Share2, Play, ChevronRight, ArrowUp
+} from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
 
 const GRID_VARIANTS = {
@@ -12,14 +16,11 @@ const CARD_VARIANTS = {
   show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: 'easeOut' } }
 };
 
-const FLOAT_ITEMS = [
-  { icon: '🥤', top: '12%', left: '54%', size: 34, dur: 5.2, delay: 0, depth: 18, mob: false },
-  { icon: '🍪', top: '68%', left: '50%', size: 30, dur: 6.1, delay: 0.6, depth: 14, mob: false },
-  { icon: '🍫', top: '20%', left: '88%', size: 32, dur: 5.8, delay: 1.1, depth: 22, mob: false },
-  { icon: '🧃', top: '72%', left: '85%', size: 32, dur: 6.6, delay: 0.4, depth: 16, mob: true },
-  { icon: '🍟', top: '14%', left: '72%', size: 30, dur: 5.5, delay: 1.5, depth: 20, mob: true },
-  { icon: '🥨', top: '46%', left: '92%', size: 28, dur: 6.4, delay: 0.9, depth: 12, mob: true }
-];
+const getWeight = p => {
+  if (p.weight) return p.weight;
+  const m = p.name.match(/(\d+(?:\.\d+)?\s*(?:kg|g|ml|L)|Pack of \d+|x\d+)/i);
+  return m ? m[1] : '';
+};
 
 function PageLoader({ show }) {
   return <AnimatePresence>
@@ -46,42 +47,57 @@ function Logo({ variant = 'dark' }) {
 }
 
 /* Consistent 1.75px stroke iconography */
-function SearchIcon() { return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg> }
+function SearchIcon() { return <Search size={18} strokeWidth={2} aria-hidden="true" /> }
 
 function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366" /><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.7 24l3.9-1a8.4 8.4 0 1 0 4.4-15.5zm4.6 11.7c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.1.1.3 0 .5-.1.1-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="#fff" /></svg> }
 
-function CartIcon({ size = 22 }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg> }
+function CartIcon({ size = 22 }) { return <ShoppingCart size={size} strokeWidth={2} aria-hidden="true" /> }
 
-function HeartIcon({ filled }) { return <svg width="18" height="18" viewBox="0 0 24 24" fill={filled ? '#64141a' : 'none'} stroke={filled ? '#64141a' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg> }
+function HeartIcon({ filled }) { return <Heart size={18} strokeWidth={2} fill={filled ? '#D6314A' : 'none'} stroke={filled ? '#D6314A' : 'currentColor'} aria-hidden="true" /> }
 
-function MenuIcon() { return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg> }
+function MenuIcon() { return <Menu size={22} strokeWidth={2} aria-hidden="true" /> }
 
-function CheckIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg> }
+function CheckIcon() { return <Check size={16} strokeWidth={2.2} aria-hidden="true" /> }
 
-function TruckIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg> }
+function TruckIcon() { return <Truck size={16} strokeWidth={2} aria-hidden="true" /> }
 
-function ShieldIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg> }
+function ShieldIcon() { return <Shield size={16} strokeWidth={2} aria-hidden="true" /> }
 
-/* Reusable product card with discount/new badges, rating, wishlist toggle, and clickable card */
-function Card({ p, onAdd, onWish, wish = [] }) {
+/* Reusable product card with uniform image box, quick view on hover, and inline stepper */
+function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemove }) {
   const wished = wish.includes(p.id);
+  const qty = cart[p.id] || 0;
   const disc = p.old > p.price ? Math.round(((p.old - p.price) / p.old) * 100) : 0;
-  const rating = (4.5 + (p.pop % 5) * 0.1).toFixed(1);
-  return <motion.article className="card" variants={CARD_VARIANTS} whileHover={{ y: -4 }} transition={{ duration: 0.2 }} onClick={() => go('product-' + p.id)}>
+  const weight = getWeight(p);
+  return <motion.article className="card" variants={CARD_VARIANTS} whileHover={{ y: -3 }} transition={{ duration: 0.2 }} onClick={() => go('product-' + p.id)}>
     {(disc > 0 || p.isNew === 1) && <div className="card-badges">
       {disc > 0 && <span className="off">-{disc}%</span>}
       {p.isNew === 1 && <span className="badge-new">New</span>}
     </div>}
     <motion.button type="button" className="wish" whileTap={{ scale: 0.85 }} animate={{ scale: wished ? [1, 1.28, 1] : 1 }} transition={{ duration: 0.25 }} onClick={e => { e.stopPropagation(); onWish(p.id); }} aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`} aria-pressed={wished}><HeartIcon filled={wished} /></motion.button>
-    <a href={'#product-' + p.id} className="img" aria-label={p.name} onClick={e => e.stopPropagation()}><img src={p.img} alt={p.name} loading="lazy" /></a>
+    <div className="img">
+      <img src={p.img} alt={p.name} loading="lazy" />
+      {onView && <button type="button" className="qv-btn" onClick={e => { e.stopPropagation(); onView(p); }}><Eye size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Quick view</button>}
+    </div>
     <div className="b">
-      <div className="card-rating" aria-label={`Rated ${rating} out of 5`}><span className="star" aria-hidden="true">★</span><span>{rating}</span></div>
+      <span className="card-cat">{p.brand} · {catName(p.cat)}</span>
       <h3><a href={'#product-' + p.id} onClick={e => e.stopPropagation()}>{p.name}</a></h3>
+      {weight && <span className="card-weight">{weight}</span>}
       <div className="card-price">
         <span className="price">{rs(p.price)}</span>
-        {p.old > 0 && <span className="old">{rs(p.old)}</span>}
+        {p.old > p.price && <span className="old">{rs(p.old)}</span>}
       </div>
-      <div className="acts"><motion.button type="button" className="btn sm" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={e => { e.stopPropagation(); onAdd(p.id); }}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button></div>
+      <div className="acts" onClick={e => e.stopPropagation()}>
+        {qty > 0 && onSetQty && onRemove ? (
+          <div className="card-stepper" aria-label={`Quantity for ${p.name}`}>
+            <button type="button" onClick={() => qty <= 1 ? onRemove(p.id) : onSetQty(p.id, qty - 1)} aria-label="Decrease quantity"><Minus size={14} /></button>
+            <span>{qty}</span>
+            <button type="button" onClick={() => onSetQty(p.id, qty + 1)} aria-label="Increase quantity"><Plus size={14} /></button>
+          </div>
+        ) : (
+          <motion.button type="button" className="btn sm" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+        )}
+      </div>
     </div>
   </motion.article>
 }
@@ -121,15 +137,6 @@ function Slider() {
           </div>
         </div>;
       })}
-    </div>
-    <div className="hero-float-layer" aria-hidden="true">
-      {FLOAT_ITEMS.map((item, idx) => (
-        <div key={idx} className={'hero-float-item' + (item.mob ? ' hide-mob' : '')} style={{ top: item.top, left: item.left, fontSize: item.size, transform: `translate3d(${mouse.x * item.depth}px, ${mouse.y * item.depth}px, 0)`, transition: 'transform 0.25s ease-out' }}>
-          <motion.span style={{ display: 'inline-block' }} animate={reduceMotion ? undefined : { y: [-8, 8, -8], rotate: [-6, 6, -6] }} transition={{ duration: item.dur, delay: item.delay, repeat: Infinity, ease: 'easeInOut' }}>
-            {item.icon}
-          </motion.span>
-        </div>
-      ))}
     </div>
     <button type="button" className="arr" style={{ left: 14 }} onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide">‹</button>
     <button type="button" className="arr" style={{ right: 14 }} onClick={() => setI((i + 1) % SLIDES.length)} aria-label="Next slide">›</button>
@@ -172,54 +179,6 @@ function TrustStrip() {
     <div className="trust-item"><div className="trust-icon"><ShieldIcon /></div><span><strong>Fair Transparent Prices</strong><small>Direct supplier rates</small></span></div>
     <div className="trust-item"><div className="trust-icon"><WhatsAppIcon size={20} /></div><span><strong>Instant WhatsApp Order</strong><small>+977 980-1032139</small></span></div>
   </div>;
-}
-
-/* Combo Offer Banner with live countdown timer */
-function ComboBanner() {
-  const [secLeft, setSecLeft] = useState(5 * 3600 + 42 * 60 + 18);
-  useEffect(() => {
-    const t = setInterval(() => setSecLeft(s => (s > 0 ? s - 1 : 5 * 3600 + 42 * 60 + 18)), 1000);
-    return () => clearInterval(t);
-  }, []);
-  const h = String(Math.floor(secLeft / 3600)).padStart(2, '0');
-  const m = String(Math.floor((secLeft % 3600) / 60)).padStart(2, '0');
-  const s = String(secLeft % 60).padStart(2, '0');
-  return <RevealSection aria-label="Weekend combo offer">
-    <div className="combo-banner">
-      <div className="combo-copy">
-        <span className="combo-tag">Limited Time Combo</span>
-        <h2>Weekend Snack &amp; Drink Bundle — Save up to 15%</h2>
-        <p>Mix your favorite chips, cold drinks, and biscuits for family nights or store restocks across Kathmandu Valley.</p>
-      </div>
-      <div className="combo-right">
-        <div className="countdown" aria-label="Offer countdown timer">
-          <div className="cd-box"><strong>{h}</strong><small>Hrs</small></div>
-          <div className="cd-box"><strong>{m}</strong><small>Min</small></div>
-          <div className="cd-box"><strong>{s}</strong><small>Sec</small></div>
-        </div>
-        <motion.a href="#products" className="btn btn-marigold" whileTap={{ scale: 0.97 }}>Shop Combo Deals →</motion.a>
-      </div>
-    </div>
-  </RevealSection>;
-}
-
-/* Customer reviews section */
-function ReviewsSection() {
-  const reviews = [
-    { name: 'Suman Shrestha', loc: 'Patan, Lalitpur', text: 'Ordered 4 cartons of cold drinks and snacks on WhatsApp. Delivered to our shop within two hours at great wholesale rates.' },
-    { name: 'Priya Adhikari', loc: 'Baneshwor, Kathmandu', text: 'Super easy to build our weekly grocery cart and send it on WhatsApp. Everything arrives fresh and well packed.' },
-    { name: 'Bikash Tamang', loc: 'Bouddha, Kathmandu', text: 'Honest pricing and reliable stock for our mini-mart. Annapurna Suppliers is our go-to distributor in the valley.' }
-  ];
-  return <RevealSection aria-label="Customer reviews">
-    <div className="hd"><h2>What Our Customers Say</h2></div>
-    <div className="reviews-grid">
-      {reviews.map(r => <article className="review-card" key={r.name}>
-        <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>“{r.text}”</p>
-        <div className="review-author"><strong>{r.name}</strong><span>{r.loc}</span></div>
-      </article>)}
-    </div>
-  </RevealSection>;
 }
 
 /* Bulk rates WhatsApp call-to-action */
@@ -323,9 +282,9 @@ function DeliveryVideoSection() {
         <h2>Watch How We Deliver</h2>
         <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight to your home or retail shop.</p>
         <ul className="delivery-points">
-          <li>✓ Same-day dispatch inside Ring Road</li>
-          <li>✓ Care-packed snacks, bottles &amp; groceries</li>
-          <li>✓ Instant WhatsApp confirmation</li>
+          <li><CheckIcon /> Same-day dispatch inside Ring Road</li>
+          <li><CheckIcon /> Care-packed snacks, bottles &amp; groceries</li>
+          <li><CheckIcon /> Instant WhatsApp confirmation</li>
         </ul>
       </div>
       <div className="delivery-player">
@@ -335,7 +294,7 @@ function DeliveryVideoSection() {
           <>
             <video ref={vidRef} src={near ? '/videos/ad-2.mp4' : undefined} poster="/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg" muted loop playsInline preload="metadata" controls={playing} />
             {!playing && <button type="button" className="play-overlay" onClick={startVideo} aria-label="Play delivery video">
-              <span className="play-circle" aria-hidden="true">▶</span>
+              <span className="play-circle" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
               <strong>Watch Delivery Story</strong>
             </button>}
           </>
@@ -353,12 +312,10 @@ function Home(pr) {
     <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
-      <ComboBanner />
       <RevealSection><PromoSlider /></RevealSection>
       <RevealSection><div className="hd"><h2>Snacks &amp; Treats</h2><a href="#products-snacks">View All Snacks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{snacks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><div className="hd"><h2>Cold Drinks &amp; Beverages</h2><a href="#products-cold-drinks">View All Cold Drinks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <DeliveryVideoSection />
-      <ReviewsSection />
       <BulkCta />
     </div></>
 }
@@ -471,6 +428,24 @@ function Wishlist({ wish, ...pr }) {
   </div>;
 }
 
+function SearchBox({ hq, setHq, onSearch, onPick, className = '' }) {
+  const [open, setOpen] = useState(false);
+  const q = hq.trim().toLowerCase();
+  const matches = q ? P.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 6) : [];
+  return <div className={'srch-wrap ' + className}>
+    <form className="srch" onSubmit={e => { setOpen(false); onSearch(e); }} role="search">
+      <input value={hq} onChange={e => { setHq(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 180)} placeholder="Search snacks, drinks, groceries..." aria-label="Search store" />
+      <button type="submit" aria-label="Search"><SearchIcon /></button>
+    </form>
+    {open && matches.length > 0 && <div className="srch-drop" role="listbox" aria-label="Search suggestions">
+      {matches.map(m => <a key={m.id} href={'#product-' + m.id} className="srch-item" onMouseDown={e => { e.preventDefault(); setOpen(false); onPick(m); }}>
+        <img src={m.img} alt={m.name} />
+        <div className="srch-item-info"><strong>{m.name}</strong><span>{rs(m.price)}</span></div>
+      </a>)}
+    </div>}
+  </div>;
+}
+
 function App() {
   const [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const [cart, setCart] = useState(() => load('ann-cart', {}));
@@ -478,8 +453,9 @@ function App() {
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
   const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(false), [qv, setQv] = useState(null), [toast, setToast] = useState('');
+  const [menu, setMenu] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1), [toast, setToast] = useState('');
   const [hq, setHq] = useState('');
+  const openQv = p => { setQvQty(1); setQv(p); };
   useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
   useEffect(() => { const onS = () => setScrolled(window.scrollY > 8); addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
@@ -496,8 +472,9 @@ function App() {
   const remove = id => setCart(c => { const d = { ...c }; delete d[id]; return d });
   const toggleW = id => setWish(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
-  const pageProps = { onAdd: add, onView: setQv, onWish: toggleW, wish };
+  const pageProps = { onAdd: add, onView: openQv, onWish: toggleW, wish, cart, onSetQty: setQty, onRemove: remove };
   const search = e => { e.preventDefault(); setF({ q: hq, cat: '', brand: '', max: 1050, sort: 'popular' }); go('products'); setMenu(false) };
+  const pickSearch = m => { setHq(''); setMenu(false); go('product-' + m.id); };
   const navLinks = [
     ['All Products', 'products'],
     ['Snacks', 'products-snacks'],
@@ -530,15 +507,15 @@ function App() {
       <div className="wrap top-bar">
         <button type="button" className="ib mob" onClick={() => setMenu(true)} aria-label="Open menu"><MenuIcon /></button>
         <Logo />
-        <form className="srch d" onSubmit={search} role="search">
-          <input value={hq} onChange={e => setHq(e.target.value)} placeholder="Search snacks, drinks, groceries..." aria-label="Search store" />
-          <button type="submit" aria-label="Search"><SearchIcon /></button>
-        </form>
+        <SearchBox hq={hq} setHq={setHq} onSearch={search} onPick={pickSearch} className="d" />
         <div className="hdr-right">
           <motion.a whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates." target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
           <a href="#wishlist" className="ib cart-btn" aria-label={`Wishlist (${wish.length} saved)`}><HeartIcon filled={wish.length > 0} />{wish.length > 0 && <span className="badge badge-wish">{wish.length}</span>}</a>
           <a href="#cart" className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <motion.span key={count} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{count}</motion.span>}</a>
         </div>
+      </div>
+      <div className="mob-search">
+        <SearchBox hq={hq} setHq={setHq} onSearch={search} onPick={pickSearch} />
       </div>
       <div className="subnav-wrap d">
         <div className="wrap subnav">
@@ -568,9 +545,10 @@ function App() {
     {qv && <div className="modal" role="dialog" aria-modal="true" aria-label={qv.name} onClick={() => setQv(null)}><div className="mbox" onClick={e => e.stopPropagation()}>
       <div className="img"><img src={qv.img} alt={qv.name} /></div>
       <div className="mbox-body"><span className="card-cat">{catName(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
-        <div className="det-price"><span className="price">{rs(qv.price)}</span></div>
+        <div className="det-price"><span className="price">{rs(qv.price)}</span>{qv.old > qv.price && <span className="old">{rs(qv.old)}</span>}</div>
         <p className="mbox-desc">Fresh {qv.name.toLowerCase()} from {qv.brand}, ready for retail and bulk order.</p>
-        <div className="mbox-acts"><button type="button" className="btn" disabled={!qv.stock} onClick={() => { add(qv.id); setQv(null) }}>{qv.stock ? 'Add to Cart' : 'Sold out'}</button><a className="btn alt" href={'#product-' + qv.id} onClick={() => setQv(null)}>Details</a><button type="button" className="btn alt" onClick={() => setQv(null)}>Close</button></div></div></div></div>}
+        <div style={{ margin: '10px 0 14px' }}><Qty v={qvQty} set={setQvQty} /></div>
+        <div className="mbox-acts"><button type="button" className="btn" disabled={!qv.stock} onClick={() => { add(qv.id, qvQty); setQv(null) }}>{qv.stock ? 'Add to cart' : 'Sold out'}</button><a className="btn alt" href={'#product-' + qv.id} onClick={() => setQv(null)}>View full details</a><button type="button" className="btn ghost" onClick={() => setQv(null)} aria-label="Close"><X size={18} /></button></div></div></div></div>}
     <AnimatePresence>
       {toast && <motion.div className="toast" role="status" aria-live="polite" initial={{ opacity: 0, y: 16, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.95 }} transition={{ duration: 0.2 }}>{toast}</motion.div>}
     </AnimatePresence>
