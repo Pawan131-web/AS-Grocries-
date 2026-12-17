@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
-  MessageCircle, Eye, Plus, Minus, X, Share2, Play, ChevronLeft, ChevronRight, ArrowUp
+  MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp
 } from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
 
@@ -265,112 +265,106 @@ function BulkCta() {
   </RevealSection>;
 }
 
-/* Hook: show poster image only on mobile or when Data Saver is enabled */
-function usePosterOnly() {
-  const [posterOnly, setPosterOnly] = useState(() => {
-    const saveData = typeof navigator !== 'undefined' && navigator.connection && navigator.connection.saveData;
-    const isMob = typeof window !== 'undefined' && window.innerWidth <= 768;
-    return Boolean(saveData || isMob);
-  });
+/* Hook: show poster image only when mobile Data Saver is active */
+function useDataSaver() {
+  const [saveData, setSaveData] = useState(() => Boolean(typeof navigator !== 'undefined' && navigator.connection && navigator.connection.saveData));
   useEffect(() => {
-    const check = () => {
-      const saveData = navigator.connection && navigator.connection.saveData;
-      setPosterOnly(Boolean(saveData || window.innerWidth <= 768));
-    };
-    addEventListener('resize', check);
-    return () => removeEventListener('resize', check);
+    const conn = navigator.connection;
+    if (!conn || !conn.addEventListener) return;
+    const onC = () => setSaveData(Boolean(conn.saveData));
+    conn.addEventListener('change', onC);
+    return () => conn.removeEventListener('change', onC);
   }, []);
-  return posterOnly;
+  return saveData;
 }
 
-/* Video 1: Rounded featured video section right after TrustStrip */
-function FeatureVideoSection() {
-  const wrapRef = useRef(null);
+/* Shared fully-visible video player (object-fit: contain, lazy load, pause offscreen) */
+function VideoPlayer({ mp4, webm, poster, alt }) {
+  const boxRef = useRef(null);
   const vidRef = useRef(null);
   const [near, setNear] = useState(false);
-  const posterOnly = usePosterOnly();
+  const [playing, setPlaying] = useState(false);
+  const saveData = useDataSaver();
 
   useEffect(() => {
-    if (posterOnly || !wrapRef.current) return;
+    if (saveData || !boxRef.current) return;
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setNear(true);
       const v = vidRef.current;
       if (!v) return;
-      if (entry.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    }, { rootMargin: '150px', threshold: 0.15 });
-    io.observe(wrapRef.current);
+      if (entry.isIntersecting) {
+        v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      } else {
+        v.pause();
+        setPlaying(false);
+      }
+    }, { rootMargin: '150px', threshold: 0.2 });
+    io.observe(boxRef.current);
     return () => io.disconnect();
-  }, [posterOnly]);
+  }, [saveData]);
 
-  return <RevealSection aria-label="Featured store showcase">
-    <div className="video-feature" ref={wrapRef}>
-      {posterOnly ? (
-        <img src="/Image/annapurna-banner.jpg" alt="Annapurna Suppliers fresh snacks and drinks" className="video-feature-media" loading="lazy" />
-      ) : (
-        <video ref={vidRef} className="video-feature-media" src={near ? '/videos/ad-1.mp4' : undefined} poster="/Image/annapurna-banner.jpg" muted loop playsInline preload="metadata" />
-      )}
-      <div className="video-feature-overlay" aria-hidden="true" />
-      <div className="video-feature-content">
-        <h2>Fresh Stock, Delivered Across Kathmandu</h2>
-        <p>From crispy snacks to chilled beverages, order in seconds and get doorstep delivery straight from our counter.</p>
-        <motion.a href="#products" className="btn btn-marigold" whileTap={{ scale: 0.97 }}>Explore Store →</motion.a>
+  const toggle = () => {
+    const v = vidRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().then(() => setPlaying(true)).catch(() => {});
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
+
+  return <div className="video-box" ref={boxRef}>
+    {saveData ? (
+      <img src={poster} alt={alt} loading="lazy" />
+    ) : (
+      <>
+        <video ref={vidRef} poster={poster} muted loop playsInline preload="metadata">
+          {near && webm && <source src={webm} type="video/webm" />}
+          {near && mp4 && <source src={mp4} type="video/mp4" />}
+        </video>
+        <button type="button" className="video-toggle" onClick={toggle} aria-label={playing ? 'Pause video' : 'Play video'}>
+          {playing ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}
+        </button>
+      </>
+    )}
+  </div>;
+}
+
+/* Video 1: Fresh from our warehouse / How we deliver (after category row) */
+function FeatureVideoSection() {
+  return <RevealSection aria-label="Fresh from our warehouse">
+    <div className="video-split">
+      <VideoPlayer mp4="/videos/ad-1-opt.mp4" webm="/videos/ad-1-opt.webm" poster="/videos/ad-1-poster.jpg" alt="Annapurna Suppliers fresh stock showcase" />
+      <div className="delivery-copy">
+        <h2>Fresh From Our Warehouse</h2>
+        <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight from our counter.</p>
+        <ul className="delivery-points" style={{ marginBottom: 20 }}>
+          <li><CheckIcon /> Verified daily stock from top brands</li>
+          <li><CheckIcon /> Same-day delivery across Kathmandu Valley</li>
+          <li><CheckIcon /> Order in seconds via WhatsApp</li>
+        </ul>
+        <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products</motion.a>
       </div>
     </div>
   </RevealSection>;
 }
 
-/* Video 2: Watch how we deliver section with click-to-play overlay */
-function DeliveryVideoSection() {
-  const wrapRef = useRef(null);
-  const vidRef = useRef(null);
-  const [near, setNear] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const posterOnly = usePosterOnly();
-
-  useEffect(() => {
-    if (posterOnly || !wrapRef.current) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setNear(true);
-      else if (vidRef.current && !vidRef.current.paused) {
-        vidRef.current.pause();
-        setPlaying(false);
-      }
-    }, { rootMargin: '150px', threshold: 0.1 });
-    io.observe(wrapRef.current);
-    return () => io.disconnect();
-  }, [posterOnly]);
-
-  const startVideo = () => {
-    setNear(true);
-    setPlaying(true);
-    setTimeout(() => { if (vidRef.current) vidRef.current.play().catch(() => {}); }, 50);
-  };
-
-  return <RevealSection aria-label="Watch how we deliver">
-    <div className="delivery-grid" ref={wrapRef}>
+/* Video 2: Wholesale and bulk orders */
+function WholesaleVideoSection() {
+  return <RevealSection aria-label="Wholesale and bulk orders">
+    <div className="video-split rev">
       <div className="delivery-copy">
-        <h2>Watch How We Deliver</h2>
-        <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight to your home or retail shop.</p>
-        <ul className="delivery-points">
-          <li><CheckIcon /> Same-day dispatch inside Ring Road</li>
-          <li><CheckIcon /> Care-packed snacks, bottles &amp; groceries</li>
-          <li><CheckIcon /> Instant WhatsApp confirmation</li>
+        <h2>Wholesale &amp; Bulk Orders</h2>
+        <p>Stocking a retail store, cafe, or office pantry in Kathmandu Valley? Get direct supplier carton rates with fast dispatch.</p>
+        <ul className="delivery-points" style={{ marginBottom: 20 }}>
+          <li><CheckIcon /> Direct distributor pricing on cartons</li>
+          <li><CheckIcon /> Flexible mixed-item bulk orders</li>
+          <li><CheckIcon /> Dedicated WhatsApp counter support</li>
         </ul>
+        <motion.a className="btn btn-wa" whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20bulk%20orders." target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={18} /> Get Wholesale Quote</motion.a>
       </div>
-      <div className="delivery-player">
-        {posterOnly ? (
-          <img src="/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg" alt="Annapurna Suppliers delivery" loading="lazy" />
-        ) : (
-          <>
-            <video ref={vidRef} src={near ? '/videos/ad-2.mp4' : undefined} poster="/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg" muted loop playsInline preload="metadata" controls={playing} />
-            {!playing && <button type="button" className="play-overlay" onClick={startVideo} aria-label="Play delivery video">
-              <span className="play-circle" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
-              <strong>Watch Delivery Story</strong>
-            </button>}
-          </>
-        )}
-      </div>
+      <VideoPlayer mp4="/videos/ad-2-opt.mp4" webm="/videos/ad-2-opt.webm" poster="/videos/ad-2-poster.jpg" alt="Annapurna Suppliers wholesale and bulk delivery" />
     </div>
   </RevealSection>;
 }
@@ -379,15 +373,15 @@ function Home(pr) {
   const trend = [...P].sort((a, b) => b.pop - a.pop).slice(0, 12);
   const snacks = P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
   const drinks = P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
-  return <><Slider /><div className="wrap"><TrustStrip /><FeatureVideoSection /></div>
+  return <><Slider /><div className="wrap"><TrustStrip /></div>
     <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
+      <FeatureVideoSection />
       <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><PromoSlider /></RevealSection>
       <RevealSection><div className="hd"><h2>Snacks &amp; Treats</h2><a href="#products-snacks">View All Snacks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{snacks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><div className="hd"><h2>Cold Drinks &amp; Beverages</h2><a href="#products-cold-drinks">View All Cold Drinks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
-      <DeliveryVideoSection />
-      <BulkCta />
+      <WholesaleVideoSection />
     </div></>
 }
 
