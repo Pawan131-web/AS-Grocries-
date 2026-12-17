@@ -731,7 +731,7 @@ function App() {
           <button type="button" onClick={() => setCartOpen(true)} className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <motion.span key={count} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{count}</motion.span>}</button>
         </div>
       </div>
-      <div className="mob-search">
+      <div className="wrap mob-search">
         <SearchBox hq={hq} setHq={setHq} onSearch={search} onPick={pickSearch} />
       </div>
       <div className="subnav-wrap d">
