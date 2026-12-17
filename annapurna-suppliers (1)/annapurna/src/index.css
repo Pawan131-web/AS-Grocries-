@@ -66,26 +66,7 @@
     --shadow-md: 0 8px 24px rgba(11, 11, 12, 0.07);
     --shadow-lg: 0 16px 36px rgba(11, 11, 12, 0.11);
 
-    color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #0B0B0C;
-        --bg-alt: #151517;
-        --fg: #F5F5F4;
-        --card: #121214;
-        --surface: #151517;
-        --line: #2A2A2E;
-        --soft: #151517;
-        --blush: #2A1215;
-        --muted: #A1A1AA;
-        --success: #F5F5F4;
-        --success-bg: #151517;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-        --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
-    }
+    color-scheme: light;
 }
 
 *,
@@ -4329,38 +4310,14 @@ body {
     border: 2px solid #FFFFFF;
 }
 
-@media (prefers-color-scheme: dark) {
-    header,
-    .subnav-wrap,
-    .mob-search,
-    .srch-drop,
-    .cart-drawer,
-    .pdp-mob-bar,
-    .mbox,
-    .drawer {
-        background: var(--card);
-        color: var(--fg);
-    }
+.hero-pill,
+.pdp-trust,
+.pdp-spec,
+.cd-foot,
+.trust-icon {
+    background: #FFFFFF;
+}
 
-    footer {
-        background: var(--bg-alt);
-    }
-
-    .card:hover,
-    .ib:hover,
-    .cart-btn:hover {
-        border-color: var(--fg);
-    }
-
-    .btn.alt,
-    .btn.outline {
-        border-color: var(--fg);
-        color: var(--fg);
-    }
-
-    .btn.alt:hover:not(:disabled),
-    .btn.outline:hover:not(:disabled) {
-        background: var(--fg);
-        color: var(--bg);
-    }
+.hero-tile-scrim {
+    background: rgba(11, 11, 12, 0.46);
 }
