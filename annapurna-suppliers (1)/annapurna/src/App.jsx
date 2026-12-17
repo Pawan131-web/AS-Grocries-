@@ -319,15 +319,10 @@ function VideoBgLayer({ mp4, webm, poster, alt }) {
     {saveData ? (
       <img src={poster} alt={alt} loading="lazy" />
     ) : (
-      <>
-        <video ref={vidRef} poster={poster} muted loop playsInline preload="metadata">
-          {near && webm && <source src={webm} type="video/webm" />}
-          {near && mp4 && <source src={mp4} type="video/mp4" />}
-        </video>
-        <button type="button" className="video-toggle" onClick={toggle} aria-label={playing ? 'Pause video' : 'Play video'}>
-          {playing ? <Pause size={18} strokeWidth={1.8} /> : <Play size={18} strokeWidth={1.8} fill="currentColor" />}
-        </button>
-      </>
+      <video ref={vidRef} poster={poster} muted loop playsInline preload="metadata">
+        {near && webm && <source src={webm} type="video/webm" />}
+        {near && mp4 && <source src={mp4} type="video/mp4" />}
+      </video>
     )}
   </div>;
 }
@@ -340,15 +335,6 @@ function FeatureVideoSection() {
         <span className="video-banner-kicker">Annapurna Suppliers · Kathmandu</span>
         <h2>Fresh From Our Warehouse, Ready Today.</h2>
         <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight from our counter.</p>
-        <ul className="video-banner-list">
-          <li><CheckIcon /> Verified daily stock</li>
-          <li><TruckIcon /> Same-day valley delivery</li>
-          <li><ShieldIcon /> Direct supplier pricing</li>
-        </ul>
-        <div className="video-banner-acts">
-          <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
-          <motion.a href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" className="btn btn-wa" whileTap={{ scale: 0.97 }}><WhatsAppIcon size={18} /> Order on WhatsApp</motion.a>
-        </div>
       </div>
       <VideoBgLayer mp4="/videos/ad-1-opt.mp4" webm="/videos/ad-1-opt.webm" poster="/videos/ad-1-poster.jpg" alt="Annapurna Suppliers fresh stock showcase" />
     </div>
