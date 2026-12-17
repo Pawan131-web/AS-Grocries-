@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   LayoutDashboard, ShoppingBag, Package, FolderTree, Warehouse, Users,
-  TicketPercent, Image, BarChart3, Settings, Shield, Bell, LogOut, Menu, X, PanelLeftClose, PanelLeftOpen
+  TicketPercent, Image, BarChart3, Settings, Shield, Bell, LogOut, Menu, X,
+  PanelLeftClose, PanelLeftOpen, Search, ShieldAlert, Sparkles
 } from 'lucide-react';
 import './admin.css';
 import { adminFetch, ADMIN_API_PREFIX } from './api.js';
-import { AdminGate, AdminLogin, TotpSetupCard } from './AdminAuth.jsx';
+import { AdminGate, AdminLogin } from './AdminAuth.jsx';
 import {
   DashboardView, OrdersView, ProductsView, CategoriesView, InventoryView,
   CustomersView, CouponsView, BannersView, MediaView, ReportsView, SettingsView, SecurityView
@@ -51,7 +52,7 @@ const NAV_GROUPS = [
   },
   {
     label: 'Storefront',
-    items: [{ id: 'banners', label: 'Hero Banners', icon: Image }]
+    items: [{ id: 'banners', label: 'Hero Banners', icon: Sparkles }]
   },
   {
     label: 'System',
@@ -62,17 +63,34 @@ const NAV_GROUPS = [
   }
 ];
 
+const TAB_LABELS = {
+  dashboard: ['Overview', 'Dashboard'],
+  products: ['Catalog', 'Products'],
+  categories: ['Catalog', 'Categories'],
+  inventory: ['Catalog', 'Inventory'],
+  media: ['Catalog', 'Media Library'],
+  orders: ['Sales', 'Orders'],
+  customers: ['Sales', 'Customers'],
+  coupons: ['Sales', 'Coupons'],
+  reports: ['Sales', 'Reports'],
+  banners: ['Storefront', 'Hero Banners'],
+  settings: ['System', 'Settings'],
+  security: ['System', 'Admins & Security']
+};
+
 export default function AdminApp() {
   const [gateChecked, setGateChecked] = useState(false);
   const [gateRequired, setGateRequired] = useState(false);
   const [admin, setAdmin] = useState(null);
   const [tab, setTab] = useState('dashboard');
   const [selectedOrderId, setSelectedOrderId] = useState(null);
+  const [globalQuery, setGlobalQuery] = useState('');
+  const [productLaunchAction, setProductLaunchAction] = useState(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobNav, setMobNav] = useState(false);
   const [newOrderCount, setNewOrderCount] = useState(0);
   const [toast, setToast] = useState('');
-  const [reauth, setReauth] = useState(null); // { prompt, onConfirm }
+  const [reauth, setReauth] = useState(null);
   const [reauthPass, setReauthPass] = useState('');
 
   useEffect(() => {
@@ -85,7 +103,7 @@ export default function AdminApp() {
 
   const notify = useCallback(msg => {
     setToast(msg);
-    setTimeout(() => setToast(''), 2500);
+    setTimeout(() => setToast(''), 2800);
   }, []);
 
   const checkAuth = useCallback(async () => {
@@ -140,7 +158,7 @@ export default function AdminApp() {
     }
   };
 
-  if (!gateChecked) return <div className="adm-auth-wrap"><div className="adm-auth-card">Loading...</div></div>;
+  if (!gateChecked) return <div className="adm-auth-wrap"><div className="adm-auth-card">Loading admin console...</div></div>;
   if (gateRequired) return <AdminGate onUnlocked={checkAuth} />;
   if (!admin) return <AdminLogin onSuccess={a => setAdmin(a)} />;
 
@@ -154,15 +172,46 @@ export default function AdminApp() {
     setAdmin(null);
   };
 
+  const navigate = (nextTab, opts = {}) => {
+    setTab(nextTab);
+    setMobNav(false);
+    if (nextTab === 'orders') setNewOrderCount(0);
+    if (opts.openAddProduct) setProductLaunchAction({ type: 'new', ts: Date.now() });
+    if (opts.search !== undefined) setGlobalQuery(opts.search);
+    if (opts.orderId) setSelectedOrderId(opts.orderId);
+  };
+
+  const handleGlobalSearch = e => {
+    e.preventDefault();
+    if (!globalQuery.trim()) return;
+    setTab('products');
+  };
+
+  const [groupLabel, pageLabel] = TAB_LABELS[tab] || ['Admin', tab];
+  const initials = (admin.name || 'A').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
   return (
     <div className="adm-root">
+      {mobNav && <div className="scrim" onClick={() => setMobNav(false)} aria-hidden="true" />}
+
       <aside className={`adm-sidebar ${collapsed ? 'collapsed' : ''} ${mobNav ? 'mob-open' : ''}`} aria-label="Admin navigation">
         <div className="adm-brand">
-          {!collapsed && <strong>Annapurna Admin</strong>}
-          <button type="button" className="btn ghost sm" onClick={() => setCollapsed(c => !c)} aria-label="Toggle sidebar">
-            {collapsed ? <PanelLeftOpen size={17} strokeWidth={1.8} /> : <PanelLeftClose size={17} strokeWidth={1.8} />}
+          <div className="adm-brand-logo">
+            <span className="adm-logo-pill">
+              <img src="/Image/logo-transparent.png" alt="Annapurna Suppliers" />
+            </span>
+            {!collapsed && (
+              <div>
+                <strong>Annapurna</strong>
+                <small>Admin Console</small>
+              </div>
+            )}
+          </div>
+          <button type="button" className="adm-collapse-btn" onClick={() => setCollapsed(c => !c)} aria-label="Toggle sidebar">
+            {collapsed ? <PanelLeftOpen size={15} strokeWidth={1.8} /> : <PanelLeftClose size={15} strokeWidth={1.8} />}
           </button>
         </div>
+
         {NAV_GROUPS.map(g => (
           <div className="adm-nav-group" key={g.label}>
             {!collapsed && <div className="adm-nav-label">{g.label}</div>}
@@ -173,10 +222,14 @@ export default function AdminApp() {
                   type="button"
                   key={it.id}
                   className={`adm-nav-item ${tab === it.id ? 'on' : ''}`}
-                  onClick={() => { setTab(it.id); setMobNav(false); if (it.id === 'orders') setNewOrderCount(0); }}
+                  onClick={() => navigate(it.id)}
+                  title={collapsed ? it.label : undefined}
                 >
                   <Icon size={17} strokeWidth={1.8} />
                   {!collapsed && <span>{it.label}</span>}
+                  {!collapsed && it.id === 'orders' && newOrderCount > 0 && (
+                    <span className="adm-nav-badge">{newOrderCount}</span>
+                  )}
                 </button>
               );
             })}
@@ -186,26 +239,56 @@ export default function AdminApp() {
 
       <div className="adm-main">
         <header className="adm-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button type="button" className="btn ghost sm mob" onClick={() => setMobNav(v => !v)} aria-label="Toggle menu"><Menu size={18} /></button>
-            <span style={{ fontSize: 13, color: '#6A6A70' }}>Admin / <strong style={{ color: '#0B0B0C', textTransform: 'capitalize' }}>{tab}</strong></span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1 }}>
+            <button type="button" className="btn ghost sm mob" onClick={() => setMobNav(v => !v)} aria-label="Toggle menu">
+              <Menu size={18} />
+            </button>
+            <div style={{ fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}>
+              {groupLabel} / <strong style={{ color: '#0F172A' }}>{pageLabel}</strong>
+            </div>
+            <form className="adm-topbar-search" onSubmit={handleGlobalSearch} role="search">
+              <Search size={15} color="#64748B" />
+              <input
+                type="search"
+                value={globalQuery}
+                onChange={e => setGlobalQuery(e.target.value)}
+                placeholder="Search products, SKU, brand..."
+                aria-label="Global product search"
+              />
+            </form>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button type="button" className="ib" onClick={() => { setTab('orders'); setNewOrderCount(0); }} aria-label="Order notifications">
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button type="button" className="ib" onClick={() => navigate('orders')} aria-label="Order notifications" title="Recent Orders">
               <Bell size={18} strokeWidth={1.8} />
               {newOrderCount > 0 && <span className="badge">{newOrderCount}</span>}
             </button>
-            <span style={{ fontSize: 13, fontWeight: 600 }}>{admin.name} ({admin.role})</span>
+            <div className="adm-user-pill">
+              <span className="adm-avatar">{initials}</span>
+              <span>{admin.name}</span>
+              <span className="adm-pill muted" style={{ fontSize: 10.5, padding: '2px 7px' }}>{admin.role}</span>
+            </div>
             <button type="button" className="btn alt sm" onClick={logoutAll} title="Log out of all devices">Logout All</button>
-            <button type="button" className="btn ghost sm" onClick={logout} aria-label="Log out"><LogOut size={16} strokeWidth={1.8} /></button>
+            <button type="button" className="btn ghost sm" onClick={logout} aria-label="Log out" title="Sign out">
+              <LogOut size={16} strokeWidth={1.8} />
+            </button>
           </div>
         </header>
 
         <main className="adm-content">
-          {!admin.totpEnabled && <TotpSetupCard onDone={() => setAdmin({ ...admin, totpEnabled: true })} />}
-          {tab === 'dashboard' && <DashboardView onOpenOrder={id => { setSelectedOrderId(id); setTab('orders'); }} />}
+          {!admin.totpEnabled && tab === 'dashboard' && (
+            <div className="adm-card" style={{ borderColor: '#FDE68A', background: '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: '#92400E' }}>
+                <ShieldAlert size={18} color="#D97706" />
+                <span><strong>Two-Factor Authentication (2FA)</strong> is not enabled yet on your account.</span>
+              </div>
+              <button type="button" className="btn sm" onClick={() => navigate('security')}>Configure 2FA in Security</button>
+            </div>
+          )}
+
+          {tab === 'dashboard' && <DashboardView onNavigate={navigate} onOpenOrder={id => navigate('orders', { orderId: id })} />}
           {tab === 'orders' && <OrdersView selectedId={selectedOrderId} setSelectedId={setSelectedOrderId} notify={notify} />}
-          {tab === 'products' && <ProductsView notify={notify} askReauth={askReauth} />}
+          {tab === 'products' && <ProductsView notify={notify} askReauth={askReauth} initialQuery={globalQuery} launchAction={productLaunchAction} />}
           {tab === 'categories' && <CategoriesView notify={notify} />}
           {tab === 'inventory' && <InventoryView notify={notify} />}
           {tab === 'customers' && <CustomersView notify={notify} askReauth={askReauth} />}
@@ -214,7 +297,7 @@ export default function AdminApp() {
           {tab === 'media' && <MediaView notify={notify} />}
           {tab === 'reports' && <ReportsView notify={notify} />}
           {tab === 'settings' && <SettingsView notify={notify} askReauth={askReauth} />}
-          {tab === 'security' && <SecurityView notify={notify} askReauth={askReauth} />}
+          {tab === 'security' && <SecurityView admin={admin} onTotpEnabled={() => setAdmin({ ...admin, totpEnabled: true })} notify={notify} askReauth={askReauth} />}
         </main>
       </div>
 
@@ -225,7 +308,7 @@ export default function AdminApp() {
               <h2 style={{ margin: 0, fontSize: 18 }}>Password Required</h2>
               <button type="button" className="btn ghost sm" onClick={() => setReauth(null)}><X size={16} /></button>
             </div>
-            <p style={{ margin: 0, fontSize: 13.5, color: '#6A6A70' }}>{reauth.prompt}</p>
+            <p style={{ margin: 0, fontSize: 13.5, color: '#64748B' }}>{reauth.prompt}</p>
             <label className="adm-field">
               Current Password
               <input type="password" value={reauthPass} onChange={e => setReauthPass(e.target.value)} required autoFocus />

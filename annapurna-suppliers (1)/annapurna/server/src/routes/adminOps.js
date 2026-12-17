@@ -110,7 +110,8 @@ router.get('/orders', requirePerm('orders:read'), async (req, res, next) => {
       params
     );
 
-    res.json({ orders: rows, total: Number(countRow?.total || 0), page, limit });
+    const total = Number(countRow?.total || 0);
+    res.json({ orders: rows, total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) });
   } catch (err) {
     next(err);
   }
@@ -216,8 +217,23 @@ router.patch('/orders/:id/status', requirePerm('orders:update'), async (req, res
 });
 
 // 2. Customers
-router.get('/customers', requirePerm('customers:read'), async (_req, res, next) => {
+router.get('/customers', requirePerm('customers:read'), async (req, res, next) => {
   try {
+    const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(10, Number(req.query.limit) || 25));
+    const offset = (page - 1) * limit;
+
+    const where = ['1=1'];
+    const params = [];
+    if (q) {
+      where.push('(c.name LIKE ? OR c.phone LIKE ? OR c.address LIKE ?)');
+      params.push(`%${q}%`, `%${q}%`, `%${q}%`);
+    }
+    const whereSql = where.join(' AND ');
+    const countRow = await queryOne(`SELECT COUNT(*) AS total FROM customers c WHERE ${whereSql}`, params);
+    const total = Number(countRow?.total || 0);
+
     const rows = await query(
       `SELECT c.id, c.name, c.phone, c.address, c.is_wholesale, c.notes, c.created_at,
               COUNT(o.id) AS order_count,
@@ -225,10 +241,13 @@ router.get('/customers', requirePerm('customers:read'), async (_req, res, next) 
               MAX(o.created_at) AS last_order_at
        FROM customers c
        LEFT JOIN orders o ON o.customer_id = c.id
+       WHERE ${whereSql}
        GROUP BY c.id
-       ORDER BY total_spent DESC, c.id DESC`
+       ORDER BY total_spent DESC, c.id DESC
+       LIMIT ${limit} OFFSET ${offset}`,
+      params
     );
-    res.json({ customers: rows });
+    res.json({ customers: rows, total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) });
   } catch (err) {
     next(err);
   }

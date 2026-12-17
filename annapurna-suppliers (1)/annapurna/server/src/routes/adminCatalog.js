@@ -75,8 +75,11 @@ const bulkPriceStockSchema = z.object({
 }).strict();
 
 // 1. Dashboard Overview
-router.get('/dashboard', requirePerm('dashboard:read'), async (_req, res, next) => {
+router.get('/dashboard', requirePerm('dashboard:read'), async (req, res, next) => {
   try {
+    const allowedDays = new Set([7, 14, 30, 90]);
+    const days = allowedDays.has(Number(req.query.days)) ? Number(req.query.days) : 14;
+
     const kpiToday = await queryOne(
       `SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue
        FROM orders WHERE DATE(created_at) = CURDATE() AND status NOT IN ('cancelled','returned')`
@@ -89,13 +92,51 @@ router.get('/dashboard', requirePerm('dashboard:read'), async (_req, res, next) 
       `SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue, COALESCE(AVG(total), 0) AS aov
        FROM orders WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY) AND status NOT IN ('cancelled','returned')`
     );
+    const kpiAll = await queryOne(
+      `SELECT COUNT(*) AS totalOrders,
+              COALESCE(SUM(CASE WHEN status NOT IN ('cancelled','returned') THEN total ELSE 0 END), 0) AS totalRevenue,
+              SUM(CASE WHEN status = 'new' THEN 1 ELSE 0 END) AS pendingOrders
+       FROM orders`
+    );
+    const kpiPeriod = await queryOne(
+      `SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue
+       FROM orders WHERE created_at >= DATE_SUB(NOW(), INTERVAL ? DAY) AND status NOT IN ('cancelled','returned')`,
+      [days]
+    );
+    const kpiPrevPeriod = await queryOne(
+      `SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue
+       FROM orders
+       WHERE created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)
+         AND created_at < DATE_SUB(NOW(), INTERVAL ? DAY)
+         AND status NOT IN ('cancelled','returned')`,
+      [days * 2, days]
+    );
+    const catalogCounts = await queryOne(
+      `SELECT COUNT(*) AS totalProducts,
+              SUM(CASE WHEN stock > 0 AND stock <= low_stock_threshold THEN 1 ELSE 0 END) AS lowStockCount,
+              SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END) AS outOfStockCount
+       FROM products WHERE deleted_at IS NULL`
+    );
+    const custCountRow = await queryOne('SELECT COUNT(*) AS totalCustomers FROM customers');
+
     const statusCounts = await query('SELECT status, COUNT(*) AS cnt FROM orders GROUP BY status');
     const dailySales = await query(
       `SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS day, COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue
        FROM orders
-       WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 14 DAY) AND status NOT IN ('cancelled','returned')
+       WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY) AND status NOT IN ('cancelled','returned')
        GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')
-       ORDER BY day ASC`
+       ORDER BY day ASC`,
+      [days]
+    );
+    const salesByCategory = await query(
+      `SELECT c.name AS category, SUM(oi.quantity) AS units, SUM(oi.price_snapshot * oi.quantity) AS revenue
+       FROM order_items oi
+       JOIN orders o ON o.id = oi.order_id
+       JOIN products p ON p.id = oi.product_id
+       JOIN categories c ON c.id = p.category_id
+       WHERE o.status NOT IN ('cancelled','returned')
+       GROUP BY c.id, c.name
+       ORDER BY revenue DESC LIMIT 6`
     );
     const topProducts = await query(
       `SELECT oi.product_id, oi.name_snapshot AS name, SUM(oi.quantity) AS units, SUM(oi.price_snapshot * oi.quantity) AS revenue
@@ -122,11 +163,28 @@ router.get('/dashboard', requirePerm('dashboard:read'), async (_req, res, next) 
     );
 
     res.json({
+      days,
       kpiToday,
       kpi7d,
       kpi30d,
+      kpiAll: {
+        totalOrders: Number(kpiAll?.totalOrders || 0),
+        totalRevenue: Number(kpiAll?.totalRevenue || 0),
+        pendingOrders: Number(kpiAll?.pendingOrders || 0),
+        totalProducts: Number(catalogCounts?.totalProducts || 0),
+        lowStockCount: Number(catalogCounts?.lowStockCount || 0),
+        outOfStockCount: Number(catalogCounts?.outOfStockCount || 0),
+        totalCustomers: Number(custCountRow?.totalCustomers || 0)
+      },
+      kpiPeriod: {
+        orders: Number(kpiPeriod?.orders || 0),
+        revenue: Number(kpiPeriod?.revenue || 0),
+        prevOrders: Number(kpiPrevPeriod?.orders || 0),
+        prevRevenue: Number(kpiPrevPeriod?.revenue || 0)
+      },
       statusCounts,
       dailySales,
+      salesByCategory,
       topProducts,
       lowStock,
       recentOrders,
@@ -140,13 +198,35 @@ router.get('/dashboard', requirePerm('dashboard:read'), async (_req, res, next) 
   }
 });
 
+const PRODUCT_SORT_WHITELIST = {
+  newest: 'p.id DESC',
+  oldest: 'p.id ASC',
+  name_asc: 'p.name ASC',
+  name_desc: 'p.name DESC',
+  price_asc: 'p.price ASC, p.id DESC',
+  price_desc: 'p.price DESC, p.id DESC',
+  stock_asc: 'p.stock ASC, p.id DESC',
+  stock_desc: 'p.stock DESC, p.id DESC',
+  updated_desc: 'p.updated_at DESC, p.id DESC'
+};
+
 // 2. Products CRUD, Bulk, Duplicate, Restore, CSV
 router.get('/products', requirePerm('products:read'), async (req, res, next) => {
   try {
     const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
     const catId = req.query.category_id ? Number(req.query.category_id) : 0;
+    const brand = typeof req.query.brand === 'string' ? req.query.brand.trim() : '';
+    const status = typeof req.query.status === 'string' ? req.query.status.trim() : '';
+    const featured = req.query.featured === '1';
+    const trending = req.query.trending === '1';
     const stockFilter = req.query.stock || '';
+    const minPrice = req.query.min_price !== undefined && req.query.min_price !== '' ? Number(req.query.min_price) : null;
+    const maxPrice = req.query.max_price !== undefined && req.query.max_price !== '' ? Number(req.query.max_price) : null;
     const showDeleted = req.query.deleted === '1';
+    const sortKey = typeof req.query.sort === 'string' && PRODUCT_SORT_WHITELIST[req.query.sort] ? req.query.sort : 'newest';
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(10, Number(req.query.limit) || 20));
+    const offset = (page - 1) * limit;
 
     const where = [showDeleted ? 'p.deleted_at IS NOT NULL' : 'p.deleted_at IS NULL'];
     const params = [];
@@ -158,19 +238,55 @@ router.get('/products', requirePerm('products:read'), async (req, res, next) => 
       where.push('p.category_id = ?');
       params.push(catId);
     }
+    if (brand) {
+      where.push('p.brand = ?');
+      params.push(brand);
+    }
+    if (status === 'active') where.push('p.is_active = 1');
+    if (status === 'inactive') where.push('p.is_active = 0');
+    if (featured) where.push('p.is_featured = 1');
+    if (trending) where.push('p.is_trending = 1');
+    if (stockFilter === 'in') where.push('p.stock > p.low_stock_threshold');
     if (stockFilter === 'low') where.push('p.stock > 0 AND p.stock <= p.low_stock_threshold');
     if (stockFilter === 'out') where.push('p.stock <= 0');
+    if (minPrice !== null && Number.isFinite(minPrice)) {
+      where.push('p.price >= ?');
+      params.push(minPrice);
+    }
+    if (maxPrice !== null && Number.isFinite(maxPrice)) {
+      where.push('p.price <= ?');
+      params.push(maxPrice);
+    }
 
+    const whereSql = where.join(' AND ');
+    const countRow = await queryOne(`SELECT COUNT(*) AS total FROM products p WHERE ${whereSql}`, params);
+    const total = Number(countRow?.total || 0);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+
+    const orderBy = PRODUCT_SORT_WHITELIST[sortKey];
     const rows = await query(
       `SELECT p.*, c.name AS category_name,
               (SELECT url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.sort_order ASC, pi.id ASC LIMIT 1) AS image
        FROM products p
        JOIN categories c ON c.id = p.category_id
-       WHERE ${where.join(' AND ')}
-       ORDER BY p.id DESC`,
+       WHERE ${whereSql}
+       ORDER BY ${orderBy}
+       LIMIT ${limit} OFFSET ${offset}`,
       params
     );
-    res.json({ products: rows });
+
+    const brandRows = await query(
+      `SELECT DISTINCT brand FROM products WHERE deleted_at IS NULL AND brand <> '' ORDER BY brand ASC`
+    );
+
+    res.json({
+      products: rows,
+      total,
+      page,
+      limit,
+      totalPages,
+      brands: brandRows.map(r => r.brand)
+    });
   } catch (err) {
     next(err);
   }
@@ -462,17 +578,25 @@ router.delete('/categories/:id', requirePerm('categories:delete'), async (req, r
 // 4. Inventory Adjustments & Logs
 router.get('/inventory', requirePerm('inventory:read'), async (_req, res, next) => {
   try {
+    const summary = await queryOne(
+      `SELECT COUNT(*) AS totalProducts,
+              SUM(CASE WHEN stock > low_stock_threshold THEN 1 ELSE 0 END) AS inStockCount,
+              SUM(CASE WHEN stock > 0 AND stock <= low_stock_threshold THEN 1 ELSE 0 END) AS lowStockCount,
+              SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END) AS outOfStockCount,
+              COALESCE(SUM(stock), 0) AS totalUnits
+       FROM products WHERE deleted_at IS NULL`
+    );
     const lowStock = await query(
       'SELECT id, sku, name, stock, low_stock_threshold, unit FROM products WHERE deleted_at IS NULL AND stock <= low_stock_threshold ORDER BY stock ASC'
     );
     const logs = await query(
-      `SELECT l.*, p.name AS product_name, a.name AS admin_name
+      `SELECT l.*, p.name AS product_name, p.sku AS product_sku, p.stock AS current_stock, a.name AS admin_name
        FROM inventory_logs l
        JOIN products p ON p.id = l.product_id
        LEFT JOIN admins a ON a.id = l.admin_id
        ORDER BY l.created_at DESC LIMIT 100`
     );
-    res.json({ lowStock, logs });
+    res.json({ summary, lowStock, logs });
   } catch (err) {
     next(err);
   }
@@ -508,7 +632,14 @@ router.post('/inventory/adjust', requirePerm('inventory:adjust'), async (req, re
 router.get('/media', requirePerm('media:read'), async (_req, res, next) => {
   try {
     const files = await query('SELECT * FROM media_files ORDER BY created_at DESC');
-    res.json({ files });
+    const catalogImages = await query(
+      `SELECT pi.url, MIN(pi.alt) AS alt, COUNT(DISTINCT pi.product_id) AS usage_count
+       FROM product_images pi
+       JOIN products p ON p.id = pi.product_id AND p.deleted_at IS NULL
+       GROUP BY pi.url
+       ORDER BY MAX(pi.id) DESC`
+    );
+    res.json({ files, catalogImages });
   } catch (err) {
     next(err);
   }

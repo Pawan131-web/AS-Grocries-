@@ -24,9 +24,12 @@ export function AdminGate({ onUnlocked }) {
   return (
     <div className="adm-auth-wrap">
       <form className="adm-auth-card" onSubmit={submit}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Lock size={22} strokeWidth={1.8} color="#E11D2E" />
-          <h1>Access Verification</h1>
+        <div className="adm-auth-brand">
+          <img src="/Image/logo-transparent.png" alt="Annapurna Suppliers" />
+          <div>
+            <h1>Access Verification</h1>
+            <span style={{ fontSize: 12, color: '#64748B' }}>Annapurna Suppliers Admin</span>
+          </div>
         </div>
         <p style={{ margin: 0, color: '#6A6A70', fontSize: 14 }}>Enter the access key to continue.</p>
         <label className="adm-field">
@@ -84,9 +87,12 @@ export function AdminLogin({ onSuccess }) {
     <div className="adm-auth-wrap">
       {step === 'login' ? (
         <form className="adm-auth-card" onSubmit={handleLogin}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShieldCheck size={22} strokeWidth={1.8} color="#E11D2E" />
-            <h1>Annapurna Admin</h1>
+          <div className="adm-auth-brand">
+            <img src="/Image/logo-transparent.png" alt="Annapurna Suppliers" />
+            <div>
+              <h1>Annapurna Admin</h1>
+              <span style={{ fontSize: 12, color: '#64748B' }}>Storefront &amp; Inventory Console</span>
+            </div>
           </div>
           <p style={{ margin: 0, color: '#6A6A70', fontSize: 14 }}>Sign in with your administrator credentials.</p>
           <label className="adm-field">
