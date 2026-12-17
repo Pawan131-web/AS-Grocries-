@@ -4435,8 +4435,8 @@ body {
 }
 
 .hero-right-img {
-    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.16) 42%, rgba(0, 0, 0, 0.85) 68%, #000 84%);
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.16) 42%, rgba(0, 0, 0, 0.85) 68%, #000 84%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.85) 66%, #000 82%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.85) 66%, #000 82%);
 }
 
 .hero-picks {

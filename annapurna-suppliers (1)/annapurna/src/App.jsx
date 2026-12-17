@@ -113,21 +113,27 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
 
 const HERO_EXTRA_SLIDES = [
   { title: 'Chocolates & Candies', sub: 'Rich milk chocolates and sweet treats for every occasion.', cta: 'Shop Chocolates', img: IMG.chocDisplay, to: 'products-chocolates' },
-  { title: 'Instant Foods & Noodles', sub: 'Quick-cook noodles and pantry favorites ready to deliver.', cta: 'Shop Instant Foods', img: IMG.noodles, to: 'products-instant' }
+  { title: 'Instant Foods & Noodles', sub: 'Quick-cook noodles and pantry favorites ready to deliver.', cta: 'Shop Instant Foods', img: IMG.noodles, to: 'products-instant' },
+  { title: 'Energy & Refreshments', sub: 'Chilled energy drinks and sodas stocked fresh every day.', cta: 'Shop Cold Drinks', img: IMG.redbull, to: 'products-cold-drinks' },
+  { title: 'Crispy Chips & Crunch', sub: 'Salted chips, corn puffs, and party packs for any gathering.', cta: 'Shop Snacks', img: IMG.laysShelf, to: 'products-snacks' },
+  { title: 'Chilled Beverages & Juices', sub: 'Fruit juices, lemon sodas, and cold drinks ready to dispatch.', cta: 'Shop Juices', img: IMG.drinksFridge, to: 'products-juices' },
+  { title: 'Chocolate Bars & Gifts', sub: 'Popular bars and sweet packs for home and retail counters.', cta: 'Shop Chocolates', img: IMG.snickers, to: 'products-chocolates' }
 ];
 const ALL_HERO_SLIDES = [...SLIDES, ...HERO_EXTRA_SLIDES];
-const HERO_PILLS = ['Cold Drinks & Juices', 'Everyday Essentials', 'Snacks & Sweet Treats', 'New Stock Weekly', 'Chocolates & Candies', 'Instant Foods'];
+const HERO_PILLS = [
+  'Cold Drinks & Juices',
+  'Everyday Essentials',
+  'Snacks & Sweet Treats',
+  'New Stock Weekly',
+  'Chocolates & Candies',
+  'Instant Foods',
+  'Energy Drinks',
+  'Chips & Crunch',
+  'Chilled Beverages',
+  'Sweet Bars & Packs'
+];
 
-function getHeroPicks(to) {
-  if (to === 'products-cold-drinks') return P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices').slice(0, 3);
-  if (to === 'products-snacks') return P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits').slice(0, 3);
-  if (to === 'products-new') return P.filter(p => p.isNew === 1).slice(0, 3);
-  if (to === 'products-chocolates') return P.filter(p => p.cat === 'chocolates' || p.cat === 'biscuits').slice(0, 3);
-  if (to === 'products-instant') return P.filter(p => p.cat === 'instant' || p.cat === 'snacks').slice(0, 3);
-  return P.filter(p => p.cat === 'grocery' || p.cat === 'dairy' || p.cat === 'other').slice(0, 3);
-}
-
-/* Clean white-based Hero card with full-bleed blended photo and shoppable quick picks */
+/* Clean white-based Hero card with full-bleed blended photo */
 function Slider() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -151,7 +157,6 @@ function Slider() {
 
   const s = ALL_HERO_SLIDES[i];
   const pill = HERO_PILLS[i % HERO_PILLS.length];
-  const picks = getHeroPicks(s.to);
 
   return <section className="hero-sec" aria-label="Featured highlights">
     <div className="wrap">
@@ -170,17 +175,6 @@ function Slider() {
               <div className="hero-ctas">
                 <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta} <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
                 <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
-              </div>
-              <div className="hero-picks" aria-label="Featured items in this category">
-                {picks.map(pk => (
-                  <a key={pk.id} href={'#product-' + pk.id} className="hero-pick">
-                    <img src={pk.img} alt={pk.name} />
-                    <div className="hero-pick-txt">
-                      <strong>{pk.name}</strong>
-                      <span>{rs(pk.price)}</span>
-                    </div>
-                  </a>
-                ))}
               </div>
               <div className="hero-points">
                 <span><CheckIcon /> Fresh daily stock</span>
