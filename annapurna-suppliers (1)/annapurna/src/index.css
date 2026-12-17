@@ -17,33 +17,9 @@
     --text-2xl: 1.875rem;
     --text-3xl: 2.5rem;
 
-    /* Style v3: White, Black, Red (#E11D2E) */
-    --bg: #FFFFFF;
-    --bg-alt: #F5F4F1;
-    --fg: #0B0B0C;
-    --card: #FFFFFF;
-    --surface: #F5F4F1;
-    --brand: #E11D2E;
-    --brand-hover: #B8121F;
-    --brand-soft: #FDEDEE;
-    --brand-fg: #FFFFFF;
-    --accent: #F4B400;
-    --accent-hover: #D99F00;
-    --accent-soft: #FEF6E0;
-    --sale: #E11D2E;
-    --muted: #6A6A70;
-    --line: #E8E6E1;
-    --soft: #F5F4F1;
-    --blush: #FDEDEE;
-
-    /* Semantic states */
-    --success: #0B0B0C;
-    --success-bg: #F5F4F1;
-    --warning: #B45309;
-    --warning-bg: #FEF6E0;
-    --error: #E11D2E;
-    --error-bg: #FDEDEE;
-    --wa: #0B0B0C;
+    /* Colors & shadows are defined in src/theme.css */
+    --sale: var(--accent-text);
+    --wa: var(--text);
 
     /* Spacing & Radii */
     --space-1: 4px;
@@ -61,12 +37,6 @@
     --radius-lg: 16px;
     --radius-hero: 28px;
     --radius-pill: 999px;
-
-    --shadow-sm: 0 2px 8px rgba(11, 11, 12, 0.04);
-    --shadow-md: 0 8px 24px rgba(11, 11, 12, 0.07);
-    --shadow-lg: 0 16px 36px rgba(11, 11, 12, 0.11);
-
-    color-scheme: light;
 }
 
 *,
