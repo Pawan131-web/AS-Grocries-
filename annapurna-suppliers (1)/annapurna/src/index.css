@@ -4321,3 +4321,82 @@ body {
 .hero-tile-scrim {
     background: rgba(11, 11, 12, 0.46);
 }
+
+
+/* ==========================================================================
+   Hero Seamless Image Blend & Original WhatsApp Green
+   ========================================================================== */
+.wa-float {
+    background: #25d366;
+    border: 0;
+}
+
+.btn.btn-wa {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #FFFFFF;
+}
+
+.btn.btn-wa::before {
+    background: #15803d;
+}
+
+.btn.btn-wa:hover:not(:disabled) {
+    border-color: #15803d;
+    background: #16a34a;
+}
+
+.hero-card {
+    display: block;
+    position: relative;
+    height: 500px;
+}
+
+.hero-left {
+    position: relative;
+    z-index: 2;
+    max-width: 56%;
+    height: 100%;
+    padding: 48px 44px;
+}
+
+.hero-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-right-img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 22%, #000 50%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 22%, #000 50%);
+}
+
+@media (max-width: 780px) {
+    .hero-card {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 440px;
+    }
+
+    .hero-left {
+        max-width: 100%;
+        height: auto;
+        padding: 24px 20px 12px;
+    }
+
+    .hero-right {
+        position: relative;
+        width: 100%;
+        height: 210px;
+    }
+
+    .hero-right-img {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 18%, #000 40%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 18%, #000 40%);
+    }
+}

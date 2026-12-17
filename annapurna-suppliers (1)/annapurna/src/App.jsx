@@ -58,7 +58,7 @@ function Logo({ variant = 'dark' }) {
 /* Consistent 1.75px stroke iconography */
 function SearchIcon() { return <Search size={18} strokeWidth={1.8} aria-hidden="true" /> }
 
-function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#E11D2E" /><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.7 24l3.9-1a8.4 8.4 0 1 0 4.4-15.5zm4.6 11.7c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.1.1.3 0 .5-.1.1-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="#fff" /></svg> }
+function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366" /><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.7 24l3.9-1a8.4 8.4 0 1 0 4.4-15.5zm4.6 11.7c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.1.1.3 0 .5-.1.1-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="#fff" /></svg> }
 
 function CartIcon({ size = 22 }) { return <ShoppingCart size={size} strokeWidth={1.8} aria-hidden="true" /> }
 
@@ -165,14 +165,10 @@ function Slider() {
                 src={s.img}
                 alt={s.title}
                 className="hero-right-img"
-                initial={reduceMotion ? { opacity: 1 } : { opacity: 0.35, x: 20, scale: 1.04 }}
-                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: mouse.x, y: mouse.y, scale: [1.0, 1.04] }}
-                transition={{ opacity: { duration: 0.28 }, x: { duration: 0.35, ease: 'easeOut' }, y: { duration: 0.25 }, scale: { duration: 6, ease: 'linear' } }}
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0.4, scale: 1.03 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: mouse.x, y: mouse.y, scale: [1.0, 1.035] }}
+                transition={{ opacity: { duration: 0.35 }, x: { duration: 0.25 }, y: { duration: 0.25 }, scale: { duration: 6, ease: 'linear' } }}
               />
-            </div>
-            <div className="hero-arrows">
-              <button type="button" className="hero-arr" onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide"><ChevronLeft size={18} /></button>
-              <button type="button" className="hero-arr" onClick={() => setI((i + 1) % SLIDES.length)} aria-label="Next slide"><ChevronRight size={18} /></button>
             </div>
           </div>
           <div className="hero-progress-row" role="tablist" aria-label="Slide indicators">
