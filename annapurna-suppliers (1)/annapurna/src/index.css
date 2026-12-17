@@ -4547,7 +4547,7 @@ body {
     position: relative;
     border-radius: 24px;
     overflow: hidden;
-    background: #0B0B0C;
+    background: var(--vb-bg, #101B2D);
     color: #FFFFFF;
     min-height: 400px;
     display: flex;
@@ -4557,14 +4557,12 @@ body {
 
 .video-banner-bg {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 68%;
+    inset: 0;
+    width: 100%;
     height: 100%;
     z-index: 1;
     overflow: hidden;
-    background: #0B0B0C;
+    background: var(--vb-bg, #101B2D);
 }
 
 .video-banner-bg video,
@@ -4574,8 +4572,8 @@ body {
     object-fit: cover;
     object-position: center;
     display: block;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.88) 66%, #000 84%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.88) 66%, #000 84%);
 }
 
 .video-banner-body {

@@ -335,7 +335,7 @@ function VideoBgLayer({ mp4, webm, poster, alt }) {
 /* Video 1: Editorial background-video banner after category row */
 function FeatureVideoSection() {
   return <RevealSection aria-label="Fresh from our warehouse">
-    <div className="video-banner">
+    <div className="video-banner" style={{ '--vb-bg': '#101B2D' }}>
       <div className="video-banner-body">
         <span className="video-banner-kicker">Annapurna Suppliers · Kathmandu</span>
         <h2>Fresh From Our Warehouse, Ready Today.</h2>
@@ -358,7 +358,7 @@ function FeatureVideoSection() {
 /* Video 2: Wholesale and bulk orders editorial banner */
 function WholesaleVideoSection() {
   return <RevealSection aria-label="Wholesale and bulk orders">
-    <div className="video-banner">
+    <div className="video-banner" style={{ '--vb-bg': '#26421E' }}>
       <div className="video-banner-body">
         <span className="video-banner-kicker">Retailers &amp; Cafes · Bulk Supply</span>
         <h2>Wholesale &amp; Bulk Orders Made Simple.</h2>
