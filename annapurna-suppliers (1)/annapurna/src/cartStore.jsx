@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, useEffect, useState, useCallback, useMemo } from 'react';
+import { createContext, useContext, useReducer, useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { P, rs } from './data.js';
 
 const STORAGE_KEY = 'ann-cart';
@@ -23,7 +23,7 @@ function buildItem(product, qty, variantId = null) {
   };
 }
 
-function reconcileCart(raw) {
+function reconcileCart(raw, catalog = P) {
   const notices = [];
   if (!raw) return { items: [], notices };
 
@@ -40,7 +40,7 @@ function reconcileCart(raw) {
 
   for (const entry of list) {
     if (!entry || !entry.id || entry.quantity < 1) continue;
-    const product = P.find(x => x.id === Number(entry.id));
+    const product = catalog.find(x => x.id === Number(entry.id));
     if (!product) {
       notices.push('An unavailable item was removed from your cart.');
       continue;
@@ -150,6 +150,8 @@ export function CartProvider({ children }) {
     initial.notices.length ? { text: initial.notices[0], undoItems: null } : null
   );
   const [liveMsg, setLiveMsg] = useState('');
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
 
   const showToast = useCallback((text, undoItems = null, duration = 2200) => {
     setToast({ text, undoItems });
@@ -245,6 +247,29 @@ export function CartProvider({ children }) {
     dispatch({ type: 'ACCEPT_PRICE', key });
   }, []);
 
+  const reconcileWithCatalog = useCallback(catalog => {
+    if (!Array.isArray(catalog) || !catalog.length || !itemsRef.current.length) return;
+    const { items: nextItems, notices } = reconcileCart(itemsRef.current, catalog);
+    const changed =
+      nextItems.length !== itemsRef.current.length ||
+      nextItems.some((it, i) => {
+        const prev = itemsRef.current[i];
+        return (
+          !prev ||
+          it.key !== prev.key ||
+          it.price !== prev.price ||
+          it.maxStock !== prev.maxStock ||
+          it.quantity !== prev.quantity ||
+          Boolean(it.outOfStock) !== Boolean(prev.outOfStock) ||
+          Boolean(it.priceChanged) !== Boolean(prev.priceChanged)
+        );
+      });
+    if (changed) {
+      dispatch({ type: 'SYNC', items: nextItems });
+      if (notices.length) showToast(notices[0], null, 3500);
+    }
+  }, [showToast]);
+
   const getItem = useCallback((id, variantId = null) => {
     const k = cartKey(id, variantId);
     return items.find(x => x.key === k) || null;
@@ -275,6 +300,7 @@ export function CartProvider({ children }) {
     clearCart,
     restoreItems,
     acceptPrice,
+    reconcileWithCatalog,
     getItem,
     getItemQty,
     isInCart,

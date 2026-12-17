@@ -4,8 +4,69 @@ import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
   MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp, ArrowRight, Trash2
 } from 'lucide-react';
-import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
+import { rs, BRANDS, IMG, load, save, go } from './data.js';
 import { useCart, cartKey } from './cartStore.jsx';
+import { useStorefront } from './storefrontData.jsx';
+
+async function submitWhatsAppOrder({ items, subtotal, customerName, phone, area, address, note, couponCode, whatsappNumber = '9779801032139' }) {
+  const win = window.open('', '_blank', 'noopener,noreferrer');
+  let orderNumber = null;
+  let serverTotal = subtotal;
+  let discount = 0;
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2800);
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        customer_name: (customerName || '').trim() || 'WhatsApp Customer',
+        phone: (phone || '').trim() || '9800000000',
+        area: (area || '').trim() || 'Kathmandu Valley',
+        address: (address || '').trim(),
+        note: (note || '').trim(),
+        coupon_code: (couponCode || '').trim() || undefined,
+        source: 'web',
+        items: items.map(it => ({
+          productId: Number(it.id),
+          variantId: it.variantId || undefined,
+          quantity: Number(it.quantity) || 1
+        }))
+      })
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = await res.json();
+      orderNumber = data.orderNumber || null;
+      if (typeof data.total === 'number') serverTotal = data.total;
+      if (typeof data.discount === 'number') discount = data.discount;
+    }
+  } catch {
+    // API offline or timed out: still open WhatsApp immediately
+  }
+
+  const lines = [
+    orderNumber ? `Hello Annapurna Suppliers, I would like to place an order (Order #${orderNumber}):` : 'Hello Annapurna Suppliers, I would like to place an order:',
+    '',
+    ...items.map(it => `- ${it.name} x ${it.quantity} (${rs(it.price * it.quantity)})`)
+  ];
+  if (discount > 0) lines.push('', `Coupon Discount: -${rs(discount)}`);
+  lines.push('', `Grand Total: ${rs(serverTotal)}`);
+  if (customerName && customerName.trim()) lines.push(`Name: ${customerName.trim()}`);
+  if (phone && phone.trim()) lines.push(`Phone: ${phone.trim()}`);
+  if (area && area.trim()) lines.push(`Area: ${area.trim()}`);
+  if (note && note.trim()) lines.push(`Note: ${note.trim()}`);
+
+  const waUrl = `https://wa.me/${whatsappNumber || '9779801032139'}?text=${encodeURIComponent(lines.join('\n'))}`;
+  if (win && !win.closed) {
+    win.location.href = waUrl;
+  } else {
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  }
+  return orderNumber;
+}
 
 const ADMIN_PATH = import.meta.env.VITE_ADMIN_PATH || '/ctrl-k9m4x7q2p8v1';
 const LazyAdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -79,6 +140,7 @@ function ShieldIcon() { return <Shield size={16} strokeWidth={1.8} aria-hidden="
 /* Reusable product card reading directly from CartProvider */
 function Card({ p, onView, onWish, wish = [] }) {
   const { getItemQty, addItem, increment, decrement } = useCart();
+  const { catLabel } = useStorefront();
   const wished = wish.includes(p.id);
   const qty = getItemQty(p.id);
   const key = cartKey(p.id);
@@ -95,7 +157,7 @@ function Card({ p, onView, onWish, wish = [] }) {
       {onView && <button type="button" className="qv-btn" onClick={e => { e.stopPropagation(); onView(p); }}><Eye size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Quick view</button>}
     </div>
     <div className="b">
-      <span className="card-cat">{p.brand} · {catName(p.cat)}</span>
+      <span className="card-cat">{p.brand} · {catLabel(p.cat)}</span>
       <h3><a href={'#product-' + p.id} onClick={e => e.stopPropagation()}>{p.name}</a></h3>
       {weight && <span className="card-weight">{weight}</span>}
       <div className="card-price">
@@ -125,7 +187,6 @@ const HERO_EXTRA_SLIDES = [
   { title: 'Chilled Beverages & Juices', sub: 'Fruit juices, lemon sodas, and cold drinks ready to dispatch.', cta: 'Shop Juices', img: IMG.drinksFridge, to: 'products-juices' },
   { title: 'Chocolate Bars & Gifts', sub: 'Popular bars and sweet packs for home and retail counters.', cta: 'Shop Chocolates', img: IMG.snickers, to: 'products-chocolates' }
 ];
-const ALL_HERO_SLIDES = [...SLIDES, ...HERO_EXTRA_SLIDES];
 const HERO_PILLS = [
   'Cold Drinks & Juices',
   'Everyday Essentials',
@@ -141,6 +202,11 @@ const HERO_PILLS = [
 
 /* Clean white-based Hero card with full-bleed blended photo */
 function Slider() {
+  const { banners, settings } = useStorefront();
+  const slides = useMemo(
+    () => (banners.length >= 6 ? banners : [...banners, ...HERO_EXTRA_SLIDES.slice(0, Math.max(0, 10 - banners.length))]),
+    [banners]
+  );
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -148,9 +214,9 @@ function Slider() {
 
   useEffect(() => {
     if (paused) return;
-    const t = setInterval(() => setI(x => (x + 1) % ALL_HERO_SLIDES.length), 6000);
+    const t = setInterval(() => setI(x => (x + 1) % slides.length), 6000);
     return () => clearInterval(t);
-  }, [i, paused]);
+  }, [i, paused, slides.length]);
 
   const onMove = e => {
     if (reduceMotion || window.innerWidth <= 780) return;
@@ -161,7 +227,7 @@ function Slider() {
     });
   };
 
-  const s = ALL_HERO_SLIDES[i];
+  const s = slides[i % slides.length] || slides[0];
   const pill = HERO_PILLS[i % HERO_PILLS.length];
 
   return <section className="hero-sec" aria-label="Featured highlights">
@@ -172,7 +238,7 @@ function Slider() {
             <div className="hero-left">
               <div className="hero-top-meta">
                 <span className="hero-pill">{pill}</span>
-                <span className="hero-hours">Kathmandu Valley · Open 7 AM – 8 PM</span>
+                <span className="hero-hours">Kathmandu Valley · {settings.opening_hours || 'Open 7 AM – 8 PM'}</span>
               </div>
               <motion.div key={i} initial={{ opacity: 0.25, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
                 <h1>{s.title}</h1>
@@ -180,7 +246,7 @@ function Slider() {
               </motion.div>
               <div className="hero-ctas">
                 <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta} <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
-                <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
+                <motion.a className="btn alt" href={`https://wa.me/${settings.whatsapp_number}?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order.`} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
               </div>
               <div className="hero-points">
                 <span><CheckIcon /> Fresh daily stock</span>
@@ -202,7 +268,7 @@ function Slider() {
             </div>
           </div>
           <div className="hero-progress-row" role="tablist" aria-label="Slide indicators">
-            {ALL_HERO_SLIDES.map((sl, k) => (
+            {slides.map((sl, k) => (
               <button type="button" key={sl.title} className="hero-prog-btn" onClick={() => setI(k)} aria-label={`Go to slide ${k + 1}: ${sl.title}`} aria-selected={k === i}>
                 {k === i && (
                   <motion.span
@@ -364,11 +430,12 @@ function WholesaleVideoSection() {
 }
 
 function Home(pr) {
-  const trend = [...P].sort((a, b) => b.pop - a.pop).slice(0, 12);
-  const snacks = P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
-  const drinks = P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
+  const { products, categories } = useStorefront();
+  const trend = [...products].sort((a, b) => b.pop - a.pop).slice(0, 12);
+  const snacks = products.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
+  const drinks = products.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
   return <><Slider /><div className="wrap"><TrustStrip /></div>
-    <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
+    <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{categories.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <FeatureVideoSection />
       <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
@@ -380,18 +447,20 @@ function Home(pr) {
 }
 
 function Products({ f, setF, ...pr }) {
+  const { products, categories, catLabel } = useStorefront();
   const [inStockOnly, setInStockOnly] = useState(false);
   const [busy, setBusy] = useState(false);
+  const brandList = useMemo(() => [...new Set(products.map(p => p.brand).filter(Boolean))].sort(), [products]);
   const list = useMemo(() => {
-    let l = P.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= f.max && p.name.toLowerCase().includes(f.q.toLowerCase()));
+    let l = products.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= f.max && p.name.toLowerCase().includes(f.q.toLowerCase()));
     const s = { popular: (a, b) => b.pop - a.pop, 'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, newest: (a, b) => b.isNew - a.isNew || b.id - a.id }[f.sort]; return l.sort(s)
-  }, [f, inStockOnly]);
+  }, [products, f, inStockOnly]);
   const u = (k, v) => { setBusy(true); setF({ ...f, [k]: v }); setTimeout(() => setBusy(false), 160); };
-  return <div className="wrap"><div className="page-head"><h1 className="pt">{f.brand ? f.brand : f.cat ? catName(f.cat) : 'All Products'}</h1><span className="count-pill">{list.length} {list.length === 1 ? 'item' : 'items'}</span></div>
+  return <div className="wrap"><div className="page-head"><h1 className="pt">{f.brand ? f.brand : f.cat ? catLabel(f.cat) : 'All Products'}</h1><span className="count-pill">{list.length} {list.length === 1 ? 'item' : 'items'}</span></div>
     <div className="shop"><aside className="filters" aria-label="Product filters">
       <label>Search<input type="text" value={f.q} onChange={e => u('q', e.target.value)} placeholder="Search products" /></label>
-      <label>Category<select value={f.cat} onChange={e => u('cat', e.target.value)}><option value="">All Categories</option>{CATS.map(c => <option key={c[0]} value={c[0]}>{c[1]}</option>)}</select></label>
-      <label>Brand<select value={f.brand} onChange={e => u('brand', e.target.value)}><option value="">All Brands</option>{BRANDS.map(b => <option key={b[0]}>{b[0]}</option>)}</select></label>
+      <label>Category<select value={f.cat} onChange={e => u('cat', e.target.value)}><option value="">All Categories</option>{categories.map(c => <option key={c[0]} value={c[0]}>{c[1]}</option>)}</select></label>
+      <label>Brand<select value={f.brand} onChange={e => u('brand', e.target.value)}><option value="">All Brands</option>{brandList.map(b => <option key={b}>{b}</option>)}</select></label>
       <label>Max price: {rs(f.max)}<input type="range" min="30" max="1050" step="10" value={f.max} onChange={e => u('max', +e.target.value)} /></label>
       <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} style={{ width: 'auto' }} /><span>In stock only</span></label>
       <label>Sort by<select value={f.sort} onChange={e => u('sort', e.target.value)}><option value="popular">Popularity</option><option value="newest">Newest arrivals</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
@@ -432,6 +501,7 @@ function Qty({ v, set, min = 1, max = 999, label = 'item', onDec, onInc }) {
 
 function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
   const { getItemQty, addItem, setQuantity, increment, decrement, removeItem } = useCart();
+  const { products, catLabel, settings } = useStorefront();
   const [q, setQ] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
   const [tab, setTab] = useState('desc');
@@ -451,19 +521,26 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
 
   const imgs = (p.images && p.images.length ? p.images : [p.img]);
   const mainImg = imgs[imgIdx] || p.img;
-  const sameCat = P.filter(x => x.cat === p.cat && x.id !== p.id);
-  const extras = [...P].filter(x => x.id !== p.id && x.cat !== p.cat).sort((a, b) => b.pop - a.pop);
+  const sameCat = products.filter(x => x.cat === p.cat && x.id !== p.id);
+  const extras = [...products].filter(x => x.id !== p.id && x.cat !== p.cat).sort((a, b) => b.pop - a.pop);
   const rel = [...sameCat, ...extras].slice(0, 6);
   const stockTone = p.stock ? (p.stock < 25 ? 'low' : 'in') : 'out';
   const hasDisc = p.old > p.price;
   const saveRs = hasDisc ? p.old - p.price : 0;
   const savePct = hasDisc ? Math.round((saveRs / p.old) * 100) : 0;
-  const waMsg = encodeURIComponent(
-    packType === 'wholesale'
-      ? `Hello Annapurna Suppliers, I would like wholesale/carton rates for:\n- ${p.name} (Qty: ${displayQty} cartons/packs)`
-      : `Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${displayQty} (${rs(p.price * displayQty)})`
-  );
-  const waUrl = `https://wa.me/9779801032139?text=${waMsg}`;
+
+  const orderDetailOnWhatsApp = () => {
+    if (packType === 'wholesale') {
+      const msg = encodeURIComponent(`Hello Annapurna Suppliers, I would like wholesale/carton rates for:\n- ${p.name} (Qty: ${displayQty} cartons/packs)`);
+      window.open(`https://wa.me/${settings.whatsapp_number}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    submitWhatsAppOrder({
+      items: [{ id: p.id, variantId: activeVariant || undefined, name: activeVariant ? `${p.name} (${activeVariant})` : p.name, price: p.price, quantity: displayQty }],
+      subtotal: p.price * displayQty,
+      whatsappNumber: settings.whatsapp_number
+    });
+  };
 
   const shareProduct = () => {
     const url = window.location.href;
@@ -476,7 +553,7 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
 
   const specRows = [
     ['Brand', p.brand],
-    ['Category', catName(p.cat)],
+    ['Category', catLabel(p.cat)],
     ['Weight / Size', p.weight],
     ['Availability', p.stock ? `${p.stock} units available` : 'Out of stock'],
     ['Shelf Life', p.shelfLife],
@@ -496,7 +573,7 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
         </div>}
       </div>
       <div className="pdp-sticky">
-        <p className="pdp-meta">{catName(p.cat)} · {p.brand}</p>
+        <p className="pdp-meta">{catLabel(p.cat)} · {p.brand}</p>
         <h1 className="pdp-title">{p.name}</h1>
         <div className="pdp-price-row">
           <span className="price">{rs(p.price)}</span>
@@ -527,7 +604,7 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
         <div className="pdp-quick-specs">
           {p.weight && <div><small>Pack / Size</small><strong>{p.weight}</strong></div>}
           <div><small>Brand</small><strong>{p.brand}</strong></div>
-          <div><small>Category</small><strong>{catName(p.cat)}</strong></div>
+          <div><small>Category</small><strong>{catLabel(p.cat)}</strong></div>
         </div>
         <div className="pdp-actions">
           {inCart ? (
@@ -565,7 +642,7 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
           </div>
         )}
         <div className="pdp-util-btns">
-          <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={18} /> Order on WhatsApp</a>
+          <button type="button" className="btn btn-wa" onClick={orderDetailOnWhatsApp} style={{ gap: 8 }}><WhatsAppIcon size={18} /> Order on WhatsApp</button>
           <button type="button" className="btn alt" style={{ gap: 8 }} onClick={() => onWish(p.id)}><HeartIcon filled={wish.includes(p.id)} />{wish.includes(p.id) ? 'Saved' : 'Wishlist'}</button>
           <button type="button" className="btn ghost" style={{ gap: 6 }} onClick={shareProduct}><Share2 size={16} /> Share</button>
         </div>
@@ -582,7 +659,7 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
         <button type="button" role="tab" aria-selected={tab === 'specs'} className={'pdp-tab' + (tab === 'specs' ? ' on' : '')} onClick={() => setTab('specs')}>Product details</button>
         <button type="button" role="tab" aria-selected={tab === 'deliv'} className={'pdp-tab' + (tab === 'deliv' ? ' on' : '')} onClick={() => setTab('deliv')}>Delivery &amp; returns</button>
       </div>
-      {tab === 'desc' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>{p.desc || `${p.name} by ${p.brand} (${catName(p.cat)}). Available for retail and wholesale orders in Kathmandu Valley.`}</p>}
+      {tab === 'desc' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>{p.desc || `${p.name} by ${p.brand} (${catLabel(p.cat)}). Available for retail and wholesale orders in Kathmandu Valley.`}</p>}
       {tab === 'specs' && <div className="pdp-specs">{specRows.map(([k, v]) => <div className="pdp-spec" key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>}
       {tab === 'deliv' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>Orders placed via WhatsApp are confirmed by our counter and delivered across Kathmandu Valley. Free delivery on orders above Rs. 2,000. Open daily 7:00 AM – 8:00 PM.</p>}
     </div>
@@ -609,8 +686,13 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
 }
 
 function CartDrawer({ open, onClose }) {
-  const { items, totalUnits, subtotal, totalSavings, hasBlockingIssues, setQuantity, increment, decrement, removeItem, clearCart, acceptPrice } = useCart();
+  const { items, totalUnits, subtotal, totalSavings, hasBlockingIssues, setQuantity, increment, decrement, removeItem, clearCart, acceptPrice, showToast } = useCart();
+  const { settings } = useStorefront();
   const [confirmClear, setConfirmClear] = useState(false);
+  const [custName, setCustName] = useState('');
+  const [custPhone, setCustPhone] = useState('');
+  const [coupon, setCoupon] = useState('');
+  const [couponInfo, setCouponInfo] = useState(null);
   const drawerRef = useRef(null);
 
   useEffect(() => {
@@ -645,12 +727,33 @@ function CartDrawer({ open, onClose }) {
     };
   }, [open]);
 
-  const waText = encodeURIComponent(
-    'Hello Annapurna Suppliers, I would like to place an order:\n\n' +
-    items.map(it => `- ${it.name} x ${it.quantity} (${rs(it.price * it.quantity)})`).join('\n') +
-    `\n\nGrand Total: ${rs(subtotal)}`
-  );
-  const waUrl = `https://wa.me/9779801032139?text=${waText}`;
+  const applyCoupon = async () => {
+    if (!coupon.trim()) return;
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: coupon.trim(), items: items.map(it => ({ productId: Number(it.id), variantId: it.variantId || undefined, quantity: it.quantity })) })
+      });
+      const data = await res.json();
+      if (!res.ok) { setCouponInfo(null); showToast(data.error || 'Invalid coupon'); return; }
+      setCouponInfo(data);
+      showToast(`Coupon ${data.code} applied (-${rs(data.discount)})`);
+    } catch {
+      showToast('Unable to validate coupon offline');
+    }
+  };
+
+  const handleWaOrder = () => {
+    submitWhatsAppOrder({
+      items,
+      subtotal,
+      customerName: custName,
+      phone: custPhone,
+      couponCode: couponInfo ? couponInfo.code : undefined,
+      whatsappNumber: settings.whatsapp_number
+    });
+  };
 
   return <AnimatePresence>
     {open && <>
@@ -709,11 +812,25 @@ function CartDrawer({ open, onClose }) {
               <span>-{rs(totalSavings)}</span>
             </div>
           )}
-          <div className="cart-sub" style={{ margin: 0 }}><span>Subtotal</span><span>{rs(subtotal)}</span></div>
+          {couponInfo && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: '#1F7A4D' }}>
+              <span>Coupon ({couponInfo.code})</span>
+              <span>-{rs(couponInfo.discount)}</span>
+            </div>
+          )}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <input type="text" placeholder="Your name (optional)" value={custName} onChange={e => setCustName(e.target.value)} aria-label="Your name" style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 12.5 }} />
+            <input type="tel" placeholder="Phone (optional)" value={custPhone} onChange={e => setCustPhone(e.target.value)} aria-label="Phone number" style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 12.5 }} />
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <input type="text" placeholder="Coupon code" value={coupon} onChange={e => setCoupon(e.target.value)} aria-label="Coupon code" style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 12.5 }} />
+            <button type="button" className="btn alt sm" onClick={applyCoupon}>Apply</button>
+          </div>
+          <div className="cart-sub" style={{ margin: 0 }}><span>Subtotal</span><span>{rs(Math.max(0, subtotal - (couponInfo ? couponInfo.discount : 0)))}</span></div>
           {hasBlockingIssues ? (
             <button type="button" className="btn" disabled>Resolve item notices to order</button>
           ) : (
-            <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={20} /> Order on WhatsApp</a>
+            <button type="button" className="btn btn-wa" onClick={handleWaOrder} style={{ gap: 8 }}><WhatsAppIcon size={20} /> Order on WhatsApp</button>
           )}
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" className="btn alt sm" style={{ flex: 1 }} onClick={onClose}>Continue shopping</button>
@@ -726,14 +843,43 @@ function CartDrawer({ open, onClose }) {
 }
 
 function Cart() {
-  const { items, totalUnits, subtotal, totalSavings, hasBlockingIssues, setQuantity, increment, decrement, removeItem, clearCart, acceptPrice } = useCart();
+  const { items, totalUnits, subtotal, totalSavings, hasBlockingIssues, setQuantity, increment, decrement, removeItem, clearCart, acceptPrice, showToast } = useCart();
+  const { settings } = useStorefront();
   const [confirmClear, setConfirmClear] = useState(false);
-  const waText = encodeURIComponent(
-    'Hello Annapurna Suppliers, I would like to place an order:\n\n' +
-    items.map(it => `- ${it.name} x ${it.quantity} (${rs(it.price * it.quantity)})`).join('\n') +
-    `\n\nGrand Total: ${rs(subtotal)}`
-  );
-  const waUrl = `https://wa.me/9779801032139?text=${waText}`;
+  const [custName, setCustName] = useState('');
+  const [custPhone, setCustPhone] = useState('');
+  const [custArea, setCustArea] = useState('');
+  const [coupon, setCoupon] = useState('');
+  const [couponInfo, setCouponInfo] = useState(null);
+
+  const applyCoupon = async () => {
+    if (!coupon.trim()) return;
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: coupon.trim(), items: items.map(it => ({ productId: Number(it.id), variantId: it.variantId || undefined, quantity: it.quantity })) })
+      });
+      const data = await res.json();
+      if (!res.ok) { setCouponInfo(null); showToast(data.error || 'Invalid coupon'); return; }
+      setCouponInfo(data);
+      showToast(`Coupon ${data.code} applied (-${rs(data.discount)})`);
+    } catch {
+      showToast('Unable to validate coupon offline');
+    }
+  };
+
+  const handleWaOrder = () => {
+    submitWhatsAppOrder({
+      items,
+      subtotal,
+      customerName: custName,
+      phone: custPhone,
+      area: custArea,
+      couponCode: couponInfo ? couponInfo.code : undefined,
+      whatsappNumber: settings.whatsapp_number
+    });
+  };
   return <div className="wrap cart-wrap">
     <div className="page-head">
       <h1 className="pt">Shopping Cart ({totalUnits})</h1>
@@ -763,27 +909,38 @@ function Cart() {
       </div>)}</div>
       <div className="cart-summary">
         {totalSavings > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: '#E11D2E' }}><span>Total savings</span><span>-{rs(totalSavings)}</span></div>}
-        <div className="cart-sub"><span>Subtotal ({totalUnits} units)</span><span>{rs(subtotal)}</span></div>
+        {couponInfo && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: '#1F7A4D' }}><span>Coupon ({couponInfo.code})</span><span>-{rs(couponInfo.discount)}</span></div>}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 12 }}>
+          <input type="text" placeholder="Your name (optional)" value={custName} onChange={e => setCustName(e.target.value)} aria-label="Your name" style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />
+          <input type="tel" placeholder="Phone (optional)" value={custPhone} onChange={e => setCustPhone(e.target.value)} aria-label="Phone number" style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />
+          <input type="text" placeholder="Delivery area (e.g. Baneshwor)" value={custArea} onChange={e => setCustArea(e.target.value)} aria-label="Delivery area" style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+          <input type="text" placeholder="Coupon code" value={coupon} onChange={e => setCoupon(e.target.value)} aria-label="Coupon code" style={{ flex: 1, padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />
+          <button type="button" className="btn alt sm" onClick={applyCoupon}>Apply Coupon</button>
+        </div>
+        <div className="cart-sub"><span>Subtotal ({totalUnits} units)</span><span>{rs(Math.max(0, subtotal - (couponInfo ? couponInfo.discount : 0)))}</span></div>
         <div className="cart-actions">
-          {hasBlockingIssues ? <button type="button" className="btn" disabled>Resolve item notices to order</button> : <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={22} /> Order on WhatsApp</a>}
+          {hasBlockingIssues ? <button type="button" className="btn" disabled>Resolve item notices to order</button> : <button type="button" className="btn btn-wa" onClick={handleWaOrder}><WhatsAppIcon size={22} /> Order on WhatsApp</button>}
           <a className="btn alt" href="#products">Continue shopping</a>
         </div>
-        <p className="cart-note">Delivery charge confirmed on WhatsApp, or call <a href="tel:+9779801032139">+977 980-1032139</a>.</p>
+        <p className="cart-note">Delivery charge confirmed on WhatsApp, or call <a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a>.</p>
       </div></>}</div>
 }
 
 function Info({ page }) {
+  const { settings } = useStorefront();
   return <div className="wrap info-wrap"><h1 className="pt">{page === 'about' ? 'About Us' : 'Contact Us'}</h1>
     <div className="info-card">
       {page === 'about' ? <>
-        <p><strong>Annapurna Suppliers</strong> is a trusted Kathmandu Valley wholesale and retail shop offering fresh snacks, cold drinks, juices, biscuits, chocolates, groceries, and everyday household essentials at fair prices.</p>
+        <p><strong>{settings.store_name || 'Annapurna Suppliers'}</strong> is a trusted Kathmandu Valley wholesale and retail shop offering fresh snacks, cold drinks, juices, biscuits, chocolates, groceries, and everyday household essentials at fair prices.</p>
         <p>Whether you are stocking your kitchen or ordering bulk cartons for your retail store, you can build your cart online and send your order straight to our WhatsApp counter for fast local delivery.</p>
       </> : <>
-        <p><strong>Store Address:</strong> Annapurna Suppliers, Kathmandu Valley</p>
-        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+9779801032139">+977 980-1032139</a></p>
-        <p><strong>Email:</strong> hello@annapurnasuppliers.example</p>
-        <p><strong>Hours:</strong> Open daily, 7:00 AM – 8:00 PM</p>
-        <div style={{ marginTop: 16 }}><a className="btn btn-wa" href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={22} /> Message Us on WhatsApp</a></div>
+        <p><strong>Store Address:</strong> {settings.store_name || 'Annapurna Suppliers'}, {settings.contact_address || 'Kathmandu Valley'}</p>
+        <p><strong>Phone / WhatsApp:</strong> <a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p>
+        <p><strong>Email:</strong> {settings.contact_email || 'hello@annapurnasuppliers.example'}</p>
+        <p><strong>Hours:</strong> {settings.opening_hours || 'Open daily, 7:00 AM – 8:00 PM'}</p>
+        <div style={{ marginTop: 16 }}><a className="btn btn-wa" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={22} /> Message Us on WhatsApp</a></div>
       </>}
     </div>
   </div>;
@@ -791,6 +948,7 @@ function Info({ page }) {
 
 /* Redesigned Footer with 5 columns, newsletter, payment chips, and legal row */
 function Footer() {
+  const { settings } = useStorefront();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
   const L = (t, h, ext) => <a href={h} key={t} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{t}</a>;
@@ -802,23 +960,24 @@ function Footer() {
     setTimeout(() => setStatus(''), 3500);
   };
   return <footer><div className="wrap"><div className="fg">
-    <div className="f-brand"><Logo variant="dark" /><p>Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials in Kathmandu Valley. Trusted by households and retailers.</p>
+    <div className="f-brand"><Logo variant="dark" /><p>{settings.footer_description || 'Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials in Kathmandu Valley. Trusted by households and retailers.'}</p>
       <div className="f-socials" aria-label="Social links">
-        <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg></a>
+        <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg></a>
         <a href="#contact" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
         <a href="#contact" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a>
       </div>
     </div>
     <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Wishlist', '#wishlist'), L('Shopping Cart', '#cart'), L('Contact', '#contact')]}</div>
     <div><h4>Categories</h4>{[L('Snacks', '#products-snacks'), L('Cold Drinks', '#products-cold-drinks'), L('Juices & Beverages', '#products-juices'), L('Chocolates', '#products-chocolates'), L('Grocery', '#products-grocery')]}</div>
-    <div><h4>Contact &amp; Hours</h4><p>Kathmandu Valley, Nepal</p><p><a href="tel:+9779801032139">+977 980-1032139</a></p><p>hello@annapurnasuppliers.example</p><p>Open daily: 7:00 AM – 8:00 PM</p></div>
+    <div><h4>Contact &amp; Hours</h4><p>{settings.contact_address || 'Kathmandu Valley, Nepal'}</p><p><a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p><p>{settings.contact_email || 'hello@annapurnasuppliers.example'}</p><p>{settings.opening_hours || 'Open daily: 7:00 AM – 8:00 PM'}</p></div>
     <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
     <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span></div>
-    <div className="f-bottom"><span>© 2026 Annapurna Suppliers. All Rights Reserved.</span><div className="f-legal"><a href="#about">Privacy Policy</a><a href="#about">Terms of Service</a></div></div></div></footer>
+    <div className="f-bottom"><span>© 2026 {settings.store_name || 'Annapurna Suppliers'}. All Rights Reserved.</span><div className="f-legal"><a href="#about">Privacy Policy</a><a href="#about">Terms of Service</a></div></div></div></footer>
 }
 
 function Wishlist({ wish, ...pr }) {
-  const items = P.filter(p => wish.includes(p.id));
+  const { products } = useStorefront();
+  const items = products.filter(p => wish.includes(p.id));
   return <div className="wrap"><div className="page-head"><h1 className="pt">Saved Wishlist</h1><span className="count-pill">{items.length} {items.length === 1 ? 'item' : 'items'}</span></div>
     {items.length ? <div className="grid grid-shop">{items.map(p => <Card key={p.id} p={p} wish={wish} {...pr} />)}</div> : <div className="empty"><p>No saved items yet. Tap the heart icon on any product to save it.</p><a className="btn" href="#products">Browse Products</a></div>}
   </div>;
@@ -826,9 +985,10 @@ function Wishlist({ wish, ...pr }) {
 
 function SearchBox({ hq, setHq, onSearch, onPick, className = '' }) {
   const { getItemQty, addItem, increment, decrement } = useCart();
+  const { products } = useStorefront();
   const [open, setOpen] = useState(false);
   const q = hq.trim().toLowerCase();
-  const matches = q ? P.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 6) : [];
+  const matches = q ? products.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 6) : [];
   return <div className={'srch-wrap ' + className}>
     <form className="srch" onSubmit={e => { setOpen(false); onSearch(e); }} role="search">
       <input value={hq} onChange={e => { setHq(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 220)} placeholder="Search snacks, drinks, groceries..." aria-label="Search store" />
@@ -872,7 +1032,8 @@ function App() {
 }
 
 function StorefrontApp() {
-  const { totalUnits, toast, restoreItems, clearToast, showToast, liveMsg, addItem, getItemQty, setQuantity, increment, decrement, removeItem } = useCart();
+  const { totalUnits, toast, restoreItems, clearToast, showToast, liveMsg, addItem, getItemQty, setQuantity, increment, decrement, removeItem, reconcileWithCatalog } = useCart();
+  const { products, categories, settings, catLabel, loading: catalogLoading } = useStorefront();
   const [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const [wish, setWish] = useState(() => load('ann-wish', []));
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
@@ -887,10 +1048,13 @@ function StorefrontApp() {
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
   useEffect(() => {
-    if (route.startsWith('products-')) { const k = route.slice(9); setF({ q: '', cat: CATS.some(c => c[0] === k) ? k : '', brand: '', max: 1050, sort: k === 'new' ? 'newest' : 'popular' }) }
+    if (!catalogLoading && products.length) reconcileWithCatalog(products);
+  }, [catalogLoading, products, reconcileWithCatalog]);
+  useEffect(() => {
+    if (route.startsWith('products-')) { const k = route.slice(9); setF({ q: '', cat: categories.some(c => c[0] === k) ? k : '', brand: '', max: 1050, sort: k === 'new' ? 'newest' : 'popular' }) }
     else if (route === 'products') { setF(o => ({ ...o, cat: '', brand: '' })) }
     else if (route.startsWith('brand-')) { const b = BRANDS.find(x => x[0].toLowerCase().replace(/ /g, '-') === route.slice(6)); setF({ q: '', cat: '', brand: b ? b[0] : '', max: 1050, sort: 'popular' }) }
-  }, [route]);
+  }, [route, categories]);
   useEffect(() => save('ann-wish', wish), [wish]);
   const toggleW = id => setWish(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
   const pageProps = { onView: openQv, onWish: toggleW, wish };
@@ -912,7 +1076,7 @@ function StorefrontApp() {
   if (route === 'cart') page = <Cart />;
   else if (route === 'wishlist') page = <Wishlist {...pageProps} />;
   else if (route === 'about' || route === 'contact') page = <Info page={route} />;
-  else if (route.startsWith('product-')) page = <Detail p={P.find(x => x.id == route.slice(8))} onView={openQv} wish={wish} onWish={toggleW} onOpenCart={() => setCartOpen(true)} onSay={showToast} />;
+  else if (route.startsWith('product-')) page = <Detail p={products.find(x => x.id == route.slice(8))} onView={openQv} wish={wish} onWish={toggleW} onOpenCart={() => setCartOpen(true)} onSay={showToast} />;
   else if (base === 'products' || base === 'brand') page = <Products f={f} setF={setF} {...pageProps} />;
   else page = <Home {...pageProps} />;
   const qvCartQty = qv ? getItemQty(qv.id) : 0;
@@ -923,8 +1087,8 @@ function StorefrontApp() {
     <a className="skip-link" href="#main">Skip to main content</a>
     <div className="promo-topbar">
       <div className="wrap promo-topbar-inner">
-        <span>Free delivery in Kathmandu Valley on orders above Rs. 2,000</span>
-        <span className="promo-topbar-hours">Open daily: 7:00 AM – 8:00 PM</span>
+        <span>{settings.announcement_text || 'Free delivery in Kathmandu Valley on orders above Rs. 2,000'}</span>
+        <span className="promo-topbar-hours">{settings.opening_hours || 'Open daily: 7:00 AM – 8:00 PM'}</span>
       </div>
     </div>
     <header className={scrolled ? 'scrolled' : ''}>
@@ -933,7 +1097,7 @@ function StorefrontApp() {
         <Logo />
         <SearchBox hq={hq} setHq={setHq} onSearch={search} onPick={pickSearch} className="d" />
         <div className="hdr-right">
-          <motion.a whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates." target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
+          <motion.a whileTap={{ scale: 0.97 }} href={`https://wa.me/${settings.whatsapp_number}?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates.`} target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
           <a href="#wishlist" className="ib cart-btn" aria-label={`Wishlist (${wish.length} saved)`}><HeartIcon filled={wish.length > 0} />{wish.length > 0 && <span className="badge badge-wish">{wish.length}</span>}</a>
           <button type="button" onClick={() => setCartOpen(true)} className="ib cart-btn" aria-label={`Shopping cart (${totalUnits} items)`}><CartIcon size={22} />{totalUnits > 0 && <motion.span key={totalUnits} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{totalUnits}</motion.span>}</button>
         </div>
@@ -972,7 +1136,7 @@ function StorefrontApp() {
     </AnimatePresence>
     {qv && <div className="modal" role="dialog" aria-modal="true" aria-label={qv.name} onClick={() => setQv(null)}><div className="mbox" onClick={e => e.stopPropagation()}>
       <div className="img"><img src={qv.img} alt={qv.name} /></div>
-      <div className="mbox-body"><span className="card-cat">{catName(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
+      <div className="mbox-body"><span className="card-cat">{catLabel(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
         <div className="det-price"><span className="price">{rs(qv.price)}</span>{qv.old > qv.price && <span className="old">{rs(qv.old)}</span>}</div>
         <p className="mbox-desc">Fresh {qv.name.toLowerCase()} from {qv.brand}, ready for retail and bulk order.</p>
         <div style={{ margin: '10px 0 14px' }}>
@@ -1000,7 +1164,7 @@ function StorefrontApp() {
         </div>
       </motion.div>}
     </AnimatePresence>
-    <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="wa-float"><WhatsAppIcon size={46} /></a></MotionConfig>
+    <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="wa-float"><WhatsAppIcon size={46} /></a></MotionConfig>
 }
 
 export default App;
