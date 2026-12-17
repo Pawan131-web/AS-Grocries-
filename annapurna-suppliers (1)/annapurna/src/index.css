@@ -3182,3 +3182,308 @@ footer {
 .promo-tpl-girl{width:42%;max-height:370px;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 12px 28px rgba(0,0,0,.75))}
 @media(max-width:960px){.promo-tpl{grid-template-columns:1fr;padding:30px 24px 0;text-align:center}.promo-tpl-brand{justify-content:center}.promo-tpl-left{padding-bottom:12px}.promo-tpl-left p{margin-left:auto;margin-right:auto}.promo-tpl-visuals{justify-content:center}}
 @media(max-width:560px){.promo-tpl-supplies{width:58%;margin-right:-14px}.promo-tpl-girl{width:46%}}
+
+
+/* ==========================================================================
+   Phase 3: Premium White-Based Hero + Side Promo Tiles + Slim Trust Strip
+   ========================================================================== */
+.hero-sec {
+    padding-top: 24px;
+    padding-bottom: 8px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.hero-card {
+    position: relative;
+    border-radius: var(--radius-hero);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    height: 520px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--hero-tint, #FBF6EC);
+}
+
+.hero-left {
+    position: relative;
+    z-index: 2;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.hero-left h1 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.1;
+    color: var(--fg);
+}
+
+.hero-left p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.5;
+}
+
+.hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(20, 24, 27, 0.08);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.hero-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-points svg {
+    color: var(--brand);
+    flex-shrink: 0;
+}
+
+.hero-right {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    background: var(--hero-tint, #FBF6EC);
+}
+
+.hero-right-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    will-change: transform, opacity;
+}
+
+.hero-right-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right, var(--hero-tint, #FBF6EC) 0%, rgba(255, 255, 255, 0) 32%);
+}
+
+.hero-arrows {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+}
+
+.hero-arr {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: background .15s, border-color .15s, transform .15s;
+}
+
+.hero-arr:hover {
+    background: #FFFFFF;
+    border-color: var(--fg);
+    transform: scale(1.05);
+}
+
+.hero-progress-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.hero-prog-btn {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line);
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.hero-prog-fill {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    border-radius: 999px;
+    transform-origin: left center;
+}
+
+.hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hero-tile {
+    flex: 1;
+    position: relative;
+    border-radius: var(--radius-hero);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-alt);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    min-height: 220px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hero-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.hero-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.hero-tile:hover img {
+    transform: scale(1.04);
+}
+
+.hero-tile-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 24, 27, 0.78) 0%, rgba(20, 24, 27, 0.18) 60%, transparent 100%);
+}
+
+.hero-tile-body {
+    position: relative;
+    z-index: 2;
+    color: #FFFFFF;
+}
+
+.hero-tile-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #FEF6E0;
+    margin-bottom: 4px;
+}
+
+.hero-tile-body h3 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    color: #FFFFFF;
+}
+
+.hero-tile-body span {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (max-width: 1080px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-aside {
+        flex-direction: row;
+    }
+
+    .hero-tile {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 780px) {
+    .hero-card {
+        height: 440px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 180px;
+    }
+
+    .hero-left {
+        padding: 24px 20px 16px;
+        gap: 10px;
+    }
+
+    .hero-left h1 {
+        font-size: 26px;
+    }
+
+    .hero-left p {
+        font-size: 14px;
+    }
+
+    .hero-right-fade {
+        background: linear-gradient(to bottom, var(--hero-tint, #FBF6EC) 0%, rgba(255, 255, 255, 0) 35%);
+    }
+
+    .hero-aside {
+        flex-direction: column;
+    }
+}
+
+.trust-strip {
+    margin: 20px 0 36px;
+    gap: 12px;
+}
+
+.trust-item {
+    padding: 14px 16px;
+    min-height: 70px;
+    border-radius: var(--radius-md);
+}

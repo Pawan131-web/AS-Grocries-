@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
-  MessageCircle, Eye, Plus, Minus, X, Share2, Play, ChevronRight, ArrowUp
+  MessageCircle, Eye, Plus, Minus, X, Share2, Play, ChevronLeft, ChevronRight, ArrowUp
 } from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
 
@@ -102,46 +102,117 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
   </motion.article>
 }
 
-/* Hero banner slider with floating food layer, desktop parallax, and slide-in transitions */
+const HERO_TINTS = ['#FBF6EC', '#EAF5EE', '#FDF0F2', '#EEF5FA'];
+const HERO_PILLS = ['Cold Drinks & Juices', 'Everyday Essentials', 'Snacks & Sweet Treats', 'New Stock Weekly'];
+
+/* Clean white-based Hero card + stacked side promo tiles inside container */
 function Slider() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const reduceMotion = useReducedMotion();
-  useEffect(() => { const t = setInterval(() => setI(x => (x + 1) % SLIDES.length), 5500); return () => clearInterval(t) }, [i]);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setI(x => (x + 1) % SLIDES.length), 6000);
+    return () => clearInterval(t);
+  }, [i, paused]);
+
   const onMove = e => {
     if (reduceMotion || window.innerWidth <= 780) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setMouse({ x: nx, y: ny });
+    setMouse({
+      x: ((e.clientX - rect.left) / rect.width - 0.5) * 14,
+      y: ((e.clientY - rect.top) / rect.height - 0.5) * 14
+    });
   };
-  return <div className="slider" role="region" aria-label="Featured highlights" onMouseMove={onMove} onMouseLeave={() => setMouse({ x: 0, y: 0 })}>
-    <div className="track" style={{ transform: `translateX(-${i * 100}%)` }}>
-      {SLIDES.map((s, k) => {
-        const active = k === i;
-        return <div className="slide" key={k} style={{ background: s.right }}>
-          <div className="slide-left" style={{ background: s.left }}>
-            <div className="slide-pattern" aria-hidden="true" />
-            <div className="slide-copy">
-              <motion.h1 key={active ? `h-${i}` : `h-idle-${k}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: 'easeOut' }}>{s.title}</motion.h1>
-              <motion.p key={active ? `p-${i}` : `p-idle-${k}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.1, ease: 'easeOut' }}>{s.sub}</motion.p>
-              <motion.a key={active ? `c-${i}` : `c-idle-${k}`} className="hero-cta" href={'#' + s.to} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.35, delay: 0.18 }}>{s.cta}</motion.a>
+
+  const s = SLIDES[i];
+  const tint = HERO_TINTS[i % HERO_TINTS.length];
+  const pill = HERO_PILLS[i % HERO_PILLS.length];
+
+  return <section className="hero-sec" aria-label="Featured highlights">
+    <div className="wrap">
+      <div className="hero-grid">
+        <div>
+          <div className="hero-card" style={{ '--hero-tint': tint }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setMouse({ x: 0, y: 0 }); }} onMouseMove={onMove}>
+            <div className="hero-left">
+              <span className="hero-pill">{pill}</span>
+              <AnimatePresence mode="wait">
+                <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
+                  <h1>{s.title}</h1>
+                  <p style={{ marginTop: 10 }}>{s.sub}</p>
+                </motion.div>
+              </AnimatePresence>
+              <div className="hero-ctas">
+                <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta}</motion.a>
+                <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
+              </div>
+              <div className="hero-points">
+                <span><CheckIcon /> Fresh daily stock</span>
+                <span><TruckIcon /> Kathmandu Valley delivery</span>
+                <span><MessageCircle size={15} /> Order on WhatsApp</span>
+              </div>
             </div>
-            <svg className="scallop" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,0 L12,0 Q24,10 12,20 Q24,30 12,40 Q24,50 12,60 Q24,70 12,80 Q24,90 12,100 Q24,110 12,120 Q24,130 12,140 Q24,150 12,160 Q24,170 12,180 Q24,190 12,200 Q24,210 12,220 Q24,230 12,240 Q24,250 12,260 Q24,270 12,280 Q24,290 12,300 Q24,310 12,320 Q24,330 12,340 Q24,350 12,360 Q24,370 12,380 Q24,390 12,400 L0,400 Z" fill={s.left} />
-            </svg>
+            <div className="hero-right">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={i}
+                  src={s.img}
+                  alt={s.title}
+                  className="hero-right-img"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24, scale: 1.04 }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: mouse.x, y: mouse.y, scale: [1.0, 1.04] }}
+                  exit={{ opacity: 0 }}
+                  transition={{ opacity: { duration: 0.35 }, x: { duration: 0.4, ease: 'easeOut' }, y: { duration: 0.25 }, scale: { duration: 6, ease: 'linear' } }}
+                />
+              </AnimatePresence>
+              <div className="hero-right-fade" aria-hidden="true" />
+            </div>
+            <div className="hero-arrows">
+              <button type="button" className="hero-arr" onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide"><ChevronLeft size={18} /></button>
+              <button type="button" className="hero-arr" onClick={() => setI((i + 1) % SLIDES.length)} aria-label="Next slide"><ChevronRight size={18} /></button>
+            </div>
           </div>
-          <div className="slide-right" style={{ background: s.right }}>
-            <img src={s.img} alt="" className="slide-bg" aria-hidden="true" />
-            <motion.img key={active ? `fg-${i}` : `fg-idle-${k}`} src={s.img} alt={s.title} className="slide-fg" initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }} />
+          <div className="hero-progress-row" role="tablist" aria-label="Slide indicators">
+            {SLIDES.map((sl, k) => (
+              <button type="button" key={sl.title} className="hero-prog-btn" onClick={() => setI(k)} aria-label={`Go to slide ${k + 1}: ${sl.title}`} aria-selected={k === i}>
+                {k === i && (
+                  <motion.span
+                    key={`prog-${i}-${paused}`}
+                    className="hero-prog-fill"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: paused ? 0 : 1 }}
+                    transition={{ duration: paused ? 0 : 6, ease: 'linear' }}
+                  />
+                )}
+              </button>
+            ))}
           </div>
-        </div>;
-      })}
+        </div>
+        <div className="hero-aside">
+          <a href="#products-cold-drinks" className="hero-tile">
+            <img src={IMG.drinksFridge} alt="Cold drinks & juices" loading="lazy" />
+            <div className="hero-tile-scrim" aria-hidden="true" />
+            <div className="hero-tile-body">
+              <span className="hero-tile-tag">Chilled Beverages</span>
+              <h3>Cold Drinks</h3>
+              <span>Shop now <ChevronRight size={15} /></span>
+            </div>
+          </a>
+          <a href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20wholesale%20carton%20rates." target="_blank" rel="noopener noreferrer" className="hero-tile">
+            <img src={IMG.snacksShelf} alt="Wholesale snacks & groceries" loading="lazy" />
+            <div className="hero-tile-scrim" aria-hidden="true" />
+            <div className="hero-tile-body">
+              <span className="hero-tile-tag">Retailers &amp; Cafes</span>
+              <h3>Wholesale Orders</h3>
+              <span>Get carton rates <ChevronRight size={15} /></span>
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
-    <button type="button" className="arr" style={{ left: 14 }} onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide">‹</button>
-    <button type="button" className="arr" style={{ right: 14 }} onClick={() => setI((i + 1) % SLIDES.length)} aria-label="Next slide">›</button>
-    <div className="dots">{SLIDES.map((_, k) => <button type="button" key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={'Slide ' + (k + 1)} />)}</div>
-  </div>
+  </section>;
 }
 
 /* Full-bleed seamless promo slider with infinite forward loop and hover details */
@@ -308,7 +379,7 @@ function Home(pr) {
   const trend = [...P].sort((a, b) => b.pop - a.pop).slice(0, 12);
   const snacks = P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
   const drinks = P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
-  return <><section className="hero-full"><Slider /></section><div className="wrap"><TrustStrip /><FeatureVideoSection /></div>
+  return <><Slider /><div className="wrap"><TrustStrip /><FeatureVideoSection /></div>
     <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
