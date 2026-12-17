@@ -4704,3 +4704,77 @@ body {
         mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 48%);
     }
 }
+
+
+/* ==========================================================================
+   PDP Compact Image Size & Additional Order Details
+   ========================================================================== */
+.pdp-grid {
+    grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
+    gap: 40px;
+}
+
+.pdp-main {
+    max-height: 440px;
+    padding: 20px;
+}
+
+.pdp-opt-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pdp-opt-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.pdp-short-desc {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 560px;
+}
+
+.pdp-quick-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pdp-quick-specs div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+}
+
+.pdp-quick-specs small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.pdp-quick-specs strong {
+    font-size: 13px;
+    color: var(--fg);
+}
+
+@media (max-width: 900px) {
+    .pdp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pdp-main {
+        max-height: 360px;
+    }
+
+    .pdp-quick-specs {
+        grid-template-columns: 1fr 1fr;
+    }
+}

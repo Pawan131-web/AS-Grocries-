@@ -403,19 +403,26 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
   const [tab, setTab] = useState('desc');
   const [lightbox, setLightbox] = useState(false);
   const [variant, setVariant] = useState(0);
+  const [packType, setPackType] = useState('retail');
 
-  useEffect(() => { setQ(1); setImgIdx(0); setTab('desc'); setVariant(0); setLightbox(false); }, [p && p.id]);
+  useEffect(() => { setQ(1); setImgIdx(0); setTab('desc'); setVariant(0); setPackType('retail'); setLightbox(false); }, [p && p.id]);
 
   if (!p) return <div className="wrap empty"><h2>Product not found</h2><p>This product may have been removed or the link is incorrect.</p><a className="btn" href="#products">Back to shop</a></div>;
 
   const imgs = (p.images && p.images.length ? p.images : [p.img]);
   const mainImg = imgs[imgIdx] || p.img;
-  const rel = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 6);
+  const sameCat = P.filter(x => x.cat === p.cat && x.id !== p.id);
+  const extras = [...P].filter(x => x.id !== p.id && x.cat !== p.cat).sort((a, b) => b.pop - a.pop);
+  const rel = [...sameCat, ...extras].slice(0, 6);
   const stockTone = p.stock ? (p.stock < 25 ? 'low' : 'in') : 'out';
   const hasDisc = p.old > p.price;
   const saveRs = hasDisc ? p.old - p.price : 0;
   const savePct = hasDisc ? Math.round((saveRs / p.old) * 100) : 0;
-  const waMsg = encodeURIComponent(`Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${q} (${rs(p.price * q)})`);
+  const waMsg = encodeURIComponent(
+    packType === 'wholesale'
+      ? `Hello Annapurna Suppliers, I would like wholesale/carton rates for:\n- ${p.name} (Qty: ${q} cartons/packs)`
+      : `Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${q} (${rs(p.price * q)})`
+  );
   const waUrl = `https://wa.me/9779801032139?text=${waMsg}`;
 
   const shareProduct = () => {
@@ -429,19 +436,16 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
 
   const specRows = [
     ['Brand', p.brand],
+    ['Category', catName(p.cat)],
     ['Weight / Size', p.weight],
+    ['Availability', p.stock ? `${p.stock} units available` : 'Out of stock'],
     ['Shelf Life', p.shelfLife],
     ['Origin', p.origin],
     ['Storage', p.storage],
     ['Ingredients', p.ingredients]
   ].filter(([, val]) => Boolean(val));
 
-  return <div className="wrap" style={{ paddingBottom: 72 }}>
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
-      <a href="#home">Home</a><ChevronRight size={14} aria-hidden="true" />
-      <a href={'#products-' + p.cat}>{catName(p.cat)}</a><ChevronRight size={14} aria-hidden="true" />
-      <span aria-current="page">{p.name}</span>
-    </nav>
+  return <div className="wrap" style={{ paddingTop: 28, paddingBottom: 72 }}>
     <div className="pdp-grid">
       <div className="pdp-gallery">
         <div className="pdp-main" onClick={() => setLightbox(true)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && setLightbox(true)} aria-label={`Zoom ${p.name}`}>
@@ -454,15 +458,31 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
       <div className="pdp-sticky">
         <p className="pdp-meta">{catName(p.cat)} · {p.brand}</p>
         <h1 className="pdp-title">{p.name}</h1>
-        {p.variants && p.variants.length > 0 && <div className="pdp-variants" role="group" aria-label="Pack size">
-          {p.variants.map((v, idx) => <button type="button" key={v} className={'pdp-var' + (variant === idx ? ' on' : '')} onClick={() => setVariant(idx)}>{v}</button>)}
-        </div>}
         <div className="pdp-price-row">
           <span className="price">{rs(p.price)}</span>
           {hasDisc && <span className="old">{rs(p.old)}</span>}
           {hasDisc && <span className="pdp-save">You save {rs(saveRs)} ({savePct}%)</span>}
         </div>
-        <span className={`stock-pill ${stockTone}`}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Sold out'}</span>
+        <span className={`stock-pill ${stockTone}`} style={{ alignSelf: 'flex-start' }}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Sold out'}</span>
+        <div className="pdp-opt-group">
+          <span className="pdp-opt-label">Order Option</span>
+          <div className="pdp-variants" role="group" aria-label="Order option">
+            <button type="button" className={'pdp-var' + (packType === 'retail' ? ' on' : '')} onClick={() => setPackType('retail')}>Single Unit (Retail)</button>
+            <button type="button" className={'pdp-var' + (packType === 'wholesale' ? ' on' : '')} onClick={() => setPackType('wholesale')}>Carton / Wholesale</button>
+          </div>
+        </div>
+        {p.variants && p.variants.length > 0 && <div className="pdp-opt-group">
+          <span className="pdp-opt-label">Pack Size</span>
+          <div className="pdp-variants" role="group" aria-label="Pack size">
+            {p.variants.map((v, idx) => <button type="button" key={v} className={'pdp-var' + (variant === idx ? ' on' : '')} onClick={() => setVariant(idx)}>{v}</button>)}
+          </div>
+        </div>}
+        <p className="pdp-short-desc">{p.desc || `${p.name} by ${p.brand}. Stocked fresh daily for retail and bulk store supply in Kathmandu Valley.`}</p>
+        <div className="pdp-quick-specs">
+          {p.weight && <div><small>Pack / Size</small><strong>{p.weight}</strong></div>}
+          <div><small>Brand</small><strong>{p.brand}</strong></div>
+          <div><small>Category</small><strong>{catName(p.cat)}</strong></div>
+        </div>
         <div className="pdp-actions">
           <Qty v={q} set={setQ} />
           <motion.button type="button" className="btn btn-primary-lg" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id, q)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
