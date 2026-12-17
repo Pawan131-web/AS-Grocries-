@@ -15,11 +15,21 @@ const pool = mysql.createPool({
   timezone: 'Z'
 });
 
+let testExecutor = null;
+
+export function __setTestExecutor(fn) {
+  if (process.env.NODE_ENV !== 'test') {
+    throw new Error('__setTestExecutor is only allowed when NODE_ENV=test');
+  }
+  testExecutor = fn;
+}
+
 /**
  * Execute a strictly parameterized prepared statement.
  * Never concatenate user input into `sql`.
  */
 export async function query(sql, params = []) {
+  if (testExecutor) return testExecutor(sql, params);
   const [rows] = await pool.execute(sql, params);
   return rows;
 }
@@ -30,6 +40,15 @@ export async function queryOne(sql, params = []) {
 }
 
 export async function withTransaction(fn) {
+  if (testExecutor) {
+    return fn({
+      execute: async (sql, params = []) => testExecutor(sql, params),
+      queryOne: async (sql, params = []) => {
+        const rows = await testExecutor(sql, params);
+        return rows[0] || null;
+      }
+    });
+  }
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
