@@ -4541,94 +4541,135 @@ body {
 
 
 /* ==========================================================================
-   Editorial Pure-White 9:16 Video Showcase (Zero Letterbox Bars)
+   Editorial Background-Video Showcase (Everything You Need style)
    ========================================================================== */
-.video-split {
-    display: grid;
-    grid-template-columns: minmax(240px, 310px) 1fr;
-    gap: 48px;
-    align-items: center;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
+.video-banner {
+    position: relative;
     border-radius: 24px;
-    padding: 36px 48px;
-    box-shadow: var(--shadow-sm);
-}
-
-.video-split.rev {
-    grid-template-columns: 1fr minmax(240px, 310px);
-}
-
-.video-box {
-    aspect-ratio: 9 / 16;
-    max-height: 460px;
-    width: 100%;
-    margin-inline: auto;
-    border-radius: 20px;
     overflow: hidden;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
+    background: #0B0B0C;
+    color: #FFFFFF;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
 }
 
-.video-box video,
-.video-box img {
+.video-banner-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 68%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: #0B0B0C;
+}
+
+.video-banner-bg video,
+.video-banner-bg img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
-    background: #FFFFFF;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%);
 }
 
-.video-split .delivery-copy h2 {
-    font-size: clamp(26px, 3vw, 38px);
+.video-banner-body {
+    position: relative;
+    z-index: 2;
+    max-width: 56%;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.video-banner-kicker {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.video-banner-body h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.12;
+    color: #FFFFFF;
+}
+
+.video-banner-body p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 480px;
+}
+
+.video-banner-list {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.video-banner-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.video-banner-list svg {
     color: #E11D2E;
-    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
-.video-split .delivery-copy p {
-    font-size: 16px;
-    max-width: 520px;
+.video-banner-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
 }
 
 @media (max-width: 900px) {
-    .video-split,
-    .video-split.rev {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 24px 20px;
+    .video-banner {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
     }
 
-    .video-box {
-        max-width: 280px;
+    .video-banner-body {
+        max-width: 100%;
+        padding: 28px 22px 18px;
     }
-}
 
+    .video-banner-bg {
+        position: relative;
+        width: 100%;
+        height: 260px;
+    }
 
-/* Frameless editorial video section matching reference (no outer box or border) */
-.video-split {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 16px 0;
-    gap: 48px;
-}
-
-.video-box {
-    border: 0;
-    box-shadow: none;
-    border-radius: 16px;
-    background: #FFFFFF;
-}
-
-.video-split .delivery-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.video-split .delivery-points {
-    align-items: center;
+    .video-banner-bg video,
+    .video-banner-bg img {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 48%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 48%);
+    }
 }

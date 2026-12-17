@@ -279,8 +279,8 @@ function useDataSaver() {
   return saveData;
 }
 
-/* Shared fully-visible video player (object-fit: contain, lazy load, pause offscreen) */
-function VideoPlayer({ mp4, webm, poster, alt }) {
+/* Background video layer for editorial showcase banners */
+function VideoBgLayer({ mp4, webm, poster, alt }) {
   const boxRef = useRef(null);
   const vidRef = useRef(null);
   const [near, setNear] = useState(false);
@@ -299,7 +299,7 @@ function VideoPlayer({ mp4, webm, poster, alt }) {
         v.pause();
         setPlaying(false);
       }
-    }, { rootMargin: '150px', threshold: 0.2 });
+    }, { rootMargin: '150px', threshold: 0.15 });
     io.observe(boxRef.current);
     return () => io.disconnect();
   }, [saveData]);
@@ -315,7 +315,7 @@ function VideoPlayer({ mp4, webm, poster, alt }) {
     }
   };
 
-  return <div className="video-box" ref={boxRef}>
+  return <div className="video-banner-bg" ref={boxRef}>
     {saveData ? (
       <img src={poster} alt={alt} loading="lazy" />
     ) : (
@@ -325,47 +325,55 @@ function VideoPlayer({ mp4, webm, poster, alt }) {
           {near && mp4 && <source src={mp4} type="video/mp4" />}
         </video>
         <button type="button" className="video-toggle" onClick={toggle} aria-label={playing ? 'Pause video' : 'Play video'}>
-          {playing ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}
+          {playing ? <Pause size={18} strokeWidth={1.8} /> : <Play size={18} strokeWidth={1.8} fill="currentColor" />}
         </button>
       </>
     )}
   </div>;
 }
 
-/* Video 1: Fresh from our warehouse / How we deliver (after category row) */
+/* Video 1: Editorial background-video banner after category row */
 function FeatureVideoSection() {
   return <RevealSection aria-label="Fresh from our warehouse">
-    <div className="video-split">
-      <VideoPlayer mp4="/videos/ad-1-opt.mp4" webm="/videos/ad-1-opt.webm" poster="/videos/ad-1-poster.jpg" alt="Annapurna Suppliers fresh stock showcase" />
-      <div className="delivery-copy">
-        <h2>Fresh From Our Warehouse</h2>
+    <div className="video-banner">
+      <div className="video-banner-body">
+        <span className="video-banner-kicker">Annapurna Suppliers · Kathmandu</span>
+        <h2>Fresh From Our Warehouse, Ready Today.</h2>
         <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight from our counter.</p>
-        <ul className="delivery-points" style={{ marginBottom: 20 }}>
-          <li><CheckIcon /> Verified daily stock from top brands</li>
-          <li><CheckIcon /> Same-day delivery across Kathmandu Valley</li>
-          <li><CheckIcon /> Order in seconds via WhatsApp</li>
+        <ul className="video-banner-list">
+          <li><CheckIcon /> Verified daily stock</li>
+          <li><TruckIcon /> Same-day valley delivery</li>
+          <li><ShieldIcon /> Direct supplier pricing</li>
         </ul>
-        <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
+        <div className="video-banner-acts">
+          <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
+          <motion.a href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" className="btn btn-wa" whileTap={{ scale: 0.97 }}><WhatsAppIcon size={18} /> Order on WhatsApp</motion.a>
+        </div>
       </div>
+      <VideoBgLayer mp4="/videos/ad-1-opt.mp4" webm="/videos/ad-1-opt.webm" poster="/videos/ad-1-poster.jpg" alt="Annapurna Suppliers fresh stock showcase" />
     </div>
   </RevealSection>;
 }
 
-/* Video 2: Wholesale and bulk orders */
+/* Video 2: Wholesale and bulk orders editorial banner */
 function WholesaleVideoSection() {
   return <RevealSection aria-label="Wholesale and bulk orders">
-    <div className="video-split rev">
-      <div className="delivery-copy">
-        <h2>Wholesale &amp; Bulk Orders</h2>
+    <div className="video-banner">
+      <div className="video-banner-body">
+        <span className="video-banner-kicker">Retailers &amp; Cafes · Bulk Supply</span>
+        <h2>Wholesale &amp; Bulk Orders Made Simple.</h2>
         <p>Stocking a retail store, cafe, or office pantry in Kathmandu Valley? Get direct supplier carton rates with fast dispatch.</p>
-        <ul className="delivery-points" style={{ marginBottom: 20 }}>
-          <li><CheckIcon /> Direct distributor pricing on cartons</li>
-          <li><CheckIcon /> Flexible mixed-item bulk orders</li>
-          <li><CheckIcon /> Dedicated WhatsApp counter support</li>
+        <ul className="video-banner-list">
+          <li><CheckIcon /> Carton &amp; bulk discounts</li>
+          <li><TruckIcon /> Flexible mixed-item orders</li>
+          <li><MessageCircle size={16} strokeWidth={1.8} /> Dedicated WhatsApp counter</li>
         </ul>
-        <motion.a className="btn btn-wa" whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20bulk%20orders." target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={18} /> Get Wholesale Quote</motion.a>
+        <div className="video-banner-acts">
+          <motion.a className="btn btn-wa" whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20bulk%20orders." target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Get Wholesale Quote</motion.a>
+          <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Browse Catalog <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
+        </div>
       </div>
-      <VideoPlayer mp4="/videos/ad-2-opt.mp4" webm="/videos/ad-2-opt.webm" poster="/videos/ad-2-poster.jpg" alt="Annapurna Suppliers wholesale and bulk delivery" />
+      <VideoBgLayer mp4="/videos/ad-2-opt.mp4" webm="/videos/ad-2-opt.webm" poster="/videos/ad-2-poster.jpg" alt="Annapurna Suppliers wholesale and bulk delivery" />
     </div>
   </RevealSection>;
 }
