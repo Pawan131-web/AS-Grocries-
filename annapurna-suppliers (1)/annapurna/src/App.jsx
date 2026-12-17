@@ -98,9 +98,15 @@ function EmptyCartArt() {
 
 function PageLoader({ show }) {
   return <AnimatePresence>
-    {show && <motion.div className="page-loader" role="status" aria-label="Loading Annapurna Suppliers" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
-      <motion.img src="/Image/logo-transparent.png" alt="Annapurna Suppliers" className="page-loader-logo" animate={{ scale: [1, 1.07, 1], opacity: [0.9, 1, 0.9] }} transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }} />
-      <span className="page-loader-name">ANNAPURNA SUPPLIERS</span>
+    {show && <motion.div className="page-loader" role="status" aria-label="Loading Annapurna Suppliers" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
+      <motion.img
+        src="/Image/logo-transparent.png"
+        alt="Annapurna Suppliers"
+        className="page-loader-logo"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: [0.96, 1.05, 1], y: [0, -5, 0] }}
+        transition={{ duration: 0.85, ease: 'easeInOut' }}
+      />
     </motion.div>}
   </AnimatePresence>;
 }
