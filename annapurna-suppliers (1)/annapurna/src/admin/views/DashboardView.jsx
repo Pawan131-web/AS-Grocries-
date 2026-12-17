@@ -60,7 +60,7 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
           <p>Live store performance, inventory health, and recent activity across Kathmandu Valley.</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <label style={{ fontSize: 12.5, color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <label style={{ fontSize: 12.5, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             Range:
             <select className="adm-select" value={days} onChange={e => setDays(Number(e.target.value))}>
               <option value={7}>Last 7 days</option>
@@ -74,7 +74,7 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
 
       {/* Quick Actions */}
       <div className="adm-card" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <strong style={{ fontSize: 13, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quick Actions</strong>
+        <strong style={{ fontSize: 13, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quick Actions</strong>
         <div className="adm-quick-actions">
           <button type="button" className="btn sm" onClick={() => onNavigate && onNavigate('products', { openAddProduct: true })}><Plus size={15} /> Add Product</button>
           <button type="button" className="btn alt sm" onClick={() => onNavigate && onNavigate('orders')}><ShoppingBag size={15} /> Manage Orders</button>
@@ -163,7 +163,7 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
         <div className="adm-card">
           <div className="adm-card-hdr">
             <h3>Revenue Trend (Last {days} Days)</h3>
-            <span style={{ fontSize: 12, color: '#64748B' }}>AOV (30d): <strong>{rs(data.kpi30d?.aov || 0)}</strong></span>
+            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>AOV (30d): <strong>{rs(data.kpi30d?.aov || 0)}</strong></span>
           </div>
           {!data.dailySales?.length ? (
             <EmptyState icon={BarChart3} title="No sales in this range" subtitle="Orders placed via the storefront or WhatsApp will chart here." />
@@ -172,7 +172,7 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
               {data.dailySales.map(d => (
                 <div className="adm-bar-col" key={d.day} title={`${d.day}: ${rs(d.revenue)} (${d.orders} orders)`}>
                   <div className="adm-bar" style={{ height: `${Math.max(6, Math.round((Number(d.revenue) / maxRev) * 100))}%` }} />
-                  <span style={{ fontSize: 10, color: '#64748B' }}>{d.day.slice(5)}</span>
+                  <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{d.day.slice(5)}</span>
                 </div>
               ))}
             </div>
@@ -189,16 +189,16 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {data.statusCounts.map(s => (
-                  <div key={s.status} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '5px 10px', borderRadius: 9 }}>
+                  <div key={s.status} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--adm-table-head)', border: '1px solid var(--adm-border)', padding: '5px 10px', borderRadius: 9 }}>
                     <StatusBadge status={s.status} />
                     <strong style={{ fontSize: 13 }}>{s.cnt}</strong>
-                    <span style={{ fontSize: 11.5, color: '#64748B' }}>({Math.round((Number(s.cnt) / totalStatusOrders) * 100)}%)</span>
+                    <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>({Math.round((Number(s.cnt) / totalStatusOrders) * 100)}%)</span>
                   </div>
                 ))}
               </div>
               {data.salesByCategory?.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <small style={{ fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Top Categories by Revenue</small>
+                  <small style={{ fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Top Categories by Revenue</small>
                   {data.salesByCategory.map(c => (
                     <div key={c.category}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, marginBottom: 3 }}>
@@ -226,8 +226,8 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {data.topProducts.map((p, idx) => (
-                <div key={p.product_id || p.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingBottom: 8, borderBottom: '1px solid #F1F5F9', fontSize: 13.5 }}>
-                  <span><strong style={{ color: '#E11D2E', marginRight: 6 }}>#{idx + 1}</strong>{p.name}</span>
+                <div key={p.product_id || p.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingBottom: 8, borderBottom: '1px solid var(--adm-border)', fontSize: 13.5 }}>
+                  <span><strong style={{ color: 'var(--accent-text)', marginRight: 6 }}>#{idx + 1}</strong>{p.name}</span>
                   <span style={{ whiteSpace: 'nowrap' }}><strong>{p.units}</strong> units · <strong>{rs(p.revenue)}</strong></span>
                 </div>
               ))}
@@ -245,8 +245,8 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {data.lowStock.map(p => (
-                <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, paddingBottom: 6, borderBottom: '1px solid #F1F5F9' }}>
-                  <span><strong>{p.name}</strong> <span style={{ color: '#64748B' }}>({p.sku})</span></span>
+                <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, paddingBottom: 6, borderBottom: '1px solid var(--adm-border)' }}>
+                  <span><strong>{p.name}</strong> <span style={{ color: 'var(--text-muted)' }}>({p.sku})</span></span>
                   <StatusBadge status={p.stock <= 0 ? 'out' : 'low'} label={p.stock <= 0 ? 'Out of stock' : `${p.stock} left`} />
                 </div>
               ))}
@@ -274,7 +274,7 @@ export function DashboardView({ onOpenOrder, onNavigate }) {
                     <td>{o.customer_name}</td>
                     <td><strong>{rs(o.total)}</strong></td>
                     <td><StatusBadge status={o.status} /></td>
-                    <td style={{ color: '#64748B' }}>{new Date(o.created_at).toLocaleString()}</td>
+                    <td style={{ color: 'var(--text-muted)' }}>{new Date(o.created_at).toLocaleString()}</td>
                     <td><button type="button" className="btn alt sm" onClick={() => onOpenOrder(o.id)}>View</button></td>
                   </tr>
                 ))}

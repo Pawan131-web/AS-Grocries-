@@ -20,8 +20,8 @@ export function StatusBadge({ status, label }) {
 export function EmptyState({ icon: Icon = Inbox, title = 'No records found', subtitle = 'There is nothing to display yet.', action }) {
   return (
     <div className="adm-empty">
-      <Icon size={32} strokeWidth={1.5} color="#94A3B8" />
-      <strong style={{ fontSize: 15, color: '#0F172A' }}>{title}</strong>
+      <Icon size={32} strokeWidth={1.5} color="var(--text-muted)" />
+      <strong style={{ fontSize: 15, color: 'var(--text)' }}>{title}</strong>
       <span style={{ fontSize: 13 }}>{subtitle}</span>
       {action}
     </div>
@@ -128,7 +128,7 @@ export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', 
           </span>
           <h3 style={{ margin: 0, fontFamily: 'Sora, sans-serif', fontSize: 17 }}>{title}</h3>
         </div>
-        <p style={{ margin: 0, fontSize: 13.5, color: '#64748B', lineHeight: 1.5 }}>{message}</p>
+        <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-muted)', lineHeight: 1.5 }}>{message}</p>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 6 }}>
           <button type="button" className="btn alt sm" onClick={onCancel}>Cancel</button>
           <button type="button" className="btn sm" onClick={onConfirm}>{confirmLabel}</button>

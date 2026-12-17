@@ -317,7 +317,7 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
       {/* Filter & Search Bar */}
       <div className="adm-filter-bar">
         <div style={{ position: 'relative', flex: '1 1 220px' }}>
-          <Search size={14} color="#64748B" style={{ position: 'absolute', left: 10, top: 11 }} />
+          <Search size={14} color="var(--text-muted)" style={{ position: 'absolute', left: 10, top: 11 }} />
           <input
             className="adm-input"
             style={{ width: '100%', paddingLeft: 30 }}
@@ -396,8 +396,8 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
 
       {/* Bulk Action Bar */}
       {selected.length > 0 && (
-        <div className="adm-card" style={{ padding: '10px 16px', background: '#FFF1F2', borderColor: '#FECDD3', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-          <strong style={{ fontSize: 13.5, color: '#9F1239' }}>{selected.length} products selected</strong>
+        <div className="adm-card" style={{ padding: '10px 16px', background: 'var(--accent-soft)', borderColor: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+          <strong style={{ fontSize: 13.5, color: 'var(--accent-text)' }}>{selected.length} products selected</strong>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" className="btn alt sm" onClick={() => bulkAction('activate')}>Activate</button>
             <button type="button" className="btn alt sm" onClick={() => bulkAction('deactivate')}>Deactivate</button>
@@ -461,17 +461,17 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
                         <img className="adm-thumb" src={p.image || '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'} alt={p.name} loading="lazy" />
                         <div>
                           <strong style={{ display: 'block', lineHeight: 1.3 }}>{p.name}</strong>
-                          {p.unit && <span style={{ fontSize: 11.5, color: '#64748B' }}>{p.unit}</span>}
+                          {p.unit && <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{p.unit}</span>}
                         </div>
                       </div>
                     </td>
-                    <td style={{ fontFamily: 'monospace', fontSize: 12, color: '#475569' }}>{p.sku}</td>
+                    <td style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--text-muted)' }}>{p.sku}</td>
                     <td>{p.category_name}</td>
-                    <td>{p.brand || <span style={{ color: '#94A3B8' }}>—</span>}</td>
+                    <td>{p.brand || <span style={{ color: 'var(--text-muted)' }}>—</span>}</td>
                     <td>
                       <strong>{rs(p.price)}</strong>
                       {Number(p.old_price) > Number(p.price) && (
-                        <div style={{ fontSize: 11.5, color: '#94A3B8', textDecoration: 'line-through' }}>{rs(p.old_price)}</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-muted)', textDecoration: 'line-through' }}>{rs(p.old_price)}</div>
                       )}
                     </td>
                     <td>
@@ -494,10 +494,10 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
                       <div style={{ display: 'flex', gap: 4 }}>
                         {Boolean(p.is_featured) && <span className="adm-pill info" title="Featured"><Star size={11} /></span>}
                         {Boolean(p.is_trending) && <span className="adm-pill warn" title="Trending"><Flame size={11} /></span>}
-                        {!p.is_featured && !p.is_trending && <span style={{ color: '#94A3B8', fontSize: 12 }}>—</span>}
+                        {!p.is_featured && !p.is_trending && <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>—</span>}
                       </div>
                     </td>
-                    <td style={{ fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>
+                    <td style={{ fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                       {p.updated_at ? new Date(p.updated_at).toLocaleDateString() : '—'}
                     </td>
                     <td>
@@ -514,7 +514,7 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
                               <Copy size={13} />
                             </button>
                             <button type="button" className="btn ghost sm" onClick={() => setConfirmDel({ type: 'single', id: p.id, name: p.name })} title="Delete product" aria-label={`Delete ${p.name}`}>
-                              <Trash2 size={14} color="#DC2626" />
+                              <Trash2 size={14} color="var(--danger)" />
                             </button>
                           </>
                         ) : (
@@ -552,16 +552,16 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
               <button type="button" className="btn ghost sm" onClick={() => setViewing(null)}><X size={16} /></button>
             </div>
             <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-              <img src={viewing.image || '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'} alt={viewing.name} style={{ width: 120, height: 120, objectFit: 'contain', borderRadius: 10, border: '1px solid #E2E8F0', background: '#F8FAFC' }} />
+              <img src={viewing.image || '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'} alt={viewing.name} style={{ width: 120, height: 120, objectFit: 'contain', borderRadius: 10, border: '1px solid var(--border)', background: '#F5F4F1' }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 13.5 }}>
                 <div><strong>SKU:</strong> {viewing.sku}</div>
                 <div><strong>Category:</strong> {viewing.category_name}</div>
                 <div><strong>Brand:</strong> {viewing.brand || 'Unspecified'}</div>
-                <div><strong>Price:</strong> {rs(viewing.price)} {Number(viewing.old_price) > Number(viewing.price) && <span style={{ textDecoration: 'line-through', color: '#94A3B8' }}>{rs(viewing.old_price)}</span>}</div>
+                <div><strong>Price:</strong> {rs(viewing.price)} {Number(viewing.old_price) > Number(viewing.price) && <span style={{ textDecoration: 'line-through', color: 'var(--text-muted)' }}>{rs(viewing.old_price)}</span>}</div>
                 <div><strong>Stock:</strong> {viewing.stock} {viewing.unit}</div>
               </div>
             </div>
-            {viewing.description && <p style={{ margin: 0, fontSize: 13.5, color: '#475569', lineHeight: 1.5 }}>{viewing.description}</p>}
+            {viewing.description && <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-muted)', lineHeight: 1.5 }}>{viewing.description}</p>}
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button type="button" className="btn alt sm" onClick={() => setViewing(null)}>Close</button>
               <button type="button" className="btn sm" onClick={() => { const id = viewing.id; setViewing(null); openEdit(id); }}>Edit Product</button>
@@ -580,7 +580,7 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
             </div>
 
             {formErr && (
-              <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '9px 12px', borderRadius: 9, fontSize: 13, fontWeight: 600 }}>
+              <div style={{ background: 'var(--danger-bg)', border: '1px solid var(--danger)', color: 'var(--danger)', padding: '9px 12px', borderRadius: 9, fontSize: 13, fontWeight: 600 }}>
                 {formErr}
               </div>
             )}
@@ -655,18 +655,18 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
               </div>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {(editing.images || []).map((im, idx) => (
-                  <div key={idx} style={{ position: 'relative', border: '1px solid #E2E8F0', borderRadius: 10, padding: 4, background: '#FFFFFF' }}>
+                  <div key={idx} style={{ position: 'relative', border: '1px solid var(--border)', borderRadius: 10, padding: 4, background: '#F5F4F1' }}>
                     <img src={im.url} alt="" style={{ width: 68, height: 68, objectFit: 'contain', display: 'block' }} />
                     <button
                       type="button"
                       onClick={() => setEditing({ ...editing, images: editing.images.filter((_, j) => j !== idx) })}
-                      style={{ position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: 999, border: 0, background: '#E11D2E', color: '#FFFFFF', cursor: 'pointer', fontSize: 11 }}
+                      style={{ position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: 999, border: 0, background: 'var(--accent)', color: 'var(--accent-fg)', cursor: 'pointer', fontSize: 11 }}
                       aria-label="Remove image"
                     >×</button>
                   </div>
                 ))}
                 {(!editing.images || editing.images.length === 0) && (
-                  <span style={{ fontSize: 12.5, color: '#64748B' }}>No images attached yet. Upload or pick from the media library.</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>No images attached yet. Upload or pick from the media library.</span>
                 )}
               </div>
             </div>
@@ -725,7 +725,7 @@ export function ProductsView({ notify, askReauth, initialQuery = '', launchActio
                   setMediaPickerOpen(false);
                 }}>
                   <div className="adm-media-thumb" style={{ aspectRatio: '4/3' }}><img src={m.url} alt={m.alt} loading="lazy" /></div>
-                  <div className="adm-media-body"><small style={{ fontSize: 11, color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.alt}</small></div>
+                  <div className="adm-media-body"><small style={{ fontSize: 11, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.alt}</small></div>
                 </div>
               ))}
             </div>

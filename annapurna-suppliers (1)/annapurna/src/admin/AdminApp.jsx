@@ -243,11 +243,11 @@ export default function AdminApp() {
             <button type="button" className="btn ghost sm mob" onClick={() => setMobNav(v => !v)} aria-label="Toggle menu">
               <Menu size={18} />
             </button>
-            <div style={{ fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}>
-              {groupLabel} / <strong style={{ color: '#0F172A' }}>{pageLabel}</strong>
+            <div style={{ fontSize: 13, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+              {groupLabel} / <strong style={{ color: 'var(--text)' }}>{pageLabel}</strong>
             </div>
             <form className="adm-topbar-search" onSubmit={handleGlobalSearch} role="search">
-              <Search size={15} color="#64748B" />
+              <Search size={15} color="var(--text-muted)" />
               <input
                 type="search"
                 value={globalQuery}
@@ -277,9 +277,9 @@ export default function AdminApp() {
 
         <main className="adm-content">
           {!admin.totpEnabled && tab === 'dashboard' && (
-            <div className="adm-card" style={{ borderColor: '#FDE68A', background: '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: '#92400E' }}>
-                <ShieldAlert size={18} color="#D97706" />
+            <div className="adm-card" style={{ borderColor: 'var(--warning)', background: 'var(--warning-bg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: 'var(--warning)' }}>
+                <ShieldAlert size={18} color="var(--warning)" />
                 <span><strong>Two-Factor Authentication (2FA)</strong> is not enabled yet on your account.</span>
               </div>
               <button type="button" className="btn sm" onClick={() => navigate('security')}>Configure 2FA in Security</button>
@@ -308,7 +308,7 @@ export default function AdminApp() {
               <h2 style={{ margin: 0, fontSize: 18 }}>Password Required</h2>
               <button type="button" className="btn ghost sm" onClick={() => setReauth(null)}><X size={16} /></button>
             </div>
-            <p style={{ margin: 0, fontSize: 13.5, color: '#64748B' }}>{reauth.prompt}</p>
+            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--text-muted)' }}>{reauth.prompt}</p>
             <label className="adm-field">
               Current Password
               <input type="password" value={reauthPass} onChange={e => setReauthPass(e.target.value)} required autoFocus />

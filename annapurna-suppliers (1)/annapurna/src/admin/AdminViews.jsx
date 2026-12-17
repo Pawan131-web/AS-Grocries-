@@ -101,7 +101,7 @@ export function OrdersView({ selectedId, setSelectedId, notify }) {
           <h2 style={{ margin: 0, fontFamily: 'Sora, sans-serif' }}>Order {o.order_number}</h2>
           <StatusBadge status={o.status} />
         </div>
-        <p style={{ margin: '0 0 16px', color: '#64748B', fontSize: 13.5 }}>
+        <p style={{ margin: '0 0 16px', color: 'var(--text-muted)', fontSize: 13.5 }}>
           {o.customer_name} · {o.phone} · {o.area} {o.address ? `(${o.address})` : ''}
         </p>
         <div className="adm-table-wrap" style={{ marginBottom: 16 }}>
@@ -118,9 +118,9 @@ export function OrdersView({ selectedId, setSelectedId, notify }) {
           <span>Subtotal: <strong>{rs(o.subtotal)}</strong></span>
           <span>Discount: <strong>-{rs(o.discount)}</strong></span>
           <span>Delivery: <strong>{rs(o.delivery_fee)}</strong></span>
-          <span>Grand Total: <strong style={{ color: '#E11D2E' }}>{rs(o.total)}</strong></span>
+          <span>Grand Total: <strong style={{ color: 'var(--accent-text)' }}>{rs(o.total)}</strong></span>
         </div>
-        <form className="no-print" onSubmit={saveStatus} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, alignItems: 'end', borderTop: '1px solid #E2E8F0', paddingTop: 16 }}>
+        <form className="no-print" onSubmit={saveStatus} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, alignItems: 'end', borderTop: '1px solid var(--border)', paddingTop: 16 }}>
           <label className="adm-field">Status
             <select value={nextStatus} onChange={e => setNextStatus(e.target.value)}>
               {['new', 'confirmed', 'packed', 'out_for_delivery', 'delivered', 'cancelled', 'returned'].map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
@@ -133,7 +133,7 @@ export function OrdersView({ selectedId, setSelectedId, notify }) {
           <button type="submit" className="btn sm">Update Status</button>
         </form>
         <h3 style={{ margin: '20px 0 8px', fontSize: 15 }}>Status History</h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: '#475569' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--text-muted)' }}>
           {detail.history.map(h => <div key={h.id}>{new Date(h.created_at).toLocaleString()} — <strong>{h.to_status}</strong> {h.admin_name ? `by ${h.admin_name}` : ''} {h.note ? `(${h.note})` : ''}</div>)}
         </div>
       </div>
@@ -156,8 +156,8 @@ export function OrdersView({ selectedId, setSelectedId, notify }) {
           <option value="">All Statuses</option>
           {['new', 'confirmed', 'packed', 'out_for_delivery', 'delivered', 'cancelled', 'returned'].map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
         </select>
-        <label style={{ fontSize: 12, color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 5 }}>From <input type="date" className="adm-input" value={from} onChange={e => { setFrom(e.target.value); setPage(1); }} /></label>
-        <label style={{ fontSize: 12, color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 5 }}>To <input type="date" className="adm-input" value={to} onChange={e => { setTo(e.target.value); setPage(1); }} /></label>
+        <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>From <input type="date" className="adm-input" value={from} onChange={e => { setFrom(e.target.value); setPage(1); }} /></label>
+        <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>To <input type="date" className="adm-input" value={to} onChange={e => { setTo(e.target.value); setPage(1); }} /></label>
       </div>
 
       {loading ? <TableSkeleton rows={6} cols={7} /> : !orders.length ? (
@@ -175,7 +175,7 @@ export function OrdersView({ selectedId, setSelectedId, notify }) {
                   <td>{o.area}</td>
                   <td><strong>{rs(o.total)}</strong></td>
                   <td><StatusBadge status={o.status} /></td>
-                  <td style={{ color: '#64748B' }}>{new Date(o.created_at).toLocaleDateString()}</td>
+                  <td style={{ color: 'var(--text-muted)' }}>{new Date(o.created_at).toLocaleDateString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -247,7 +247,7 @@ export function CustomersView({ notify, askReauth }) {
                 <tr key={c.id}>
                   <td><strong>{c.name}</strong></td>
                   <td>{c.phone}</td>
-                  <td>{c.address || <span style={{ color: '#94A3B8' }}>—</span>}</td>
+                  <td>{c.address || <span style={{ color: 'var(--text-muted)' }}>—</span>}</td>
                   <td>{c.order_count}</td>
                   <td><strong>{rs(c.total_spent)}</strong></td>
                   <td><StatusBadge status={c.is_wholesale ? 'info' : 'muted'} label={c.is_wholesale ? 'Wholesale' : 'Retail'} /></td>
@@ -331,7 +331,7 @@ export function CouponsView({ notify }) {
                   <td>{c.type === 'percent' ? `${c.value}%` : rs(c.value)}</td>
                   <td>{rs(c.min_order)}</td>
                   <td>{c.used_count}{c.usage_limit ? ` / ${c.usage_limit}` : ''}</td>
-                  <td style={{ color: '#64748B' }}>{c.ends_at ? new Date(c.ends_at).toLocaleDateString() : 'Never'}</td>
+                  <td style={{ color: 'var(--text-muted)' }}>{c.ends_at ? new Date(c.ends_at).toLocaleDateString() : 'Never'}</td>
                   <td><StatusBadge status={c.is_active ? 'active' : 'inactive'} label={c.is_active ? 'Active' : 'Inactive'} /></td>
                   <td><button type="button" className="btn alt sm" onClick={() => toggle(c)}>{c.is_active ? 'Disable' : 'Enable'}</button></td>
                 </tr>
@@ -406,14 +406,14 @@ export function BannersView({ notify }) {
                 <tr key={b.id}>
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <img src={b.image} alt={b.title} style={{ width: 88, height: 48, objectFit: 'cover', borderRadius: 8, border: '1px solid #E2E8F0' }} />
-                      <div><strong>{b.title}</strong><div style={{ fontSize: 12, color: '#64748B' }}>{b.subtitle}</div></div>
+                      <img src={b.image} alt={b.title} style={{ width: 88, height: 48, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--border)' }} />
+                      <div><strong>{b.title}</strong><div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{b.subtitle}</div></div>
                     </div>
                   </td>
                   <td><span className="adm-pill info">{b.cta_text} → {b.cta_link}</span></td>
                   <td>{b.sort_order}</td>
                   <td style={{ textAlign: 'right' }}>
-                    <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(b.id)}><Trash2 size={14} color="#DC2626" /></button>
+                    <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(b.id)}><Trash2 size={14} color="var(--danger)" /></button>
                   </td>
                 </tr>
               ))}
@@ -462,8 +462,8 @@ export function ReportsView({ notify }) {
       </div>
 
       <div className="adm-filter-bar">
-        <label style={{ fontSize: 12.5, color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 6 }}>From <input type="date" className="adm-input" value={from} onChange={e => setFrom(e.target.value)} /></label>
-        <label style={{ fontSize: 12.5, color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 6 }}>To <input type="date" className="adm-input" value={to} onChange={e => setTo(e.target.value)} /></label>
+        <label style={{ fontSize: 12.5, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>From <input type="date" className="adm-input" value={from} onChange={e => setFrom(e.target.value)} /></label>
+        <label style={{ fontSize: 12.5, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>To <input type="date" className="adm-input" value={to} onChange={e => setTo(e.target.value)} /></label>
       </div>
 
       {data && (
@@ -477,7 +477,7 @@ export function ReportsView({ notify }) {
                 {data.byDay.map(d => (
                   <div className="adm-bar-col" key={d.day} title={`${d.day}: ${rs(d.revenue)} (${d.orders} orders)`}>
                     <div className="adm-bar" style={{ height: `${Math.max(6, Math.round((Number(d.revenue) / maxDayRev) * 100))}%` }} />
-                    <span style={{ fontSize: 10, color: '#64748B' }}>{String(d.day).slice(5)}</span>
+                    <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{String(d.day).slice(5)}</span>
                   </div>
                 ))}
               </div>
@@ -490,7 +490,7 @@ export function ReportsView({ notify }) {
               {!data.byCategory?.length ? <EmptyState title="No category sales yet" subtitle="" /> : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {data.byCategory.map(c => (
-                    <div key={c.category} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, paddingBottom: 6, borderBottom: '1px solid #F1F5F9' }}>
+                    <div key={c.category} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, paddingBottom: 6, borderBottom: '1px solid var(--adm-border)' }}>
                       <span>{c.category}</span><strong>{c.units} units · {rs(c.revenue)}</strong>
                     </div>
                   ))}
@@ -502,8 +502,8 @@ export function ReportsView({ notify }) {
               {!data.lowPerforming?.length ? <EmptyState title="No data" subtitle="" /> : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {data.lowPerforming.map(p => (
-                    <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, paddingBottom: 6, borderBottom: '1px solid #F1F5F9' }}>
-                      <span>{p.name}</span><span style={{ color: '#64748B' }}>{p.units_30d} sold (stock: {p.stock})</span>
+                    <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, paddingBottom: 6, borderBottom: '1px solid var(--adm-border)' }}>
+                      <span>{p.name}</span><span style={{ color: 'var(--text-muted)' }}>{p.units_30d} sold (stock: {p.stock})</span>
                     </div>
                   ))}
                 </div>
@@ -599,9 +599,9 @@ export function SecurityView({ admin, onTotpEnabled, notify, askReauth }) {
       {admin && !admin.totpEnabled ? (
         <TotpSetupCard onDone={() => { onTotpEnabled && onTotpEnabled(); notify('2FA enabled on your account'); }} />
       ) : (
-        <div className="adm-card" style={{ display: 'flex', alignItems: 'center', gap: 12, background: '#ECFDF5', borderColor: '#A7F3D0' }}>
-          <ShieldCheck size={20} color="#059669" />
-          <div style={{ fontSize: 13.5, color: '#065F46' }}>
+        <div className="adm-card" style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--success-bg)', borderColor: 'var(--success)' }}>
+          <ShieldCheck size={20} color="var(--success)" />
+          <div style={{ fontSize: 13.5, color: 'var(--success)' }}>
             <strong>Two-Factor Authentication (TOTP) is active</strong> on your account.
           </div>
         </div>
@@ -611,10 +611,10 @@ export function SecurityView({ admin, onTotpEnabled, notify, askReauth }) {
         <div className="adm-card">
           <div className="adm-card-hdr"><h3>Administrator Accounts</h3></div>
           {data.admins.map(a => (
-            <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #F1F5F9', fontSize: 13 }}>
+            <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--adm-border)', fontSize: 13 }}>
               <div>
                 <strong>{a.name}</strong> <StatusBadge status="info" label={a.role} />
-                <div style={{ color: '#64748B', marginTop: 2 }}>{a.email} · 2FA: {a.totp_enabled ? 'On' : 'Off'}</div>
+                <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{a.email} · 2FA: {a.totp_enabled ? 'On' : 'Off'}</div>
               </div>
               <button type="button" className="btn alt sm" onClick={() => askReauth('Confirm password to toggle admin status:', async password => {
                 await adminFetch(`/admins/${a.id}`, { method: 'PUT', body: { is_active: !a.is_active, password } });

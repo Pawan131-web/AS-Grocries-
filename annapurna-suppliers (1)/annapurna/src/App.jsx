@@ -89,10 +89,10 @@ const getWeight = p => {
 
 function EmptyCartArt() {
   return <motion.svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.35 }}>
-    <circle cx="36" cy="36" r="34" fill="#F5F4F1" />
-    <motion.path d="M21 26h4l4 20h17l4-14H28" stroke="#E11D2E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
-    <circle cx="31" cy="52" r="2.5" fill="#0B0B0C" />
-    <circle cx="44" cy="52" r="2.5" fill="#0B0B0C" />
+    <circle cx="36" cy="36" r="34" fill="var(--surface-alt)" />
+    <motion.path d="M21 26h4l4 20h17l4-14H28" stroke="var(--accent-text)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
+    <circle cx="31" cy="52" r="2.5" fill="var(--text)" />
+    <circle cx="44" cy="52" r="2.5" fill="var(--text)" />
   </motion.svg>;
 }
 
@@ -133,7 +133,7 @@ function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} vi
 
 function CartIcon({ size = 22 }) { return <ShoppingCart size={size} strokeWidth={1.8} aria-hidden="true" /> }
 
-function HeartIcon({ filled }) { return <Heart size={18} strokeWidth={1.8} fill={filled ? '#E11D2E' : 'none'} stroke={filled ? '#E11D2E' : 'currentColor'} aria-hidden="true" /> }
+function HeartIcon({ filled }) { return <Heart size={18} strokeWidth={1.8} fill={filled ? 'var(--accent-text)' : 'none'} stroke={filled ? 'var(--accent-text)' : 'currentColor'} aria-hidden="true" /> }
 
 function MenuIcon() { return <Menu size={22} strokeWidth={1.8} aria-hidden="true" /> }
 
@@ -815,13 +815,13 @@ function CartDrawer({ open, onClose }) {
             <span>Delivery charge confirmed on WhatsApp</span>
           </div>
           {totalSavings > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: '#E11D2E' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: 'var(--accent-text)' }}>
               <span>Total savings</span>
               <span>-{rs(totalSavings)}</span>
             </div>
           )}
           {couponInfo && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: '#1F7A4D' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: 'var(--success)' }}>
               <span>Coupon ({couponInfo.code})</span>
               <span>-{rs(couponInfo.discount)}</span>
             </div>
@@ -916,8 +916,8 @@ function Cart() {
         <Qty v={it.quantity} min={1} max={Math.max(1, it.maxStock)} label={it.name} set={val => setQuantity(it.key, val)} onDec={() => decrement(it.key)} onInc={() => increment(it.key)} />
       </div>)}</div>
       <div className="cart-summary">
-        {totalSavings > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: '#E11D2E' }}><span>Total savings</span><span>-{rs(totalSavings)}</span></div>}
-        {couponInfo && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: '#1F7A4D' }}><span>Coupon ({couponInfo.code})</span><span>-{rs(couponInfo.discount)}</span></div>}
+        {totalSavings > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: 'var(--accent-text)' }}><span>Total savings</span><span>-{rs(totalSavings)}</span></div>}
+        {couponInfo && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontWeight: 700, color: 'var(--success)' }}><span>Coupon ({couponInfo.code})</span><span>-{rs(couponInfo.discount)}</span></div>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 12 }}>
           <input type="text" placeholder="Your name (optional)" value={custName} onChange={e => setCustName(e.target.value)} aria-label="Your name" style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />
           <input type="tel" placeholder="Phone (optional)" value={custPhone} onChange={e => setCustPhone(e.target.value)} aria-label="Phone number" style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid var(--line)', fontSize: 13.5 }} />

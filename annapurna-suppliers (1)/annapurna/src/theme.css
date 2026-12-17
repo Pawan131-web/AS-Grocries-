@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Annapurna Suppliers — Shared Theme System (Storefront + Admin)
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* Core Light Tokens */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-alt: #F5F4F1;
+  --border: #E8E6E1;
+  --text: #0B0B0C;
+  --text-muted: #6A6A70;
+
+  /* Brand & Semantic */
+  --accent: #E11D2E;
+  --accent-hover: #B8121F;
+  --accent-text: #E11D2E;
+  --accent-soft: #FDEDEE;
+  --accent-fg: #FFFFFF;
+
+  --success: #059669;
+  --success-bg: #ECFDF5;
+  --warning: #D97706;
+  --warning-bg: #FFFBEB;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --info: #2563EB;
+  --info-bg: #EFF6FF;
+  --purple: #7C3AED;
+  --purple-bg: #F5F3FF;
+  --focus: #F4B400;
+
+  /* Storefront Aliases */
+  --bg-alt: var(--surface-alt);
+  --fg: var(--text);
+  --card: var(--surface);
+  --brand: var(--accent);
+  --brand-hover: var(--accent-hover);
+  --brand-soft: var(--accent-soft);
+  --brand-fg: var(--accent-fg);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --soft: var(--surface-alt);
+  --blush: var(--accent-soft);
+  --error: var(--danger);
+  --error-bg: var(--danger-bg);
+
+  /* Admin Aliases */
+  --adm-bg: #F4F5F7;
+  --adm-card: var(--surface);
+  --adm-ink: var(--text);
+  --adm-muted: var(--text-muted);
+  --adm-border: #E2E8F0;
+  --adm-brand: var(--accent);
+  --adm-brand-hover: var(--accent-hover);
+  --adm-sidebar: #11141B;
+  --adm-sidebar-border: rgba(255, 255, 255, 0.08);
+  --adm-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --adm-sidebar-active: rgba(225, 29, 46, 0.16);
+  --adm-topbar-bg: rgba(255, 255, 255, 0.94);
+  --adm-table-head: #F8FAFC;
+  --adm-row-hover: #F8FAFC;
+  --adm-input-bg: #FFFFFF;
+  --adm-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --adm-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Dark Tokens */
+  --bg: #0B0B0C;
+  --surface: #141416;
+  --surface-raised: #1B1B1E;
+  --surface-alt: #101012;
+  --border: #2A2A2E;
+  --text: #F5F5F4;
+  --text-muted: #A0A0A8;
+
+  /* Brand & Semantic (Dark AA Contrast) */
+  --accent: #E11D2E;
+  --accent-hover: #FF3B4D;
+  --accent-text: #FF4757;
+  --accent-soft: rgba(225, 29, 46, 0.15);
+  --accent-fg: #FFFFFF;
+
+  --success: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --warning: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --danger: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --info: #60A5FA;
+  --info-bg: rgba(59, 130, 246, 0.15);
+  --purple: #C084FC;
+  --purple-bg: rgba(168, 85, 247, 0.15);
+  --focus: #F4B400;
+
+  /* Storefront Aliases */
+  --bg-alt: var(--surface-alt);
+  --fg: var(--text);
+  --card: var(--surface);
+  --brand: var(--accent);
+  --brand-hover: var(--accent-hover);
+  --brand-soft: var(--accent-soft);
+  --brand-fg: var(--accent-fg);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --soft: var(--surface-alt);
+  --blush: var(--accent-soft);
+  --error: var(--danger);
+  --error-bg: var(--danger-bg);
+
+  /* Admin Aliases */
+  --adm-bg: #0B0B0C;
+  --adm-card: #141416;
+  --adm-ink: #F5F5F4;
+  --adm-muted: #A0A0A8;
+  --adm-border: #2A2A2E;
+  --adm-brand: #E11D2E;
+  --adm-brand-hover: #FF3B4D;
+  --adm-sidebar: #000000;
+  --adm-sidebar-border: #1F1F23;
+  --adm-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --adm-sidebar-active: rgba(255, 71, 87, 0.15);
+  --adm-topbar-bg: rgba(20, 20, 22, 0.92);
+  --adm-table-head: #101012;
+  --adm-row-hover: #1B1B1E;
+  --adm-input-bg: #1B1B1E;
+  --adm-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --adm-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Smooth 200ms theme transitions after initial paint */
+html.theme-ready body,
+html.theme-ready .adm-root,
+html.theme-ready .adm-card,
+html.theme-ready .adm-kpi,
+html.theme-ready .adm-sidebar,
+html.theme-ready .adm-topbar,
+html.theme-ready header,
+html.theme-ready footer,
+html.theme-ready .card {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready * {
+    transition-duration: 0.01ms !important;
+  }
+}

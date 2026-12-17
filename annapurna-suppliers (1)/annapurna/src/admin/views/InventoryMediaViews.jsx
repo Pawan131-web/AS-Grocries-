@@ -96,7 +96,7 @@ export function CategoriesView({ notify }) {
                       <strong>{c.name}</strong>
                     </div>
                   </td>
-                  <td style={{ fontFamily: 'monospace', fontSize: 12, color: '#64748B' }}>{c.slug}</td>
+                  <td style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--text-muted)' }}>{c.slug}</td>
                   <td><span className="adm-pill info">{c.product_count} products</span></td>
                   <td>{c.sort_order}</td>
                   <td>
@@ -107,7 +107,7 @@ export function CategoriesView({ notify }) {
                   <td>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
                       <button type="button" className="btn alt sm" onClick={() => setEditing({ ...c, is_active: Boolean(c.is_active) })}>Edit</button>
-                      <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(c)} title="Delete category"><Trash2 size={14} color="#DC2626" /></button>
+                      <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(c)} title="Delete category"><Trash2 size={14} color="var(--danger)" /></button>
                     </div>
                   </td>
                 </tr>
@@ -211,9 +211,9 @@ export function InventoryView({ notify }) {
       {/* Inventory Summary KPIs */}
       <div className="adm-kpis">
         <div className="adm-kpi"><small>Total Products</small><strong>{s.totalProducts || 0}</strong></div>
-        <div className="adm-kpi"><small>Healthy Stock</small><strong style={{ color: '#059669' }}>{s.inStockCount || 0}</strong></div>
-        <div className="adm-kpi"><small>Low Stock</small><strong style={{ color: '#D97706' }}>{s.lowStockCount || 0}</strong></div>
-        <div className="adm-kpi"><small>Out of Stock</small><strong style={{ color: '#DC2626' }}>{s.outOfStockCount || 0}</strong></div>
+        <div className="adm-kpi"><small>Healthy Stock</small><strong style={{ color: 'var(--success)' }}>{s.inStockCount || 0}</strong></div>
+        <div className="adm-kpi"><small>Low Stock</small><strong style={{ color: 'var(--warning)' }}>{s.lowStockCount || 0}</strong></div>
+        <div className="adm-kpi"><small>Out of Stock</small><strong style={{ color: 'var(--danger)' }}>{s.outOfStockCount || 0}</strong></div>
         <div className="adm-kpi"><small>Total Units</small><strong>{Number(s.totalUnits || 0).toLocaleString()}</strong></div>
       </div>
 
@@ -262,7 +262,7 @@ export function InventoryView({ notify }) {
                   {data.lowStock.map(p => (
                     <tr key={p.id}>
                       <td><strong>{p.name}</strong></td>
-                      <td style={{ fontSize: 12, color: '#64748B' }}>{p.sku}</td>
+                      <td style={{ fontSize: 12, color: 'var(--text-muted)' }}>{p.sku}</td>
                       <td><StatusBadge status={p.stock <= 0 ? 'out' : 'low'} label={`${p.stock} / ${p.low_stock_threshold}`} /></td>
                     </tr>
                   ))}
@@ -287,7 +287,7 @@ export function InventoryView({ notify }) {
                       <td><StatusBadge status={l.change_qty > 0 ? 'in' : 'danger'} label={`${l.change_qty > 0 ? '+' : ''}${l.change_qty}`} /></td>
                       <td style={{ textTransform: 'capitalize' }}>{l.reason}</td>
                       <td>{l.admin_name || 'System'}</td>
-                      <td style={{ fontSize: 12, color: '#64748B' }}>{new Date(l.created_at).toLocaleDateString()}</td>
+                      <td style={{ fontSize: 12, color: 'var(--text-muted)' }}>{new Date(l.created_at).toLocaleDateString()}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -386,7 +386,7 @@ export function MediaView({ notify }) {
           </button>
         </div>
         <div style={{ position: 'relative', width: 'min(280px, 100%)' }}>
-          <Search size={14} color="#64748B" style={{ position: 'absolute', left: 10, top: 11 }} />
+          <Search size={14} color="var(--text-muted)" style={{ position: 'absolute', left: 10, top: 11 }} />
           <input className="adm-input" style={{ width: '100%', paddingLeft: 30 }} placeholder="Filter by filename or product..." value={q} onChange={e => setQ(e.target.value)} />
         </div>
       </div>
@@ -403,10 +403,10 @@ export function MediaView({ notify }) {
                 </div>
                 <div className="adm-media-body">
                   <strong style={{ fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.alt || 'Catalog Image'}</strong>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, color: '#64748B' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, color: 'var(--text-muted)' }}>
                     <span>Used by {c.usage_count}</span>
                     <button type="button" className="btn ghost sm" style={{ padding: '2px 6px' }} onClick={() => copyUrl(c.url)} title="Copy URL">
-                      {copiedUrl === c.url ? <Check size={13} color="#059669" /> : <Copy size={13} />}
+                      {copiedUrl === c.url ? <Check size={13} color="var(--success)" /> : <Copy size={13} />}
                     </button>
                   </div>
                 </div>
@@ -426,13 +426,13 @@ export function MediaView({ notify }) {
                 </div>
                 <div className="adm-media-body">
                   <strong style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.filename}</strong>
-                  <span style={{ fontSize: 11, color: '#64748B' }}>{Math.round((f.size_bytes || 0) / 1024)} KB · WebP</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{Math.round((f.size_bytes || 0) / 1024)} KB · WebP</span>
                   <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
                     <button type="button" className="btn alt sm" style={{ flex: 1, padding: '5px 8px' }} onClick={() => copyUrl(f.url)}>
                       {copiedUrl === f.url ? <Check size={13} /> : <Copy size={13} />} Copy
                     </button>
                     <button type="button" className="btn ghost sm" onClick={() => setPreview({ url: f.url, title: f.filename })} aria-label="Preview"><Eye size={13} /></button>
-                    <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(f)} aria-label="Delete"><Trash2 size={13} color="#DC2626" /></button>
+                    <button type="button" className="btn ghost sm" onClick={() => setConfirmDel(f)} aria-label="Delete"><Trash2 size={13} color="var(--danger)" /></button>
                   </div>
                 </div>
               </div>
@@ -448,9 +448,9 @@ export function MediaView({ notify }) {
               <strong style={{ fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{preview.title}</strong>
               <button type="button" className="btn ghost sm" onClick={() => setPreview(null)}><X size={16} /></button>
             </div>
-            <img src={preview.url} alt={preview.title} style={{ width: '100%', maxHeight: 420, objectFit: 'contain', background: '#F8FAFC', borderRadius: 10 }} />
+            <img src={preview.url} alt={preview.title} style={{ width: '100%', maxHeight: 420, objectFit: 'contain', background: 'var(--surface-alt)', borderRadius: 10 }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <code style={{ fontSize: 11.5, color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis' }}>{preview.url}</code>
+              <code style={{ fontSize: 11.5, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{preview.url}</code>
               <button type="button" className="btn alt sm" onClick={() => copyUrl(preview.url)}><Copy size={13} /> Copy URL</button>
             </div>
           </div>
