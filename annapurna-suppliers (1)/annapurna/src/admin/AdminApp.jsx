@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import './admin.css';
 import { adminFetch, ADMIN_API_PREFIX } from './api.js';
+import { ThemeToggle } from '../theme.jsx';
 import { AdminGate, AdminLogin } from './AdminAuth.jsx';
 import {
   DashboardView, OrdersView, ProductsView, CategoriesView, InventoryView,
@@ -259,6 +260,7 @@ export default function AdminApp() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <ThemeToggle />
             <button type="button" className="ib" onClick={() => navigate('orders')} aria-label="Order notifications" title="Recent Orders">
               <Bell size={18} strokeWidth={1.8} />
               {newOrderCount > 0 && <span className="badge">{newOrderCount}</span>}

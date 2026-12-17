@@ -4,6 +4,7 @@ import {
   Sparkles, BarChart3, ShieldCheck, Plus, Trash2, ArrowLeft
 } from 'lucide-react';
 import { adminFetch } from './api.js';
+import { ThemePills } from '../theme.jsx';
 import { TotpSetupCard } from './AdminAuth.jsx';
 import {
   rs, csvDownload, StatusBadge, PaginationBar, TableSkeleton, EmptyState, ConfirmDialog
@@ -534,6 +535,14 @@ export function SettingsView({ notify, askReauth }) {
           <h2>Storefront &amp; Site Settings</h2>
           <p>Control announcement bar, WhatsApp ordering number, delivery thresholds, and footer info.</p>
         </div>
+      </div>
+
+      <div className="adm-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <strong style={{ display: 'block', fontSize: 14 }}>Appearance / Color Theme</strong>
+          <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>Applies across both the Admin Console and Storefront.</span>
+        </div>
+        <ThemePills />
       </div>
 
       <form className="adm-card" onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

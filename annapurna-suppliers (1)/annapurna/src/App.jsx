@@ -7,6 +7,7 @@ import {
 import { rs, BRANDS, IMG, load, save, go } from './data.js';
 import { useCart, cartKey } from './cartStore.jsx';
 import { useStorefront } from './storefrontData.jsx';
+import { ThemeToggle, ThemePills } from './theme.jsx';
 
 async function submitWhatsAppOrder({ items, subtotal, customerName, phone, area, address, note, couponCode, whatsappNumber = '9779801032139' }) {
   const win = window.open('', '_blank', 'noopener,noreferrer');
@@ -1008,7 +1009,7 @@ function Footer() {
     <div><h4>Contact &amp; Hours</h4><p>{settings.contact_address || 'Kathmandu Valley, Nepal'}</p><p><a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p><p>{settings.contact_email || 'hello@annapurnasuppliers.example'}</p><p>{settings.opening_hours || 'Open daily: 7:00 AM – 8:00 PM'}</p></div>
     <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
     <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span></div>
-    <div className="f-bottom"><span>© 2026 {settings.store_name || 'Annapurna Suppliers'}. All Rights Reserved.</span><div className="f-legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div></div></div></footer>
+    <div className="f-bottom"><span>© 2026 {settings.store_name || 'Annapurna Suppliers'}. All Rights Reserved.</span><div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}><ThemePills compact /><div className="f-legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div></div></div></div></footer>
 }
 
 function Wishlist({ wish, ...pr }) {
@@ -1128,6 +1129,7 @@ function StorefrontApp() {
         <SearchBox hq={hq} setHq={setHq} onSearch={search} onPick={pickSearch} className="d" />
         <div className="hdr-right">
           <motion.a whileTap={{ scale: 0.97 }} href={`https://wa.me/${settings.whatsapp_number}?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates.`} target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
+          <ThemeToggle />
           <a href="#wishlist" className="ib cart-btn" aria-label={`Wishlist (${wish.length} saved)`}><HeartIcon filled={wish.length > 0} />{wish.length > 0 && <span className="badge badge-wish">{wish.length}</span>}</a>
           <button type="button" onClick={() => setCartOpen(true)} className="ib cart-btn" aria-label={`Shopping cart (${totalUnits} items)`}><CartIcon size={22} />{totalUnits > 0 && <motion.span key={totalUnits} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{totalUnits}</motion.span>}</button>
         </div>
@@ -1152,6 +1154,7 @@ function StorefrontApp() {
       </form>
       <a href="#home" onClick={() => setMenu(false)}>Home</a>
       {navLinks.map(l => <a key={l[0]} href={'#' + l[1]} onClick={() => setMenu(false)}>{l[0]}</a>)}
+      <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)' }}><ThemePills compact /></div>
     </nav>
     <main id="main">
       <AnimatePresence mode="wait">
