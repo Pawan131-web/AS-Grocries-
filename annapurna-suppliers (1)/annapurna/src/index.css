@@ -4415,10 +4415,32 @@ body {
 }
 
 .hero-left {
-    max-width: 58%;
-    padding: 40px 44px;
+    max-width: 56%;
+    margin: 28px;
+    padding: 28px 32px;
     gap: 12px;
     justify-content: flex-end;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    height: auto;
+    align-self: flex-end;
+}
+
+.hero-card {
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-left p,
+.hero-hours {
+    color: var(--fg);
+}
+
+.hero-left .btn.alt {
+    background: #FFFFFF;
 }
 
 .hero-top-meta {
