@@ -20,10 +20,13 @@ export function StorefrontProvider({ children }) {
   const [categories, setCategories] = useState(STATIC_CATS);
   const [banners, setBanners] = useState(STATIC_SLIDES);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
+    if (!import.meta.env.DEV && !import.meta.env.VITE_API_URL) {
+      return;
+    }
     let cancelled = false;
     async function loadAll() {
       try {
