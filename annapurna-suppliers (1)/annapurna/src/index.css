@@ -4603,3 +4603,32 @@ body {
         max-width: 280px;
     }
 }
+
+
+/* Frameless editorial video section matching reference (no outer box or border) */
+.video-split {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px 0;
+    gap: 48px;
+}
+
+.video-box {
+    border: 0;
+    box-shadow: none;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.video-split .delivery-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.video-split .delivery-points {
+    align-items: center;
+}
