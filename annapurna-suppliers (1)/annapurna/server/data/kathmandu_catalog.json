@@ -3,87 +3,87 @@
     {
       "slug": "olive-oil",
       "name": "Olive Oil",
-      "image": "/Image/catalog/cat_0000944_olive-oil-pomace_415.jpeg"
+      "image": "/Image/catalog/p498_0_0000944_olive-oil-pomace.webp"
     },
     {
       "slug": "pasta",
       "name": "Pasta",
-      "image": "/Image/catalog/cat_0000649_cooking-creampristine_415.jpeg"
+      "image": "/Image/catalog/p421_0_0000786_divella-fusilli-pasta.webp"
     },
     {
       "slug": "bakery",
       "name": "Bakery",
-      "image": "/Image/catalog/cat_0000921_chocolate-topping_415.png"
+      "image": "/Image/catalog/p490_0_0000928_red-maraschino-cherry.webp"
     },
     {
       "slug": "tea-and-coffee",
       "name": "Tea & Coffee",
-      "image": "/Image/catalog/cat_0000945_drinking-chocolate_415.jpeg"
+      "image": "/Image/catalog/p499_0_0000945_drinking-chocolate.webp"
     },
     {
       "slug": "chocolate-sweetners",
       "name": "Chocolate & Sweetners",
-      "image": "/Image/catalog/cat_0000945_drinking-chocolate_415.jpeg"
+      "image": "/Image/catalog/p482_0_0000920_caramel-topping.webp"
     },
     {
       "slug": "hotel-and-hospitality",
       "name": "Hotel & Hospitality",
-      "image": "/Image/catalog/cat_0000898_kitchen-towel_415.jpeg"
+      "image": "/Image/catalog/p484_0_0000922_shampoo-kimirica.webp"
     },
     {
       "slug": "dairy",
       "name": "Dairy",
-      "image": "/Image/catalog/cat_0000649_cooking-creampristine_415.jpeg"
+      "image": "/Image/catalog/p496_0_0000941_butter-chiplet.webp"
     },
     {
       "slug": "canned-foods",
       "name": "Canned",
-      "image": "/Image/catalog/cat_0000878_prime-hydration_415.png"
+      "image": "/Image/catalog/p455_0_0000873_coconut-creamchaokoh.webp"
     },
     {
       "slug": "packaging",
       "name": "Packaging",
-      "image": "/Image/catalog/cat_0000535_almond_415.png"
+      "image": "/Image/catalog/p162_0_0000240_craft-duplex-pizza-box-12-inch.webp"
     },
     {
       "slug": "drinks",
       "name": "Drinks",
-      "image": "/Image/catalog/cat_0000878_prime-hydration_415.png"
+      "image": "/Image/catalog/p458_0_0000878_prime-hydration_550.webp"
     },
     {
       "slug": "herbs-spices",
       "name": "Herbs, Spices & Seasoning",
-      "image": "/Image/catalog/cat_0000872_watermelon-seed_415.jpeg"
+      "image": "/Image/catalog/p495_0_0000938_capers-in-vinegar-.webp"
     },
     {
       "slug": "ketchup-and-sauce",
       "name": "Ketchup and Sauce",
-      "image": "/Image/catalog/cat_0000848_tomato-ketchup-american-garden_415.jpeg"
+      "image": "/Image/catalog/p440_0_0000848_tomato-ketchup-american-garden.webp"
     },
     {
       "slug": "fish-meat",
       "name": "Fish & Meat",
-      "image": "/Image/catalog/cat_0000891_chicken-sausage_415.png"
+      "image": "/Image/catalog/p400_0_0000681_roza-tuna-chunks-in-vegetable-oil.webp"
     },
     {
       "slug": "fruits",
       "name": "Fruits",
-      "image": "/Image/catalog/cat_0000634_guava-crush_415.jpeg"
+      "image": "/Image/catalog/p366_0_0000634_guava-crush.webp"
     },
     {
       "slug": "frozen-foods",
       "name": "Frozen Foods",
-      "image": "/Image/catalog/cat_0000891_chicken-sausage_415.png"
+      "image": "/Image/catalog/p436_0_0000891_chicken-sausage.webp"
     },
     {
       "slug": "dry-foods",
       "name": "Dry Foods",
-      "image": "/Image/catalog/cat_0000872_watermelon-seed_415.jpeg"
+      "image": "/Image/catalog/p454_0_0000872_watermelon-seed.webp"
     },
     {
       "slug": "rice-and-grains",
       "name": "Rice and Grains",
-      "image": "/Image/catalog/cat_0000367_sweet-kernel-corn-in-brine_415.jpeg"
+      "image": "/Image/catalog/p412_0_0000905_breadcrumbs.webp"
     },
     {
       "slug": "all-products",
@@ -5451,9 +5451,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p136_0_0000205_green-peas-frozen.png",
+      "img": "/Image/catalog/p136_0_0000205_green-peas-frozen.webp",
       "images": [
-        "/Image/catalog/p136_0_0000205_green-peas-frozen.png"
+        "/Image/catalog/p136_0_0000205_green-peas-frozen.webp"
       ]
     },
     {
@@ -5469,9 +5469,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2000 G",
-      "img": "/Image/catalog/p133_0_0000202_whipped-cream.png",
+      "img": "/Image/catalog/p133_0_0000202_whipped-cream.webp",
       "images": [
-        "/Image/catalog/p133_0_0000202_whipped-cream.png"
+        "/Image/catalog/p133_0_0000202_whipped-cream.webp"
       ]
     },
     {
@@ -5487,9 +5487,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000 G",
-      "img": "/Image/catalog/p132_0_0000201_cooking-cream-rich.png",
+      "img": "/Image/catalog/p132_0_0000201_cooking-cream-rich.webp",
       "images": [
-        "/Image/catalog/p132_0_0000201_cooking-cream-rich.png"
+        "/Image/catalog/p132_0_0000201_cooking-cream-rich.webp"
       ]
     },
     {
@@ -5505,9 +5505,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000 G",
-      "img": "/Image/catalog/p130_0_0000197_cream-cheese-delecta.png",
+      "img": "/Image/catalog/p130_0_0000197_cream-cheese-delecta.webp",
       "images": [
-        "/Image/catalog/p130_0_0000197_cream-cheese-delecta.png"
+        "/Image/catalog/p130_0_0000197_cream-cheese-delecta.webp"
       ]
     },
     {
@@ -5523,9 +5523,9 @@
       "old": 0,
       "stock": 50,
       "weight": "125 G",
-      "img": "/Image/catalog/p128_0_0000194_blue-cheese.png",
+      "img": "/Image/catalog/p128_0_0000194_blue-cheese.webp",
       "images": [
-        "/Image/catalog/p128_0_0000194_blue-cheese.png"
+        "/Image/catalog/p128_0_0000194_blue-cheese.webp"
       ]
     },
     {
@@ -5541,9 +5541,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000 G",
-      "img": "/Image/catalog/p127_rel_breadcrumbs.png",
+      "img": "/Image/catalog/p127_rel_breadcrumbs.webp",
       "images": [
-        "/Image/catalog/p127_rel_breadcrumbs.png"
+        "/Image/catalog/p127_rel_breadcrumbs.webp"
       ]
     },
     {
@@ -5559,9 +5559,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000 ML",
-      "img": "/Image/catalog/p126_0_0000192_coconut-water.png",
+      "img": "/Image/catalog/p126_0_0000192_coconut-water.webp",
       "images": [
-        "/Image/catalog/p126_0_0000192_coconut-water.png"
+        "/Image/catalog/p126_0_0000192_coconut-water.webp"
       ]
     },
     {
@@ -5577,9 +5577,9 @@
       "old": 0,
       "stock": 50,
       "weight": "350 G",
-      "img": "/Image/catalog/p121_0_0000187_nutella_550.jpeg",
+      "img": "/Image/catalog/p121_0_0000187_nutella_550.webp",
       "images": [
-        "/Image/catalog/p121_0_0000187_nutella_550.jpeg"
+        "/Image/catalog/p121_0_0000187_nutella_550.webp"
       ]
     },
     {
@@ -5595,9 +5595,9 @@
       "old": 0,
       "stock": 50,
       "weight": "320 ML",
-      "img": "/Image/catalog/p120_0_0000186_schweppes-ginger-ale.png",
+      "img": "/Image/catalog/p120_0_0000186_schweppes-ginger-ale.webp",
       "images": [
-        "/Image/catalog/p120_0_0000186_schweppes-ginger-ale.png"
+        "/Image/catalog/p120_0_0000186_schweppes-ginger-ale.webp"
       ]
     },
     {
@@ -5613,9 +5613,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850 G",
-      "img": "/Image/catalog/p119_0_0000185_mushroom-choice-whole.png",
+      "img": "/Image/catalog/p119_0_0000185_mushroom-choice-whole.webp",
       "images": [
-        "/Image/catalog/p119_0_0000185_mushroom-choice-whole.png"
+        "/Image/catalog/p119_0_0000185_mushroom-choice-whole.webp"
       ]
     },
     {
@@ -5631,9 +5631,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000 G",
-      "img": "/Image/catalog/p117_rel_riso-arborio.png",
+      "img": "/Image/catalog/p117_rel_riso-arborio.webp",
       "images": [
-        "/Image/catalog/p117_rel_riso-arborio.png"
+        "/Image/catalog/p117_rel_riso-arborio.webp"
       ]
     },
     {
@@ -5649,9 +5649,9 @@
       "old": 0,
       "stock": 50,
       "weight": "8 G",
-      "img": "/Image/catalog/p116_0_0000565_tomato-ketchup-sachet.jpeg",
+      "img": "/Image/catalog/p116_0_0000565_tomato-ketchup-sachet.webp",
       "images": [
-        "/Image/catalog/p116_0_0000565_tomato-ketchup-sachet.jpeg"
+        "/Image/catalog/p116_0_0000565_tomato-ketchup-sachet.webp"
       ]
     },
     {
@@ -5667,9 +5667,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 G",
-      "img": "/Image/catalog/p114_0_0000577_mushroom-can-hokee.png",
+      "img": "/Image/catalog/p114_0_0000577_mushroom-can-hokee.webp",
       "images": [
-        "/Image/catalog/p114_0_0000577_mushroom-can-hokee.png"
+        "/Image/catalog/p114_0_0000577_mushroom-can-hokee.webp"
       ]
     },
     {
@@ -5685,9 +5685,9 @@
       "old": 0,
       "stock": 50,
       "weight": "185 G",
-      "img": "/Image/catalog/p113_0_0000179_roza-tuna-chunk-in-brine-.png",
+      "img": "/Image/catalog/p113_0_0000179_roza-tuna-chunk-in-brine-.webp",
       "images": [
-        "/Image/catalog/p113_0_0000179_roza-tuna-chunk-in-brine-.png"
+        "/Image/catalog/p113_0_0000179_roza-tuna-chunk-in-brine-.webp"
       ]
     },
     {
@@ -5703,9 +5703,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 G",
-      "img": "/Image/catalog/p112_0_0000178_baked-beans-in-tomato-sauce.png",
+      "img": "/Image/catalog/p112_0_0000178_baked-beans-in-tomato-sauce.webp",
       "images": [
-        "/Image/catalog/p112_0_0000178_baked-beans-in-tomato-sauce.png"
+        "/Image/catalog/p112_0_0000178_baked-beans-in-tomato-sauce.webp"
       ]
     },
     {
@@ -5721,9 +5721,9 @@
       "old": 0,
       "stock": 50,
       "weight": "28 ML",
-      "img": "/Image/catalog/p111_rel_vanilla-essence-3.png",
+      "img": "/Image/catalog/p111_rel_vanilla-essence-3.webp",
       "images": [
-        "/Image/catalog/p111_rel_vanilla-essence-3.png"
+        "/Image/catalog/p111_rel_vanilla-essence-3.webp"
       ]
     },
     {
@@ -5739,9 +5739,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5 Ltr",
-      "img": "/Image/catalog/p110_0_0000176_vinegar-balsamic-divella.png",
+      "img": "/Image/catalog/p110_0_0000176_vinegar-balsamic-divella.webp",
       "images": [
-        "/Image/catalog/p110_0_0000176_vinegar-balsamic-divella.png"
+        "/Image/catalog/p110_0_0000176_vinegar-balsamic-divella.webp"
       ]
     },
     {
@@ -5757,9 +5757,9 @@
       "old": 630,
       "stock": 50,
       "weight": "1000 G",
-      "img": "/Image/catalog/p106_0_0000172_pasta-spaghetti-divella_550.png",
+      "img": "/Image/catalog/p106_0_0000172_pasta-spaghetti-divella_550.webp",
       "images": [
-        "/Image/catalog/p106_0_0000172_pasta-spaghetti-divella_550.png"
+        "/Image/catalog/p106_0_0000172_pasta-spaghetti-divella_550.webp"
       ]
     },
     {
@@ -5775,9 +5775,9 @@
       "old": 0,
       "stock": 50,
       "weight": "4.3 kg",
-      "img": "/Image/catalog/p105_0_0000171_red-pitted-cherry-in-syrup.png",
+      "img": "/Image/catalog/p105_0_0000171_red-pitted-cherry-in-syrup.webp",
       "images": [
-        "/Image/catalog/p105_0_0000171_red-pitted-cherry-in-syrup.png"
+        "/Image/catalog/p105_0_0000171_red-pitted-cherry-in-syrup.webp"
       ]
     },
     {
@@ -5793,9 +5793,9 @@
       "old": 0,
       "stock": 50,
       "weight": "425 G",
-      "img": "/Image/catalog/p104_0_0000546_whole-baby-corn-.jpeg",
+      "img": "/Image/catalog/p104_0_0000546_whole-baby-corn-.webp",
       "images": [
-        "/Image/catalog/p104_0_0000546_whole-baby-corn-.jpeg"
+        "/Image/catalog/p104_0_0000546_whole-baby-corn-.webp"
       ]
     },
     {
@@ -5811,9 +5811,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 KG",
-      "img": "/Image/catalog/p103_0_0000547_tomato-ketchuppaicho_550.jpeg",
+      "img": "/Image/catalog/p103_0_0000547_tomato-ketchuppaicho_550.webp",
       "images": [
-        "/Image/catalog/p103_0_0000547_tomato-ketchuppaicho_550.jpeg"
+        "/Image/catalog/p103_0_0000547_tomato-ketchuppaicho_550.webp"
       ]
     },
     {
@@ -5829,9 +5829,9 @@
       "old": 0,
       "stock": 50,
       "weight": "425 G",
-      "img": "/Image/catalog/p102_0_0000545_sweet-corn.jpeg",
+      "img": "/Image/catalog/p102_0_0000545_sweet-corn.webp",
       "images": [
-        "/Image/catalog/p102_0_0000545_sweet-corn.jpeg"
+        "/Image/catalog/p102_0_0000545_sweet-corn.webp"
       ]
     },
     {
@@ -5847,9 +5847,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2500 G",
-      "img": "/Image/catalog/p101_0_0000167_tomato-pilled-cubetti-divella.png",
+      "img": "/Image/catalog/p101_0_0000167_tomato-pilled-cubetti-divella.webp",
       "images": [
-        "/Image/catalog/p101_0_0000167_tomato-pilled-cubetti-divella.png"
+        "/Image/catalog/p101_0_0000167_tomato-pilled-cubetti-divella.webp"
       ]
     },
     {
@@ -5865,9 +5865,9 @@
       "old": 0,
       "stock": 50,
       "weight": "320 ML",
-      "img": "/Image/catalog/p100_0_0000166_schweppes-tonic-water.png",
+      "img": "/Image/catalog/p100_0_0000166_schweppes-tonic-water.webp",
       "images": [
-        "/Image/catalog/p100_0_0000166_schweppes-tonic-water.png"
+        "/Image/catalog/p100_0_0000166_schweppes-tonic-water.webp"
       ]
     },
     {
@@ -7125,9 +7125,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640ml",
-      "img": "/Image/catalog/p11_0_0000051_woh-hup-superior-light-soy-sauce.jpeg",
+      "img": "/Image/catalog/p11_0_0000051_woh-hup-superior-light-soy-sauce.webp",
       "images": [
-        "/Image/catalog/p11_0_0000051_woh-hup-superior-light-soy-sauce.jpeg"
+        "/Image/catalog/p11_0_0000051_woh-hup-superior-light-soy-sauce.webp"
       ]
     },
     {
@@ -7143,9 +7143,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400g",
-      "img": "/Image/catalog/p10_0_0000055_lemon-ice-tea-drink.jpeg",
+      "img": "/Image/catalog/p10_0_0000055_lemon-ice-tea-drink.webp",
       "images": [
-        "/Image/catalog/p10_0_0000055_lemon-ice-tea-drink.jpeg"
+        "/Image/catalog/p10_0_0000055_lemon-ice-tea-drink.webp"
       ]
     },
     {
