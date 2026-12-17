@@ -4953,8 +4953,11 @@ body {
    Phase 3: Storefront Dark Mode Overrides ([data-theme="dark"])
    ========================================================================== */
 [data-theme="dark"] .logo-mark,
+[data-theme="dark"] .logo-dark .logo-mark,
+[data-theme="dark"] .f-brand .logo-mark,
 [data-theme="dark"] .page-loader-logo {
-    filter: invert(1) brightness(1.08) contrast(1.05);
+    mix-blend-mode: normal;
+    filter: invert(1) brightness(1.12) contrast(1.08);
 }
 
 [data-theme="dark"] .promo-topbar {
