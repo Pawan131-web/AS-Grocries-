@@ -100,7 +100,29 @@ export const P = [
     [18, 'Tissue Paper Roll x4', 'household', 'Terai Gold', 180, 210, 42, 0, 0],
     [19, 'Iodized Salt 1kg', 'other', 'Terai Gold', 30, 0, 70, 0, 200],
     [20, 'Tea Leaves 250g', 'other', 'Yeti Foods', 210, 0, 72, 1, 45]
-].map(a => ({ id: a[0], name: a[1], cat: a[2], brand: a[3], price: a[4], old: a[5], img: PROD_IMG[a[0]], pop: a[6], isNew: a[7], stock: a[8] }));
+].map(a => {
+    const m = a[1].match(/(\d+(?:\.\d+)?\s*(?:kg|g|ml|L)|Pack of \d+|x\d+)/i);
+    return {
+        id: a[0],
+        name: a[1],
+        cat: a[2],
+        brand: a[3],
+        price: a[4],
+        old: a[5],
+        img: PROD_IMG[a[0]],
+        images: [PROD_IMG[a[0]]],
+        weight: m ? m[1] : '',
+        pop: a[6],
+        isNew: a[7],
+        stock: a[8],
+        desc: undefined,
+        shelfLife: undefined,
+        origin: undefined,
+        storage: undefined,
+        ingredients: undefined,
+        variants: undefined
+    };
+});
 export const SLIDES = [
     { title: 'Refresh Your Day', sub: 'Cold drinks and juices for every thirst.', cta: 'Shop Cold Drinks', img: IMG.cola, to: 'products-cold-drinks', left: '#4d2419', right: '#b45309' },
     { title: 'Everyday Essentials', sub: 'Groceries and household items delivered fresh.', cta: 'Shop Essentials', img: IMG.grocery, to: 'products', left: '#153d28', right: '#1f6f43' },

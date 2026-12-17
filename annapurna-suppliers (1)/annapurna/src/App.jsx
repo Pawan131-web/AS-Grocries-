@@ -392,36 +392,178 @@ function Home(pr) {
 }
 
 function Products({ f, setF, ...pr }) {
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [busy, setBusy] = useState(false);
   const list = useMemo(() => {
-    let l = P.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && p.price <= f.max && p.name.toLowerCase().includes(f.q.toLowerCase()));
+    let l = P.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= f.max && p.name.toLowerCase().includes(f.q.toLowerCase()));
     const s = { popular: (a, b) => b.pop - a.pop, 'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, newest: (a, b) => b.isNew - a.isNew || b.id - a.id }[f.sort]; return l.sort(s)
-  }, [f]);
-  const u = (k, v) => setF({ ...f, [k]: v });
+  }, [f, inStockOnly]);
+  const u = (k, v) => { setBusy(true); setF({ ...f, [k]: v }); setTimeout(() => setBusy(false), 160); };
   return <div className="wrap"><div className="page-head"><h1 className="pt">{f.brand ? f.brand : f.cat ? catName(f.cat) : 'All Products'}</h1><span className="count-pill">{list.length} {list.length === 1 ? 'item' : 'items'}</span></div>
     <div className="shop"><aside className="filters" aria-label="Product filters">
       <label>Search<input type="text" value={f.q} onChange={e => u('q', e.target.value)} placeholder="Search products" /></label>
       <label>Category<select value={f.cat} onChange={e => u('cat', e.target.value)}><option value="">All Categories</option>{CATS.map(c => <option key={c[0]} value={c[0]}>{c[1]}</option>)}</select></label>
       <label>Brand<select value={f.brand} onChange={e => u('brand', e.target.value)}><option value="">All Brands</option>{BRANDS.map(b => <option key={b[0]}>{b[0]}</option>)}</select></label>
       <label>Max price: {rs(f.max)}<input type="range" min="30" max="1050" step="10" value={f.max} onChange={e => u('max', +e.target.value)} /></label>
+      <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} style={{ width: 'auto' }} /><span>In stock only</span></label>
       <label>Sort by<select value={f.sort} onChange={e => u('sort', e.target.value)}><option value="popular">Popularity</option><option value="newest">Newest arrivals</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
-      <button type="button" className="btn alt sm" onClick={() => setF({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' })}>Reset filters</button></aside>
-      <div>{list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
+      <button type="button" className="btn alt sm" onClick={() => { setInStockOnly(false); setF({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' }); }}>Reset filters</button></aside>
+      <div>{busy ? (
+        <div className="grid grid-shop">{Array.from({ length: 8 }).map((_, idx) => <div className="skel-card" key={idx}><div className="skel" style={{ aspectRatio: '1/1' }} /><div className="skel" style={{ height: 14, width: '75%' }} /><div className="skel" style={{ height: 14, width: '45%' }} /></div>)}</div>
+      ) : list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
 }
 
 function Qty({ v, set, min = 1 }) { return <div className="qty"><button type="button" onClick={() => set(Math.max(min, v - 1))} aria-label="Decrease quantity">−</button><span aria-live="polite">{v}</span><button type="button" onClick={() => set(v + 1)} aria-label="Increase quantity">+</button></div> }
 
-function Detail({ p, onAdd, onView, wish, onWish }) {
+function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSay }) {
   const [q, setQ] = useState(1);
-  if (!p) return <div className="wrap empty">Product not found. <a href="#products" style={{ color: 'var(--brand)', fontWeight: 600 }}>Back to products</a></div>;
-  const rel = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  const [imgIdx, setImgIdx] = useState(0);
+  const [tab, setTab] = useState('desc');
+  const [lightbox, setLightbox] = useState(false);
+  const [variant, setVariant] = useState(0);
+
+  useEffect(() => { setQ(1); setImgIdx(0); setTab('desc'); setVariant(0); setLightbox(false); }, [p && p.id]);
+
+  if (!p) return <div className="wrap empty"><h2>Product not found</h2><p>This product may have been removed or the link is incorrect.</p><a className="btn" href="#products">Back to shop</a></div>;
+
+  const imgs = (p.images && p.images.length ? p.images : [p.img]);
+  const mainImg = imgs[imgIdx] || p.img;
+  const rel = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 6);
   const stockTone = p.stock ? (p.stock < 25 ? 'low' : 'in') : 'out';
-  return <div className="wrap"><div className="det"><div className="img det-img"><img src={p.img} alt={p.name} /></div>
-    <div className="det-body"><p className="det-meta">{catName(p.cat)} · {p.brand}</p><h1 className="det-title">{p.name}</h1>
-      <div className="det-price"><span className="price">{rs(p.price)}</span></div>
-      <p className="det-desc">Quality {p.name.toLowerCase()} from {p.brand}. Available for single-unit retail and bulk store supply from Annapurna Suppliers, Kathmandu Valley.</p>
-      <span className={`stock-pill ${stockTone}`}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Out of stock'}</span>
-      <div className="det-actions"><Qty v={q} set={setQ} /><button type="button" className="btn" disabled={!p.stock} onClick={() => onAdd(p.id, q)}>Add to Cart</button><button type="button" className="btn alt" style={{ gap: 8 }} onClick={() => onWish(p.id)}><HeartIcon filled={wish.includes(p.id)} />{wish.includes(p.id) ? 'Saved' : 'Wishlist'}</button></div></div></div>
-    {rel.length > 0 && <section className="s"><div className="hd"><h2>Related Products</h2></div><div className="grid">{rel.map(r => <Card key={r.id} p={r} onAdd={onAdd} onView={onView} wish={wish} onWish={onWish} />)}</div></section>}</div>
+  const hasDisc = p.old > p.price;
+  const saveRs = hasDisc ? p.old - p.price : 0;
+  const savePct = hasDisc ? Math.round((saveRs / p.old) * 100) : 0;
+  const waMsg = encodeURIComponent(`Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${q} (${rs(p.price * q)})`);
+  const waUrl = `https://wa.me/9779801032139?text=${waMsg}`;
+
+  const shareProduct = () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: p.name, url }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => onSay && onSay('Link copied')).catch(() => {});
+    }
+  };
+
+  const specRows = [
+    ['Brand', p.brand],
+    ['Weight / Size', p.weight],
+    ['Shelf Life', p.shelfLife],
+    ['Origin', p.origin],
+    ['Storage', p.storage],
+    ['Ingredients', p.ingredients]
+  ].filter(([, val]) => Boolean(val));
+
+  return <div className="wrap" style={{ paddingBottom: 72 }}>
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#home">Home</a><ChevronRight size={14} aria-hidden="true" />
+      <a href={'#products-' + p.cat}>{catName(p.cat)}</a><ChevronRight size={14} aria-hidden="true" />
+      <span aria-current="page">{p.name}</span>
+    </nav>
+    <div className="pdp-grid">
+      <div className="pdp-gallery">
+        <div className="pdp-main" onClick={() => setLightbox(true)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && setLightbox(true)} aria-label={`Zoom ${p.name}`}>
+          <img src={mainImg} alt={p.name} />
+        </div>
+        {imgs.length > 1 && <div className="pdp-thumbs">
+          {imgs.map((src, idx) => <button type="button" key={idx} className={'pdp-thumb' + (idx === imgIdx ? ' on' : '')} onClick={() => setImgIdx(idx)} aria-label={`View image ${idx + 1}`}><img src={src} alt="" /></button>)}
+        </div>}
+      </div>
+      <div className="pdp-sticky">
+        <p className="pdp-meta">{catName(p.cat)} · {p.brand}</p>
+        <h1 className="pdp-title">{p.name}</h1>
+        {p.variants && p.variants.length > 0 && <div className="pdp-variants" role="group" aria-label="Pack size">
+          {p.variants.map((v, idx) => <button type="button" key={v} className={'pdp-var' + (variant === idx ? ' on' : '')} onClick={() => setVariant(idx)}>{v}</button>)}
+        </div>}
+        <div className="pdp-price-row">
+          <span className="price">{rs(p.price)}</span>
+          {hasDisc && <span className="old">{rs(p.old)}</span>}
+          {hasDisc && <span className="pdp-save">You save {rs(saveRs)} ({savePct}%)</span>}
+        </div>
+        <span className={`stock-pill ${stockTone}`}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Sold out'}</span>
+        <div className="pdp-actions">
+          <Qty v={q} set={setQ} />
+          <motion.button type="button" className="btn btn-primary-lg" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id, q)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+        </div>
+        <div className="pdp-util-btns">
+          <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={18} /> Order on WhatsApp</a>
+          <button type="button" className="btn alt" style={{ gap: 8 }} onClick={() => onWish(p.id)}><HeartIcon filled={wish.includes(p.id)} />{wish.includes(p.id) ? 'Saved' : 'Wishlist'}</button>
+          <button type="button" className="btn ghost" style={{ gap: 6 }} onClick={shareProduct}><Share2 size={16} /> Share</button>
+        </div>
+        <div className="pdp-trust">
+          <div><TruckIcon /> <span>Kathmandu Valley delivery (free above Rs. 2,000)</span></div>
+          <div><CheckIcon /> <span>Fresh daily stock from Annapurna Suppliers</span></div>
+          <div><ShieldIcon /> <span>Cash on delivery &amp; instant WhatsApp ordering</span></div>
+        </div>
+      </div>
+    </div>
+    <div className="pdp-tabs">
+      <div className="pdp-tab-list" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'desc'} className={'pdp-tab' + (tab === 'desc' ? ' on' : '')} onClick={() => setTab('desc')}>Description</button>
+        <button type="button" role="tab" aria-selected={tab === 'specs'} className={'pdp-tab' + (tab === 'specs' ? ' on' : '')} onClick={() => setTab('specs')}>Product details</button>
+        <button type="button" role="tab" aria-selected={tab === 'deliv'} className={'pdp-tab' + (tab === 'deliv' ? ' on' : '')} onClick={() => setTab('deliv')}>Delivery &amp; returns</button>
+      </div>
+      {tab === 'desc' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>{p.desc || `${p.name} by ${p.brand} (${catName(p.cat)}). Available for retail and wholesale orders in Kathmandu Valley.`}</p>}
+      {tab === 'specs' && <div className="pdp-specs">{specRows.map(([k, v]) => <div className="pdp-spec" key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>}
+      {tab === 'deliv' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>Orders placed via WhatsApp are confirmed by our counter and delivered across Kathmandu Valley. Free delivery on orders above Rs. 2,000. Open daily 7:00 AM – 8:00 PM.</p>}
+    </div>
+    {rel.length > 0 && <section className="s"><div className="hd"><h2>You May Also Like</h2></div><div className="grid">{rel.map(r => <Card key={r.id} p={r} onAdd={onAdd} onView={onView} wish={wish} onWish={onWish} cart={cart} onSetQty={onSetQty} onRemove={onRemove} />)}</div></section>}
+    {lightbox && <div className="lightbox" role="dialog" aria-modal="true" aria-label={p.name} onClick={() => setLightbox(false)}>
+      <button type="button" className="lightbox-close" onClick={() => setLightbox(false)} aria-label="Close zoom"><X size={20} /></button>
+      <img src={mainImg} alt={p.name} onClick={e => e.stopPropagation()} />
+    </div>}
+    <div className="pdp-mob-bar">
+      <div><strong className="price" style={{ fontSize: 18 }}>{rs(p.price)}</strong>{hasDisc && <span className="old">{rs(p.old)}</span>}</div>
+      <button type="button" className="btn" disabled={!p.stock} onClick={() => onAdd(p.id, q)}>{p.stock ? 'Add to cart' : 'Sold out'}</button>
+    </div>
+  </div>;
+}
+
+function CartDrawer({ open, onClose, cart, setQty, remove }) {
+  const items = Object.keys(cart).map(id => ({ p: P.find(x => x.id == id), n: cart[id] })).filter(x => x.p);
+  const total = items.reduce((s, x) => s + x.p.price * x.n, 0);
+  const waText = encodeURIComponent(
+    'Hello Annapurna Suppliers, I would like to place an order:\n\n' +
+    items.map(({ p, n }) => `- ${p.name} x ${n} (${rs(p.price * n)})`).join('\n') +
+    `\n\nSubtotal: ${rs(total)}`
+  );
+  const waUrl = `https://wa.me/9779801032139?text=${waText}`;
+  return <AnimatePresence>
+    {open && <>
+      <motion.div className="drawer-scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden="true" />
+      <motion.aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', stiffness: 360, damping: 34 }}>
+        <div className="cd-head"><h2>Your Cart ({items.reduce((a, b) => a + b.n, 0)})</h2><button type="button" className="ib" onClick={onClose} aria-label="Close cart"><X size={20} /></button></div>
+        <div className="cd-body">
+          {!items.length ? (
+            <div className="empty" style={{ padding: '48px 16px' }}>
+              <CartIcon size={44} />
+              <p>Your cart is empty.</p>
+              <a className="btn sm" href="#products" onClick={onClose}>Start Shopping</a>
+            </div>
+          ) : (
+            <AnimatePresence>
+              {items.map(({ p, n }) => (
+                <motion.div className="cd-item" key={p.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 24 }}>
+                  <img src={p.img} alt={p.name} />
+                  <div>
+                    <a href={'#product-' + p.id} className="row-title" onClick={onClose}>{p.name}</a>
+                    <div className="price" style={{ fontSize: 13.5 }}>{rs(p.price * n)}</div>
+                    <button type="button" className="row-remove" onClick={() => remove(p.id)}>Remove</button>
+                  </div>
+                  <Qty v={n} min={0} set={v => v < 1 ? remove(p.id) : setQty(p.id, v)} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          )}
+        </div>
+        {items.length > 0 && <div className="cd-foot">
+          <div className="cart-sub" style={{ margin: 0 }}><span>Subtotal</span><span>{rs(total)}</span></div>
+          <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={20} /> Order on WhatsApp</a>
+          <a className="btn alt sm" href="#cart" onClick={onClose}>View Full Cart</a>
+        </div>}
+      </motion.aside>
+    </>}
+  </AnimatePresence>;
 }
 
 function Cart({ cart, setQty, remove }) {
@@ -524,13 +666,13 @@ function App() {
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
   const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1), [toast, setToast] = useState('');
+  const [menu, setMenu] = useState(false), [cartOpen, setCartOpen] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1), [toast, setToast] = useState('');
   const [hq, setHq] = useState('');
   const openQv = p => { setQvQty(1); setQv(p); };
   useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
   useEffect(() => { const onS = () => setScrolled(window.scrollY > 8); addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
-  useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
-  useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
+  useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
+  useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
   useEffect(() => {
     if (route.startsWith('products-')) { const k = route.slice(9); setF({ q: '', cat: CATS.some(c => c[0] === k) ? k : '', brand: '', max: 1050, sort: k === 'new' ? 'newest' : 'popular' }) }
     else if (route === 'products') { setF(o => ({ ...o, cat: '', brand: '' })) }
@@ -562,7 +704,7 @@ function App() {
   if (route === 'cart') page = <Cart cart={cart} setQty={setQty} remove={remove} />;
   else if (route === 'wishlist') page = <Wishlist {...pageProps} />;
   else if (route === 'about' || route === 'contact') page = <Info page={route} />;
-  else if (route.startsWith('product-')) page = <Detail p={P.find(x => x.id == route.slice(8))} onAdd={add} onView={setQv} wish={wish} onWish={toggleW} />;
+  else if (route.startsWith('product-')) page = <Detail p={P.find(x => x.id == route.slice(8))} onAdd={add} onView={openQv} wish={wish} onWish={toggleW} cart={cart} onSetQty={setQty} onRemove={remove} onSay={say} />;
   else if (base === 'products' || base === 'brand') page = <Products f={f} setF={setF} {...pageProps} />;
   else page = <Home {...pageProps} />;
   return <MotionConfig reducedMotion="user">
@@ -582,7 +724,7 @@ function App() {
         <div className="hdr-right">
           <motion.a whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates." target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
           <a href="#wishlist" className="ib cart-btn" aria-label={`Wishlist (${wish.length} saved)`}><HeartIcon filled={wish.length > 0} />{wish.length > 0 && <span className="badge badge-wish">{wish.length}</span>}</a>
-          <a href="#cart" className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <motion.span key={count} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{count}</motion.span>}</a>
+          <button type="button" onClick={() => setCartOpen(true)} className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <motion.span key={count} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{count}</motion.span>}</button>
         </div>
       </div>
       <div className="mob-search">
@@ -613,6 +755,7 @@ function App() {
         </motion.div>
       </AnimatePresence>
     </main><Footer />
+    <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} setQty={setQty} remove={remove} />
     {qv && <div className="modal" role="dialog" aria-modal="true" aria-label={qv.name} onClick={() => setQv(null)}><div className="mbox" onClick={e => e.stopPropagation()}>
       <div className="img"><img src={qv.img} alt={qv.name} /></div>
       <div className="mbox-body"><span className="card-cat">{catName(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
