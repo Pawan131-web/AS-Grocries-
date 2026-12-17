@@ -175,15 +175,14 @@
   gap: 10px;
   padding: 9px 12px;
   border-radius: 9px;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: #CBD5E1;
   font-size: 13.5px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  position: relative;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .adm-nav-item:hover {
@@ -193,18 +192,8 @@
 
 .adm-nav-item.on {
   background: var(--adm-sidebar-active);
+  border-color: rgba(225, 29, 46, 0.38);
   color: #FFFFFF;
-}
-
-.adm-nav-item.on::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  bottom: 6px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--adm-brand);
 }
 
 .adm-nav-badge {
