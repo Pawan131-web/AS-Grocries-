@@ -332,7 +332,6 @@ function FeatureVideoSection() {
   return <RevealSection aria-label="Fresh from our warehouse">
     <div className="video-banner" style={{ '--vb-bg': '#101B2D' }}>
       <div className="video-banner-body">
-        <span className="video-banner-kicker">Annapurna Suppliers · Kathmandu</span>
         <h2>Fresh From Our Warehouse, Ready Today.</h2>
         <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight from our counter.</p>
       </div>

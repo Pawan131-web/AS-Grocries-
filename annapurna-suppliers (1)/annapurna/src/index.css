@@ -4551,7 +4551,7 @@ body {
     color: #FFFFFF;
     min-height: 400px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     box-shadow: var(--shadow-lg);
 }
 
