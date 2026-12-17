@@ -4415,18 +4415,23 @@ body {
 }
 
 .hero-left {
-    max-width: 56%;
-    margin: 28px;
-    padding: 28px 32px;
+    max-width: 52%;
+    margin: 0;
+    padding: 40px 44px;
     gap: 12px;
     justify-content: flex-end;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    height: auto;
-    align-self: flex-end;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    border: 0;
+    height: 100%;
+    align-self: stretch;
+}
+
+.hero-right-img {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.88) 58%, #000 74%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.88) 58%, #000 74%);
 }
 
 .hero-card {
