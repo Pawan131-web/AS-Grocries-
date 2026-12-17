@@ -17,73 +17,55 @@
     --text-2xl: 1.875rem;
     --text-3xl: 2.5rem;
 
-    /* Brand & Neutrals */
-    --bg: #F5F8F3;
-    --fg: #12251E;
+    /* White-based Design Tokens */
+    --bg: #FFFFFF;
+    --bg-alt: #F7F6F2;
+    --fg: #14181B;
     --card: #FFFFFF;
-    --surface: #F5F8F3;
-    --brand: #0E3B2F;
-    --brand-hover: #16604A;
-    --brand-soft: #E6F1EA;
+    --surface: #F7F6F2;
+    --brand: #1F7A4D;
+    --brand-hover: #17613D;
+    --brand-soft: #EAF5EE;
     --brand-fg: #FFFFFF;
-    --accent: #F5A524;
-    --accent-hover: #E09112;
-    --accent-soft: #FFF3DA;
+    --accent: #F2A900;
+    --accent-hover: #D99600;
+    --accent-soft: #FEF6E0;
     --sale: #D6314A;
-    --muted: #5C6E66;
-    --line: #E1E8E2;
-    --soft: #E6F1EA;
+    --muted: #6B7075;
+    --line: #ECEAE4;
+    --soft: #F7F6F2;
 
     /* Semantic states */
-    --success: #0E3B2F;
-    --success-bg: #E6F1EA;
-    --warning: #b45309;
-    --warning-bg: #FFF3DA;
+    --success: #1F7A4D;
+    --success-bg: #EAF5EE;
+    --warning: #B45309;
+    --warning-bg: #FEF6E0;
     --error: #D6314A;
-    --error-bg: #fee2e2;
-    --wa: #25d366;
+    --error-bg: #FEE2E2;
+    --wa: #25D366;
 
-    /* Spacing & Radii */
+    /* 8px Spacing Grid & Radii */
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
     --space-4: 16px;
-    --space-5: 20px;
+    --space-5: 24px;
     --space-6: 24px;
     --space-8: 32px;
     --space-10: 40px;
     --space-12: 48px;
 
-    --radius-sm: 6px;
-    --radius-md: 10px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
     --radius-lg: 16px;
+    --radius-hero: 24px;
     --radius-pill: 999px;
 
-    --shadow-sm: 0 2px 8px rgba(14, 59, 47, 0.06);
-    --shadow-md: 0 8px 24px rgba(14, 59, 47, 0.09);
-    --shadow-lg: 0 16px 36px rgba(14, 59, 47, 0.14);
+    --shadow-sm: 0 2px 8px rgba(20, 24, 27, 0.04);
+    --shadow-md: 0 8px 24px rgba(20, 24, 27, 0.07);
+    --shadow-lg: 0 16px 36px rgba(20, 24, 27, 0.11);
 
-    color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #0C1713;
-        --fg: #EAF2ED;
-        --card: #13231C;
-        --surface: #0F1D17;
-        --brand: #1B6B54;
-        --brand-hover: #228468;
-        --brand-soft: #173026;
-        --accent-soft: #332610;
-        --muted: #9CB2A8;
-        --line: #233A30;
-        --soft: #173026;
-        --success-bg: #173026;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-        --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
-    }
+    color-scheme: light;
 }
 
 *,
@@ -153,14 +135,14 @@ button {
 }
 
 .wrap {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0 28px;
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 24px;
 }
 
 @media (max-width: 780px) {
     .wrap {
-        padding: 0 14px;
+        padding-inline: 16px;
     }
 }
 
@@ -197,14 +179,24 @@ button {
 }
 
 .btn.alt {
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #d4d4d8
+    background: #FFFFFF;
+    color: var(--fg);
+    border: 1px solid var(--fg);
 }
 
 .btn.alt:hover {
-    background: #f4f4f5;
-    border-color: #000000
+    background: var(--bg-alt);
+    border-color: var(--fg);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid transparent;
+}
+
+.btn.ghost:hover:not(:disabled) {
+    background: var(--bg-alt);
 }
 
 .btn.outline {
@@ -249,13 +241,17 @@ header {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 25;
-    background: var(--card);
-    backdrop-filter: blur(8px);
+    background: #FFFFFF;
     border-bottom: 1px solid var(--line);
+    transition: box-shadow .2s ease;
+}
+
+header.scrolled {
+    box-shadow: var(--shadow-md);
 }
 
 .promo-topbar {
-    background: #0E3B2F;
+    background: #14181B;
     color: #FFFFFF;
     font-size: 12.5px;
     font-weight: 500;
@@ -273,8 +269,8 @@ header {
 }
 
 .promo-topbar-hours {
-    color: #FFF3DA;
-    font-weight: 600;
+    color: #ECEAE4;
+    font-weight: 500;
 }
 
 @media (max-width: 640px) {
@@ -336,7 +332,7 @@ header {
 }
 
 .logo-dark .logo-text {
-    color: var(--brand);
+    color: var(--fg);
 }
 
 .logo-light .logo-text {
@@ -400,16 +396,16 @@ header {
 }
 
 .wholesale-btn {
-    background: var(--accent);
-    color: #12251E;
-    border-color: var(--accent);
-    font-weight: 700;
+    background: #FFFFFF;
+    color: var(--fg);
+    border: 1px solid var(--fg);
+    font-weight: 600;
 }
 
 .wholesale-btn:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: #12251E;
+    background: var(--bg-alt);
+    border-color: var(--fg);
+    color: var(--fg);
 }
 
 .ib {
@@ -1689,8 +1685,9 @@ h1.pt {
    Footer & Floating WhatsApp Button
    ========================================================================== */
 footer {
-    background: #0E3B2F;
-    color: rgba(255, 255, 255, .9);
+    background: #F7F6F2;
+    color: var(--fg);
+    border-top: 1px solid var(--line);
     margin-top: var(--space-12);
     padding: 56px 0 var(--space-6);
 }
@@ -1707,7 +1704,7 @@ footer {
 
 .f-brand .logo-mark {
     background: transparent;
-    filter: invert(1);
+    mix-blend-mode: multiply;
 }
 
 .f-socials {
@@ -1717,21 +1714,23 @@ footer {
 }
 
 .f-socials a {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .12);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--fg);
     padding: 0;
-    transition: background .18s, transform .15s;
+    transition: background .18s, color .18s, border-color .18s, transform .15s;
 }
 
 .f-socials a:hover {
-    background: #ffffff;
-    color: #000000;
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
     transform: translateY(-1px);
 }
 
@@ -1740,25 +1739,25 @@ footer {
     font-size: 12.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #ffffff;
+    color: var(--fg);
 }
 
 .fg a:not(.logo):not(.f-socials a) {
     display: block;
-    color: rgba(255, 255, 255, .82);
-    font-size: 13.5px;
+    color: var(--muted);
+    font-size: 14px;
     padding: 4px 0;
     transition: color .15s;
 }
 
 .fg a:not(.logo):hover {
-    color: #fff;
+    color: var(--brand);
 }
 
 .fg p {
-    color: rgba(255, 255, 255, .82);
-    font-size: 13.5px;
-    line-height: 1.5;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
     margin: 6px 0;
 }
 
@@ -1771,29 +1770,29 @@ footer {
 .f-inq input {
     flex: 1;
     min-width: 0;
-    padding: 9px 11px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
+    padding: 9px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
     font: inherit;
     font-size: 13px;
-    background: #fff;
+    background: #FFFFFF;
     color: var(--fg);
 }
 
 .f-inq button {
-    padding: 9px 14px;
+    padding: 9px 16px;
     border-radius: var(--radius-pill);
     border: 0;
-    background: var(--accent);
-    color: #12251E;
+    background: var(--brand);
+    color: #FFFFFF;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
     transition: background .18s;
 }
 
 .f-inq button:hover {
-    background: var(--accent-hover);
+    background: var(--brand-hover);
 }
 
 .f-pay {
@@ -1801,15 +1800,15 @@ footer {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 28px;
+    margin-top: 32px;
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-top: 1px solid var(--line);
 }
 
 .f-pay-label {
     font-size: 12.5px;
     font-weight: 600;
-    color: rgba(255, 255, 255, .75);
+    color: var(--muted);
     margin-right: 4px;
 }
 
@@ -1819,9 +1818,9 @@ footer {
     gap: 6px;
     padding: 5px 12px;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, .12);
-    border: 1px solid rgba(255, 255, 255, .2);
-    color: #ffffff;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    color: var(--fg);
     font-size: 12px;
     font-weight: 600;
 }
@@ -1829,13 +1828,13 @@ footer {
 .f-status {
     margin-top: 8px;
     font-size: 12.5px;
-    color: #ffffff;
+    color: var(--brand);
     font-weight: 600;
 }
 
 .f-bottom {
-    border-top: 1px solid rgba(255, 255, 255, .16);
-    margin-top: 32px;
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
     padding-top: 18px;
     display: flex;
     justify-content: space-between;
@@ -1843,7 +1842,7 @@ footer {
     flex-wrap: wrap;
     gap: 12px;
     font-size: 13px;
-    color: rgba(255, 255, 255, .75);
+    color: var(--muted);
 }
 
 .f-legal {
@@ -1852,7 +1851,7 @@ footer {
 }
 
 .f-legal a:hover {
-    color: #fff;
+    color: var(--brand);
 }
 
 @media (max-width: 960px) {

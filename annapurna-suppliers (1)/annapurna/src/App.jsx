@@ -449,7 +449,7 @@ function Footer() {
     setTimeout(() => setStatus(''), 3500);
   };
   return <footer><div className="wrap"><div className="fg">
-    <div className="f-brand"><Logo variant="light" /><p>Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials in Kathmandu Valley. Trusted by households and retailers.</p>
+    <div className="f-brand"><Logo variant="dark" /><p>Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials in Kathmandu Valley. Trusted by households and retailers.</p>
       <div className="f-socials" aria-label="Social links">
         <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg></a>
         <a href="#contact" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
@@ -477,9 +477,11 @@ function App() {
   const [wish, setWish] = useState(() => load('ann-wish', []));
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
   const [loading, setLoading] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false), [qv, setQv] = useState(null), [toast, setToast] = useState('');
   const [hq, setHq] = useState('');
   useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
+  useEffect(() => { const onS = () => setScrolled(window.scrollY > 8); addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
   useEffect(() => {
@@ -524,7 +526,7 @@ function App() {
         <span className="promo-topbar-hours">Open daily: 7:00 AM – 8:00 PM</span>
       </div>
     </div>
-    <header>
+    <header className={scrolled ? 'scrolled' : ''}>
       <div className="wrap top-bar">
         <button type="button" className="ib mob" onClick={() => setMenu(true)} aria-label="Open menu"><MenuIcon /></button>
         <Logo />
