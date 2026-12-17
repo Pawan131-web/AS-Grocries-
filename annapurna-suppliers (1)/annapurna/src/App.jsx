@@ -111,9 +111,23 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
   </motion.article>
 }
 
-const HERO_PILLS = ['Cold Drinks & Juices', 'Everyday Essentials', 'Snacks & Sweet Treats', 'New Stock Weekly'];
+const HERO_EXTRA_SLIDES = [
+  { title: 'Chocolates & Candies', sub: 'Rich milk chocolates and sweet treats for every occasion.', cta: 'Shop Chocolates', img: IMG.chocDisplay, to: 'products-chocolates' },
+  { title: 'Instant Foods & Noodles', sub: 'Quick-cook noodles and pantry favorites ready to deliver.', cta: 'Shop Instant Foods', img: IMG.noodles, to: 'products-instant' }
+];
+const ALL_HERO_SLIDES = [...SLIDES, ...HERO_EXTRA_SLIDES];
+const HERO_PILLS = ['Cold Drinks & Juices', 'Everyday Essentials', 'Snacks & Sweet Treats', 'New Stock Weekly', 'Chocolates & Candies', 'Instant Foods'];
 
-/* Clean white-based Hero card + stacked side promo tiles inside container */
+function getHeroPicks(to) {
+  if (to === 'products-cold-drinks') return P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices').slice(0, 3);
+  if (to === 'products-snacks') return P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits').slice(0, 3);
+  if (to === 'products-new') return P.filter(p => p.isNew === 1).slice(0, 3);
+  if (to === 'products-chocolates') return P.filter(p => p.cat === 'chocolates' || p.cat === 'biscuits').slice(0, 3);
+  if (to === 'products-instant') return P.filter(p => p.cat === 'instant' || p.cat === 'snacks').slice(0, 3);
+  return P.filter(p => p.cat === 'grocery' || p.cat === 'dairy' || p.cat === 'other').slice(0, 3);
+}
+
+/* Clean white-based Hero card with full-bleed blended photo and shoppable quick picks */
 function Slider() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -122,7 +136,7 @@ function Slider() {
 
   useEffect(() => {
     if (paused) return;
-    const t = setInterval(() => setI(x => (x + 1) % SLIDES.length), 6000);
+    const t = setInterval(() => setI(x => (x + 1) % ALL_HERO_SLIDES.length), 6000);
     return () => clearInterval(t);
   }, [i, paused]);
 
@@ -135,8 +149,9 @@ function Slider() {
     });
   };
 
-  const s = SLIDES[i];
+  const s = ALL_HERO_SLIDES[i];
   const pill = HERO_PILLS[i % HERO_PILLS.length];
+  const picks = getHeroPicks(s.to);
 
   return <section className="hero-sec" aria-label="Featured highlights">
     <div className="wrap">
@@ -144,18 +159,33 @@ function Slider() {
         <div>
           <div className="hero-card" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setMouse({ x: 0, y: 0 }); }} onMouseMove={onMove}>
             <div className="hero-left">
-              <span className="hero-pill">{pill}</span>
+              <div className="hero-top-meta">
+                <span className="hero-pill">{pill}</span>
+                <span className="hero-hours">Kathmandu Valley · Open 7 AM – 8 PM</span>
+              </div>
               <motion.div key={i} initial={{ opacity: 0.25, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
                 <h1>{s.title}</h1>
-                <p style={{ marginTop: 10 }}>{s.sub}</p>
+                <p style={{ marginTop: 8 }}>{s.sub}</p>
               </motion.div>
               <div className="hero-ctas">
                 <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta} <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
                 <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
               </div>
+              <div className="hero-picks" aria-label="Featured items in this category">
+                {picks.map(pk => (
+                  <a key={pk.id} href={'#product-' + pk.id} className="hero-pick">
+                    <img src={pk.img} alt={pk.name} />
+                    <div className="hero-pick-txt">
+                      <strong>{pk.name}</strong>
+                      <span>{rs(pk.price)}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
               <div className="hero-points">
                 <span><CheckIcon /> Fresh daily stock</span>
                 <span><TruckIcon /> Kathmandu Valley delivery</span>
+                <span><ShieldIcon /> Retail &amp; wholesale</span>
                 <span><MessageCircle size={15} strokeWidth={1.8} /> Order on WhatsApp</span>
               </div>
             </div>
@@ -172,7 +202,7 @@ function Slider() {
             </div>
           </div>
           <div className="hero-progress-row" role="tablist" aria-label="Slide indicators">
-            {SLIDES.map((sl, k) => (
+            {ALL_HERO_SLIDES.map((sl, k) => (
               <button type="button" key={sl.title} className="hero-prog-btn" onClick={() => setI(k)} aria-label={`Go to slide ${k + 1}: ${sl.title}`} aria-selected={k === i}>
                 {k === i && (
                   <motion.span
