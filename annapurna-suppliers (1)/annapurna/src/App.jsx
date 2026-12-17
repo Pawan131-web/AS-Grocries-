@@ -74,12 +74,12 @@ const LazyAdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 const GRID_VARIANTS = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.015 } }
+  show: { transition: { staggerChildren: 0.025 } }
 };
 
 const CARD_VARIANTS = {
-  hidden: { opacity: 1, y: 8 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.2, ease: 'easeOut' } }
+  hidden: { opacity: 0.2, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.26, ease: 'easeOut' } }
 };
 
 const getWeight = p => {
@@ -113,7 +113,7 @@ function PageLoader({ show }) {
 }
 
 function RevealSection({ children, className = 's', ...rest }) {
-  return <section className={className} {...rest}>{children}</section>;
+  return <motion.section className={className} initial={{ opacity: 0.25, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.01, margin: '80px 0px' }} transition={{ duration: 0.36, ease: 'easeOut' }} {...rest}>{children}</motion.section>;
 }
 
 /* Brand logo with light (footer) and dark (header) variants */
@@ -451,13 +451,13 @@ function Home(pr) {
   const pantry = products.filter(p => ['olive-oil', 'pasta', 'bakery', 'canned-foods', 'herbs-spices', 'ketchup-and-sauce', 'rice-and-grains'].includes(p.cat)).slice(0, 6);
   const drinksAndDairy = products.filter(p => ['drinks', 'tea-and-coffee', 'dairy', 'chocolate-sweetners', 'fruits'].includes(p.cat)).slice(0, 6);
   return <><Slider /><div className="wrap"><TrustStrip /></div>
-    <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{categories.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" decoding="async" onError={e => { const cur = e.currentTarget; if (cur.src.includes('/Image/catalog/') && !cur.src.endsWith('.webp') && !cur.dataset.triedWebp) { cur.dataset.triedWebp = '1'; cur.src = cur.src.replace(/\.[a-z]+(\?.*)?$/i, '.webp'); return; } cur.onerror = null; cur.src = '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'; }} /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
+    <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{categories.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} decoding="async" onError={e => { const cur = e.currentTarget; if (cur.src.includes('/Image/catalog/') && !cur.src.endsWith('.webp') && !cur.dataset.triedWebp) { cur.dataset.triedWebp = '1'; cur.src = cur.src.replace(/\.[a-z]+(\?.*)?$/i, '.webp'); return; } cur.onerror = null; cur.src = '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'; }} /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <FeatureVideoSection />
-      <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><div className="grid">{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</div></RevealSection>
+      <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01, margin: '80px 0px' }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><PromoSlider /></RevealSection>
-      <RevealSection><div className="hd"><h2>Pantry, Olive Oil &amp; Pasta</h2><a href="#products-olive-oil">View Olive Oil &amp; Pantry →</a></div><div className="grid">{pantry.map(p => <Card key={p.id} p={p} {...pr} />)}</div></RevealSection>
-      <RevealSection><div className="hd"><h2>Drinks, Dairy &amp; Sweet Treats</h2><a href="#products-drinks">View All Drinks &amp; Dairy →</a></div><div className="grid">{drinksAndDairy.map(p => <Card key={p.id} p={p} {...pr} />)}</div></RevealSection>
+      <RevealSection><div className="hd"><h2>Pantry, Olive Oil &amp; Pasta</h2><a href="#products-olive-oil">View Olive Oil &amp; Pantry →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01, margin: '80px 0px' }}>{pantry.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Drinks, Dairy &amp; Sweet Treats</h2><a href="#products-drinks">View All Drinks &amp; Dairy →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01, margin: '80px 0px' }}>{drinksAndDairy.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <WholesaleVideoSection />
     </div></>
 }
