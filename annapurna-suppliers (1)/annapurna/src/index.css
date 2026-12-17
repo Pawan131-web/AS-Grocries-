@@ -1481,6 +1481,12 @@ footer {
     color: rgba(255, 255, 255, .9);
 }
 
+.fg > div:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .fg h4 {
     margin: 0 0 12px;
     font-size: 13px;
@@ -1892,6 +1898,12 @@ footer {
     transform: translateY(-1px);
 }
 
+.fg > div:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .fg h4 {
     margin: 0 0 12px;
     font-size: 12.5px;
@@ -1901,15 +1913,35 @@ footer {
 }
 
 .fg a:not(.logo):not(.f-socials a) {
-    display: block;
+    display: inline-block;
+    width: fit-content;
     color: var(--muted);
     font-size: 14px;
     padding: 4px 0;
-    transition: color .15s;
+    position: relative;
+    transition: color .18s ease, transform .18s ease;
 }
 
-.fg a:not(.logo):hover {
+.fg a:not(.logo):not(.f-socials a)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 1.5px;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+
+.fg a:not(.logo):not(.f-socials a):hover {
     color: var(--brand);
+    transform: translateX(4px);
+}
+
+.fg a:not(.logo):not(.f-socials a):hover::after {
+    transform: scaleX(1);
 }
 
 .fg p {
@@ -2008,8 +2040,15 @@ footer {
     gap: 18px;
 }
 
+.f-legal a {
+    color: var(--muted);
+    transition: color .18s ease;
+}
+
 .f-legal a:hover {
     color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 @media (max-width: 960px) {

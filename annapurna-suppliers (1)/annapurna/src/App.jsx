@@ -932,17 +932,45 @@ function Cart() {
 
 function Info({ page }) {
   const { settings } = useStorefront();
-  return <div className="wrap info-wrap"><h1 className="pt">{page === 'about' ? 'About Us' : 'Contact Us'}</h1>
+  const titles = {
+    about: 'About Us',
+    contact: 'Contact Us',
+    terms: 'Terms & Conditions',
+    privacy: 'Privacy Policy'
+  };
+  return <div className="wrap info-wrap"><h1 className="pt">{titles[page] || 'Information'}</h1>
     <div className="info-card">
-      {page === 'about' ? <>
+      {page === 'about' && <>
         <p><strong>{settings.store_name || 'Annapurna Suppliers'}</strong> is a trusted Kathmandu Valley wholesale and retail shop offering fresh snacks, cold drinks, juices, biscuits, chocolates, groceries, and everyday household essentials at fair prices.</p>
         <p>Whether you are stocking your kitchen or ordering bulk cartons for your retail store, you can build your cart online and send your order straight to our WhatsApp counter for fast local delivery.</p>
-      </> : <>
+      </>}
+      {page === 'contact' && <>
         <p><strong>Store Address:</strong> {settings.store_name || 'Annapurna Suppliers'}, {settings.contact_address || 'Kathmandu Valley'}</p>
         <p><strong>Phone / WhatsApp:</strong> <a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p>
         <p><strong>Email:</strong> {settings.contact_email || 'hello@annapurnasuppliers.example'}</p>
         <p><strong>Hours:</strong> {settings.opening_hours || 'Open daily, 7:00 AM – 8:00 PM'}</p>
         <div style={{ marginTop: 16 }}><a className="btn btn-wa" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={22} /> Message Us on WhatsApp</a></div>
+      </>}
+      {page === 'terms' && <>
+        <p><strong>Last Updated:</strong> 2026. By accessing or placing an order through this website, you agree to the following Terms &amp; Conditions.</p>
+        <h3>1. Copyright, Logo &amp; Design Ownership</h3>
+        <p>All visual designs, website layouts, UI/UX architecture, custom components, animations, source code, and the official <strong>logo</strong> displayed on this website are the exclusive intellectual property and copyright of the <strong>creator and developers</strong>.</p>
+        <p>Unauthorized copying, reproduction, redistribution, modification, or commercial use of the logo, site designs, or any UI components without prior written permission from the <strong>creator/developers</strong> is strictly prohibited and may result in legal action and copyright infringement proceedings.</p>
+        <p><strong>Owner &amp; Third-Party Restriction:</strong> Even the store or business owner does not hold the right to reuse, sublicense, transfer, or grant permission to any third party for the logo, website designs, layout components, or codebase without explicit written authorization from the <strong>developers/creators</strong>.</p>
+        <h3>2. User Conduct, Messaging &amp; Anti-Fraud Rules</h3>
+        <p>Customers and visitors must use our website and WhatsApp ordering channels responsibly. Sending unnecessary, spam, repetitive, abusive, or automated messages is strictly prohibited.</p>
+        <p>Submitting fraudulent orders, fake contact information, tampered prices, invalid coupon abuse, or attempting automated scraping or security probing is not allowed. We reserve the right to cancel suspicious orders, block offending phone numbers/IPs, and report fraudulent activity to relevant authorities.</p>
+        <h3>3. Orders, Pricing &amp; Delivery</h3>
+        <p>All product prices are listed in NPR and verified on our server at order submission. Delivery availability, dispatch timing, and applicable delivery charges across Kathmandu Valley are confirmed via WhatsApp.</p>
+      </>}
+      {page === 'privacy' && <>
+        <p><strong>Last Updated:</strong> 2026. {settings.store_name || 'Annapurna Suppliers'} respects your privacy and collects only the details needed to fulfill your orders.</p>
+        <h3>1. Information We Collect</h3>
+        <p>When you place an order, we record the items selected along with any optional or provided contact details (name, phone number, delivery area/address, and order notes) to generate an order reference and coordinate delivery on WhatsApp.</p>
+        <h3>2. How We Use Information</h3>
+        <p>Your details are used strictly for order confirmation, customer support, and delivery coordination. We do not sell, rent, or trade customer phone numbers or order history to third parties.</p>
+        <h3>3. Data Requests</h3>
+        <p>To update or remove your contact details from our order records, please reach out via our <a href="#contact">Contact page</a>.</p>
       </>}
     </div>
   </div>;
@@ -969,12 +997,12 @@ function Footer() {
         <a href="#contact" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a>
       </div>
     </div>
-    <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Wishlist', '#wishlist'), L('Shopping Cart', '#cart'), L('Contact', '#contact')]}</div>
+    <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Wishlist', '#wishlist'), L('Shopping Cart', '#cart'), L('Terms & Conditions', '#terms'), L('Privacy Policy', '#privacy'), L('Contact', '#contact')]}</div>
     <div><h4>Categories</h4>{categories.slice(0, 6).map(c => L(c[1], `#products-${c[0]}`))}</div>
     <div><h4>Contact &amp; Hours</h4><p>{settings.contact_address || 'Kathmandu Valley, Nepal'}</p><p><a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p><p>{settings.contact_email || 'hello@annapurnasuppliers.example'}</p><p>{settings.opening_hours || 'Open daily: 7:00 AM – 8:00 PM'}</p></div>
     <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
     <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span></div>
-    <div className="f-bottom"><span>© 2026 {settings.store_name || 'Annapurna Suppliers'}. All Rights Reserved.</span><div className="f-legal"><a href="#about">Privacy Policy</a><a href="#about">Terms of Service</a></div></div></div></footer>
+    <div className="f-bottom"><span>© 2026 {settings.store_name || 'Annapurna Suppliers'}. All Rights Reserved.</span><div className="f-legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div></div></div></footer>
 }
 
 function Wishlist({ wish, ...pr }) {
@@ -1071,7 +1099,7 @@ function StorefrontApp() {
   let page;
   if (route === 'cart') page = <Cart />;
   else if (route === 'wishlist') page = <Wishlist {...pageProps} />;
-  else if (route === 'about' || route === 'contact') page = <Info page={route} />;
+  else if (route === 'about' || route === 'contact' || route === 'terms' || route === 'privacy') page = <Info page={route} />;
   else if (route.startsWith('product-')) page = <Detail p={products.find(x => x.id == route.slice(8))} onView={openQv} wish={wish} onWish={toggleW} onOpenCart={() => setCartOpen(true)} onSay={showToast} />;
   else if (base === 'products' || base === 'brand') page = <Products f={f} setF={setF} {...pageProps} />;
   else page = <Home {...pageProps} />;
