@@ -432,16 +432,16 @@ function WholesaleVideoSection() {
 function Home(pr) {
   const { products, categories } = useStorefront();
   const trend = [...products].sort((a, b) => b.pop - a.pop).slice(0, 12);
-  const snacks = products.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
-  const drinks = products.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
+  const pantry = products.filter(p => ['olive-oil', 'pasta', 'bakery', 'canned-foods', 'herbs-spices', 'ketchup-and-sauce', 'rice-and-grains'].includes(p.cat)).slice(0, 6);
+  const drinksAndDairy = products.filter(p => ['drinks', 'tea-and-coffee', 'dairy', 'chocolate-sweetners', 'fruits'].includes(p.cat)).slice(0, 6);
   return <><Slider /><div className="wrap"><TrustStrip /></div>
     <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{categories.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <FeatureVideoSection />
       <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><PromoSlider /></RevealSection>
-      <RevealSection><div className="hd"><h2>Snacks &amp; Treats</h2><a href="#products-snacks">View All Snacks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{snacks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
-      <RevealSection><div className="hd"><h2>Cold Drinks &amp; Beverages</h2><a href="#products-cold-drinks">View All Cold Drinks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Pantry, Olive Oil &amp; Pasta</h2><a href="#products-olive-oil">View Olive Oil &amp; Pantry →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{pantry.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Drinks, Dairy &amp; Sweet Treats</h2><a href="#products-drinks">View All Drinks &amp; Dairy →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinksAndDairy.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <WholesaleVideoSection />
     </div></>
 }
@@ -450,21 +450,23 @@ function Products({ f, setF, ...pr }) {
   const { products, categories, catLabel } = useStorefront();
   const [inStockOnly, setInStockOnly] = useState(false);
   const [busy, setBusy] = useState(false);
+  const maxCatalogPrice = useMemo(() => Math.max(1050, Math.ceil(Math.max(0, ...products.map(p => p.price || 0)) / 500) * 500), [products]);
+  const effectiveMax = f.max >= 25000 ? maxCatalogPrice : f.max;
   const brandList = useMemo(() => [...new Set(products.map(p => p.brand).filter(Boolean))].sort(), [products]);
   const list = useMemo(() => {
-    let l = products.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= f.max && p.name.toLowerCase().includes(f.q.toLowerCase()));
+    let l = products.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= effectiveMax && p.name.toLowerCase().includes(f.q.toLowerCase()));
     const s = { popular: (a, b) => b.pop - a.pop, 'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, newest: (a, b) => b.isNew - a.isNew || b.id - a.id }[f.sort]; return l.sort(s)
-  }, [products, f, inStockOnly]);
+  }, [products, f, inStockOnly, effectiveMax]);
   const u = (k, v) => { setBusy(true); setF({ ...f, [k]: v }); setTimeout(() => setBusy(false), 160); };
   return <div className="wrap"><div className="page-head"><h1 className="pt">{f.brand ? f.brand : f.cat ? catLabel(f.cat) : 'All Products'}</h1><span className="count-pill">{list.length} {list.length === 1 ? 'item' : 'items'}</span></div>
     <div className="shop"><aside className="filters" aria-label="Product filters">
       <label>Search<input type="text" value={f.q} onChange={e => u('q', e.target.value)} placeholder="Search products" /></label>
       <label>Category<select value={f.cat} onChange={e => u('cat', e.target.value)}><option value="">All Categories</option>{categories.map(c => <option key={c[0]} value={c[0]}>{c[1]}</option>)}</select></label>
       <label>Brand<select value={f.brand} onChange={e => u('brand', e.target.value)}><option value="">All Brands</option>{brandList.map(b => <option key={b}>{b}</option>)}</select></label>
-      <label>Max price: {rs(f.max)}<input type="range" min="30" max="1050" step="10" value={f.max} onChange={e => u('max', +e.target.value)} /></label>
+      <label>Max price: {rs(effectiveMax)}<input type="range" min="30" max={maxCatalogPrice} step="50" value={effectiveMax} onChange={e => u('max', +e.target.value)} /></label>
       <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} style={{ width: 'auto' }} /><span>In stock only</span></label>
       <label>Sort by<select value={f.sort} onChange={e => u('sort', e.target.value)}><option value="popular">Popularity</option><option value="newest">Newest arrivals</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
-      <button type="button" className="btn alt sm" onClick={() => { setInStockOnly(false); setF({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' }); }}>Reset filters</button></aside>
+      <button type="button" className="btn alt sm" onClick={() => { setInStockOnly(false); setF({ q: '', cat: '', brand: '', max: maxCatalogPrice, sort: 'popular' }); }}>Reset filters</button></aside>
       <div>{busy ? (
         <div className="grid grid-shop">{Array.from({ length: 8 }).map((_, idx) => <div className="skel-card" key={idx}><div className="skel" style={{ aspectRatio: '1/1' }} /><div className="skel" style={{ height: 14, width: '75%' }} /><div className="skel" style={{ height: 14, width: '45%' }} /></div>)}</div>
       ) : list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
@@ -948,7 +950,7 @@ function Info({ page }) {
 
 /* Redesigned Footer with 5 columns, newsletter, payment chips, and legal row */
 function Footer() {
-  const { settings } = useStorefront();
+  const { settings, categories } = useStorefront();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
   const L = (t, h, ext) => <a href={h} key={t} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{t}</a>;
@@ -968,7 +970,7 @@ function Footer() {
       </div>
     </div>
     <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Wishlist', '#wishlist'), L('Shopping Cart', '#cart'), L('Contact', '#contact')]}</div>
-    <div><h4>Categories</h4>{[L('Snacks', '#products-snacks'), L('Cold Drinks', '#products-cold-drinks'), L('Juices & Beverages', '#products-juices'), L('Chocolates', '#products-chocolates'), L('Grocery', '#products-grocery')]}</div>
+    <div><h4>Categories</h4>{categories.slice(0, 6).map(c => L(c[1], `#products-${c[0]}`))}</div>
     <div><h4>Contact &amp; Hours</h4><p>{settings.contact_address || 'Kathmandu Valley, Nepal'}</p><p><a href={`tel:+${settings.whatsapp_number}`}>{settings.whatsapp_display || '+977 980-1032139'}</a></p><p>{settings.contact_email || 'hello@annapurnasuppliers.example'}</p><p>{settings.opening_hours || 'Open daily: 7:00 AM – 8:00 PM'}</p></div>
     <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
     <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span></div>
@@ -1036,7 +1038,7 @@ function StorefrontApp() {
   const { products, categories, settings, catLabel, loading: catalogLoading } = useStorefront();
   const [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const [wish, setWish] = useState(() => load('ann-wish', []));
-  const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
+  const [f, setF] = useState({ q: '', cat: '', brand: '', max: 25000, sort: 'popular' });
   const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
@@ -1051,24 +1053,18 @@ function StorefrontApp() {
     if (!catalogLoading && products.length) reconcileWithCatalog(products);
   }, [catalogLoading, products, reconcileWithCatalog]);
   useEffect(() => {
-    if (route.startsWith('products-')) { const k = route.slice(9); setF({ q: '', cat: categories.some(c => c[0] === k) ? k : '', brand: '', max: 1050, sort: k === 'new' ? 'newest' : 'popular' }) }
+    if (route.startsWith('products-')) { const k = route.slice(9); setF({ q: '', cat: categories.some(c => c[0] === k) ? k : '', brand: '', max: 25000, sort: k === 'new' ? 'newest' : 'popular' }) }
     else if (route === 'products') { setF(o => ({ ...o, cat: '', brand: '' })) }
-    else if (route.startsWith('brand-')) { const b = BRANDS.find(x => x[0].toLowerCase().replace(/ /g, '-') === route.slice(6)); setF({ q: '', cat: '', brand: b ? b[0] : '', max: 1050, sort: 'popular' }) }
+    else if (route.startsWith('brand-')) { const b = BRANDS.find(x => x[0].toLowerCase().replace(/ /g, '-') === route.slice(6)); setF({ q: '', cat: '', brand: b ? b[0] : '', max: 25000, sort: 'popular' }) }
   }, [route, categories]);
   useEffect(() => save('ann-wish', wish), [wish]);
   const toggleW = id => setWish(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
   const pageProps = { onView: openQv, onWish: toggleW, wish };
-  const search = e => { e.preventDefault(); setF({ q: hq, cat: '', brand: '', max: 1050, sort: 'popular' }); go('products'); setMenu(false) };
+  const search = e => { e.preventDefault(); setF({ q: hq, cat: '', brand: '', max: 25000, sort: 'popular' }); go('products'); setMenu(false) };
   const pickSearch = m => { setHq(''); setMenu(false); go('product-' + m.id); };
   const navLinks = [
     ['All Products', 'products'],
-    ['Snacks', 'products-snacks'],
-    ['Cold Drinks', 'products-cold-drinks'],
-    ['Juices', 'products-juices'],
-    ['Biscuits', 'products-biscuits'],
-    ['Chocolates', 'products-chocolates'],
-    ['Instant Foods', 'products-instant'],
-    ['Grocery', 'products-grocery'],
+    ...categories.slice(0, 7).map(c => [c[1], `products-${c[0]}`]),
     ['Contact', 'contact']
   ];
   const base = route.split('-')[0];

@@ -1,4 +1,6 @@
-export const rs = n => 'Rs. ' + n.toLocaleString('en-IN');
+import CATALOG from '../server/data/kathmandu_catalog.json';
+
+export const rs = n => 'Rs. ' + Number(n || 0).toLocaleString('en-IN');
 export const IMG = {
     redbull: '/Image/0b50698673686408b65e74c5e6f957e2.jpg',
     grocery: '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg',
@@ -37,92 +39,30 @@ const WEB = {
     salt: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rock_salt_%28halitite%29_%28Billianwala_Salt_Member%2C_Salt_Range_Formation%2C_Ediacaran_to_Lower_Cambrian%3B_Khewra_Salt_Mine%2C_Salt_Range%2C_Pakistan%29_14.jpg/330px-Rock_salt_%28halitite%29_%28Billianwala_Salt_Member%2C_Salt_Range_Formation%2C_Ediacaran_to_Lower_Cambrian%3B_Khewra_Salt_Mine%2C_Salt_Range%2C_Pakistan%29_14.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
     tea: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Zhu-Ye-Qing-Tea-03.jpg/960px-Zhu-Ye-Qing-Tea-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
 };
-export const CATS = [
-    ['snacks', 'Snacks', IMG.snacksShelf],
-    ['cold-drinks', 'Cold Drinks', IMG.cola],
-    ['juices', 'Juices & Beverages', WEB.juice],
-    ['biscuits', 'Biscuits & Cookies', WEB.cookies],
-    ['chocolates', 'Chocolates & Candies', IMG.chocDisplay],
-    ['instant', 'Instant Foods', IMG.noodles],
-    ['dairy', 'Dairy Products', WEB.milk],
-    ['grocery', 'Grocery Essentials', IMG.grocery],
-    ['household', 'Household Products', WEB.dishwash],
-    ['other', 'Other Essentials', WEB.tea]
-];
-export const BRANDS = [
-    ['Himalayan Crunch', '/images/brand-himalayan-crunch.jpg'],
-    ['Mero Cola', '/images/brand-mero-cola.jpg'],
-    ['Fresh Valley', '/images/brand-fresh-valley.svg'],
-    ['Sweet Peak', '/images/brand-sweet-peak.svg'],
-    ['Yeti Foods', '/images/brand-yeti-foods.svg'],
-    ['Terai Gold', '/images/brand-terai-gold.svg']
-];
-const PROD_IMG = {
-    1: IMG.laysBlue,
-    2: IMG.kurkure,
-    3: IMG.cola,
-    4: IMG.sprite,
-    5: WEB.juice,
-    6: WEB.orange,
-    7: WEB.cookies,
-    8: WEB.creamBiscuits,
-    9: IMG.silk,
-    10: WEB.candy,
-    11: IMG.noodles,
-    12: WEB.momo,
-    13: WEB.milk,
-    14: WEB.butter,
-    15: WEB.rice,
-    16: WEB.oil,
-    17: WEB.dishwash,
-    18: WEB.tissue,
-    19: WEB.salt,
-    20: WEB.tea
-};
-export const P = [
-    [1, 'Salted Potato Chips 150g', 'snacks', 'Himalayan Crunch', 120, 150, 90, 0, 40],
-    [2, 'Spicy Corn Puffs 100g', 'snacks', 'Himalayan Crunch', 60, 0, 70, 1, 60],
-    [3, 'Cola 1.25L Bottle', 'cold-drinks', 'Mero Cola', 110, 130, 95, 0, 80],
-    [4, 'Lemon Soda 500ml', 'cold-drinks', 'Mero Cola', 50, 0, 60, 1, 50],
-    [5, 'Mixed Fruit Juice 1L', 'juices', 'Fresh Valley', 180, 200, 75, 0, 30],
-    [6, 'Orange Drink 250ml', 'juices', 'Fresh Valley', 45, 0, 55, 1, 0],
-    [7, 'Butter Cookies Pack', 'biscuits', 'Sweet Peak', 90, 0, 80, 0, 45],
-    [8, 'Cream Biscuits 200g', 'biscuits', 'Sweet Peak', 70, 85, 65, 1, 35],
-    [9, 'Milk Chocolate Bar', 'chocolates', 'Sweet Peak', 150, 0, 85, 1, 70],
-    [10, 'Fruit Candy Jar', 'chocolates', 'Sweet Peak', 200, 250, 50, 0, 20],
-    [11, 'Instant Noodles Pack of 5', 'instant', 'Yeti Foods', 125, 0, 99, 0, 100],
-    [12, 'Ready-to-Eat Momo Mix', 'instant', 'Yeti Foods', 160, 0, 45, 1, 25],
-    [13, 'Fresh Milk 1L', 'dairy', 'Fresh Valley', 105, 0, 88, 0, 60],
-    [14, 'Salted Butter 100g', 'dairy', 'Fresh Valley', 140, 160, 58, 0, 22],
-    [15, 'Basmati Rice 5kg', 'grocery', 'Terai Gold', 950, 1050, 92, 0, 18],
-    [16, 'Mustard Oil 1L', 'grocery', 'Terai Gold', 290, 0, 78, 0, 40],
-    [17, 'Dish Wash Liquid 500ml', 'household', 'Terai Gold', 130, 0, 40, 1, 50],
-    [18, 'Tissue Paper Roll x4', 'household', 'Terai Gold', 180, 210, 42, 0, 0],
-    [19, 'Iodized Salt 1kg', 'other', 'Terai Gold', 30, 0, 70, 0, 200],
-    [20, 'Tea Leaves 250g', 'other', 'Yeti Foods', 210, 0, 72, 1, 45]
-].map(a => {
-    const m = a[1].match(/(\d+(?:\.\d+)?\s*(?:kg|g|ml|L)|Pack of \d+|x\d+)/i);
-    return {
-        id: a[0],
-        name: a[1],
-        cat: a[2],
-        brand: a[3],
-        price: a[4],
-        old: a[5],
-        img: PROD_IMG[a[0]],
-        images: [PROD_IMG[a[0]]],
-        weight: m ? m[1] : '',
-        pop: a[6],
-        isNew: a[7],
-        stock: a[8],
-        desc: undefined,
-        shelfLife: undefined,
-        origin: undefined,
-        storage: undefined,
-        ingredients: undefined,
-        variants: undefined
-    };
-});
+export const CATS = CATALOG.categories.map(c => [c.slug, c.name, c.image]);
+export const BRANDS = [...new Set(CATALOG.products.map(p => p.brand).filter(Boolean))].sort().map(b => [b, '']);
+export const P = CATALOG.products.map((p, idx) => ({
+    id: idx + 1,
+    sku: p.sku,
+    name: p.name,
+    slug: p.slug,
+    cat: p.cat,
+    brand: p.brand || 'Kathmandu Suppliers',
+    price: p.price,
+    old: p.old || 0,
+    img: p.img,
+    images: p.images && p.images.length ? p.images : [p.img],
+    weight: p.weight || '',
+    pop: idx < 24 ? 90 : 55,
+    isNew: idx < 12 ? 1 : 0,
+    stock: p.stock ?? 50,
+    desc: p.desc,
+    shelfLife: undefined,
+    origin: undefined,
+    storage: undefined,
+    ingredients: undefined,
+    variants: undefined
+}));
 export const SLIDES = [
     { title: 'Refresh Your Day', sub: 'Cold drinks and juices for every thirst.', cta: 'Shop Cold Drinks', img: IMG.cola, to: 'products-cold-drinks', left: '#4d2419', right: '#b45309' },
     { title: 'Everyday Essentials', sub: 'Groceries and household items delivered fresh.', cta: 'Shop Essentials', img: IMG.grocery, to: 'products', left: '#153d28', right: '#1f6f43' },

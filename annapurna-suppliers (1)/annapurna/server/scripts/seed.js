@@ -1,11 +1,13 @@
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import dotenv from 'dotenv';
 import { query, queryOne, withTransaction } from '../src/db.js';
-import { CATS, P, SLIDES } from '../../src/data.js';
+import { SLIDES } from '../../src/data.js';
 
-dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.env') });
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const slugify = str => String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -56,55 +58,63 @@ async function run() {
     console.log(`Super admin already exists: ${adminEmail}`);
   }
 
+  const catalogRaw = await fs.readFile(path.resolve(__dirname, '../data/kathmandu_catalog.json'), 'utf8');
+  const { categories: K_CATS, products: K_PRODS } = JSON.parse(catalogRaw);
+
   await withTransaction(async tx => {
     const catIdBySlug = new Map();
-    for (let idx = 0; idx < CATS.length; idx++) {
-      const [slug, name, image] = CATS[idx];
-      const existing = await tx.queryOne('SELECT id FROM categories WHERE slug = ?', [slug]);
+    for (let idx = 0; idx < K_CATS.length; idx++) {
+      const c = K_CATS[idx];
+      const existing = await tx.queryOne('SELECT id FROM categories WHERE slug = ?', [c.slug]);
       if (existing) {
-        catIdBySlug.set(slug, existing.id);
+        catIdBySlug.set(c.slug, existing.id);
       } else {
         const res = await tx.execute(
           'INSERT INTO categories (name, slug, image, sort_order, is_active) VALUES (?, ?, ?, ?, 1)',
-          [name, slug, image, idx + 1]
+          [c.name, c.slug, c.image || '', idx + 1]
         );
-        catIdBySlug.set(slug, res.insertId);
+        catIdBySlug.set(c.slug, res.insertId);
       }
     }
 
-    for (const prod of P) {
+    for (let idx = 0; idx < K_PRODS.length; idx++) {
+      const prod = K_PRODS[idx];
       const catId = catIdBySlug.get(prod.cat);
       if (!catId) continue;
-      const sku = `AS-${String(prod.id).padStart(4, '0')}`;
-      const slug = `${slugify(prod.name)}-${prod.id}`;
-      const existing = await tx.queryOne('SELECT id FROM products WHERE id = ? OR sku = ?', [prod.id, sku]);
+      const sku = prod.sku || `KS-${prod.sourceId || idx + 1}`;
+      const slug = prod.slug || `${slugify(prod.name)}-${idx + 1}`;
+      const existing = await tx.queryOne('SELECT id FROM products WHERE sku = ? OR slug = ?', [sku, slug]);
       if (!existing) {
-        await tx.execute(
+        const res = await tx.execute(
           `INSERT INTO products
-           (id, sku, name, slug, category_id, brand, description, price, old_price, stock, low_stock_threshold, unit, popularity, is_active, is_featured, is_trending, created_by)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 15, ?, ?, 1, ?, ?, ?)`,
+           (sku, name, slug, category_id, brand, description, price, old_price, stock, low_stock_threshold, unit, popularity, is_active, is_featured, is_trending, created_by)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 15, ?, ?, 1, ?, ?, ?)`,
           [
-            prod.id,
             sku,
-            prod.name,
-            slug,
+            prod.name.slice(0, 200),
+            slug.slice(0, 200),
             catId,
-            prod.brand || '',
+            (prod.brand || '').slice(0, 120),
             prod.desc || null,
             prod.price,
             prod.old > 0 ? prod.old : null,
-            prod.stock,
-            prod.weight || '',
-            prod.pop || 50,
-            prod.pop >= 85 ? 1 : 0,
-            prod.pop >= 70 ? 1 : 0,
+            prod.stock ?? 50,
+            (prod.weight || '').slice(0, 60),
+            idx < 24 ? 90 : 55,
+            idx < 12 ? 1 : 0,
+            idx < 24 ? 1 : 0,
             admin.id
           ]
         );
-        await tx.execute(
-          'INSERT INTO product_images (product_id, url, alt, sort_order) VALUES (?, ?, ?, 0)',
-          [prod.id, prod.img, prod.name]
-        );
+        const productId = res.insertId;
+        const imgs = Array.isArray(prod.images) && prod.images.length ? prod.images : [prod.img];
+        for (let imIdx = 0; imIdx < imgs.length; imIdx++) {
+          if (!imgs[imIdx]) continue;
+          await tx.execute(
+            'INSERT INTO product_images (product_id, url, alt, sort_order) VALUES (?, ?, ?, ?)',
+            [productId, imgs[imIdx], prod.name.slice(0, 200), imIdx]
+          );
+        }
       }
     }
 
