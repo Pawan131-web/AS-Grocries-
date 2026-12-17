@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
-  MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp
+  MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp, ArrowRight
 } from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
 
@@ -24,10 +24,10 @@ const getWeight = p => {
 
 function EmptyCartArt() {
   return <motion.svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.35 }}>
-    <circle cx="36" cy="36" r="34" fill="#EAF5EE" />
-    <motion.path d="M21 26h4l4 20h17l4-14H28" stroke="#1F7A4D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
-    <circle cx="31" cy="52" r="2.5" fill="#1F7A4D" />
-    <circle cx="44" cy="52" r="2.5" fill="#1F7A4D" />
+    <circle cx="36" cy="36" r="34" fill="#F5F4F1" />
+    <motion.path d="M21 26h4l4 20h17l4-14H28" stroke="#E11D2E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
+    <circle cx="31" cy="52" r="2.5" fill="#0B0B0C" />
+    <circle cx="44" cy="52" r="2.5" fill="#0B0B0C" />
   </motion.svg>;
 }
 
@@ -56,21 +56,21 @@ function Logo({ variant = 'dark' }) {
 }
 
 /* Consistent 1.75px stroke iconography */
-function SearchIcon() { return <Search size={18} strokeWidth={2} aria-hidden="true" /> }
+function SearchIcon() { return <Search size={18} strokeWidth={1.8} aria-hidden="true" /> }
 
-function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25d366" /><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.7 24l3.9-1a8.4 8.4 0 1 0 4.4-15.5zm4.6 11.7c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.1.1.3 0 .5-.1.1-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="#fff" /></svg> }
+function WhatsAppIcon({ size = 30 }) { return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#E11D2E" /><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.7 24l3.9-1a8.4 8.4 0 1 0 4.4-15.5zm4.6 11.7c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.1.1.3 0 .5-.1.1-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="#fff" /></svg> }
 
-function CartIcon({ size = 22 }) { return <ShoppingCart size={size} strokeWidth={2} aria-hidden="true" /> }
+function CartIcon({ size = 22 }) { return <ShoppingCart size={size} strokeWidth={1.8} aria-hidden="true" /> }
 
-function HeartIcon({ filled }) { return <Heart size={18} strokeWidth={2} fill={filled ? '#D6314A' : 'none'} stroke={filled ? '#D6314A' : 'currentColor'} aria-hidden="true" /> }
+function HeartIcon({ filled }) { return <Heart size={18} strokeWidth={1.8} fill={filled ? '#E11D2E' : 'none'} stroke={filled ? '#E11D2E' : 'currentColor'} aria-hidden="true" /> }
 
-function MenuIcon() { return <Menu size={22} strokeWidth={2} aria-hidden="true" /> }
+function MenuIcon() { return <Menu size={22} strokeWidth={1.8} aria-hidden="true" /> }
 
-function CheckIcon() { return <Check size={16} strokeWidth={2.2} aria-hidden="true" /> }
+function CheckIcon() { return <Check size={16} strokeWidth={1.8} aria-hidden="true" /> }
 
-function TruckIcon() { return <Truck size={16} strokeWidth={2} aria-hidden="true" /> }
+function TruckIcon() { return <Truck size={16} strokeWidth={1.8} aria-hidden="true" /> }
 
-function ShieldIcon() { return <Shield size={16} strokeWidth={2} aria-hidden="true" /> }
+function ShieldIcon() { return <Shield size={16} strokeWidth={1.8} aria-hidden="true" /> }
 
 /* Reusable product card with uniform image box, quick view on hover, and inline stepper */
 function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemove }) {
@@ -104,14 +104,13 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
             <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => onSetQty(p.id, qty + 1)} aria-label="Increase quantity"><Plus size={14} /></motion.button>
           </motion.div>
         ) : (
-          <motion.button type="button" className="btn sm" layout whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+          <motion.button type="button" className="btn sm dark" layout whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
         )}
       </div>
     </div>
   </motion.article>
 }
 
-const HERO_TINTS = ['#FBF6EC', '#EAF5EE', '#FDF0F2', '#EEF5FA'];
 const HERO_PILLS = ['Cold Drinks & Juices', 'Everyday Essentials', 'Snacks & Sweet Treats', 'New Stock Weekly'];
 
 /* Clean white-based Hero card + stacked side promo tiles inside container */
@@ -137,14 +136,13 @@ function Slider() {
   };
 
   const s = SLIDES[i];
-  const tint = HERO_TINTS[i % HERO_TINTS.length];
   const pill = HERO_PILLS[i % HERO_PILLS.length];
 
   return <section className="hero-sec" aria-label="Featured highlights">
     <div className="wrap">
       <div className="hero-grid">
         <div>
-          <div className="hero-card" style={{ '--hero-tint': tint }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setMouse({ x: 0, y: 0 }); }} onMouseMove={onMove}>
+          <div className="hero-card" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setMouse({ x: 0, y: 0 }); }} onMouseMove={onMove}>
             <div className="hero-left">
               <span className="hero-pill">{pill}</span>
               <AnimatePresence mode="wait">
@@ -154,13 +152,13 @@ function Slider() {
                 </motion.div>
               </AnimatePresence>
               <div className="hero-ctas">
-                <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta}</motion.a>
+                <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta} <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
                 <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
               </div>
               <div className="hero-points">
                 <span><CheckIcon /> Fresh daily stock</span>
                 <span><TruckIcon /> Kathmandu Valley delivery</span>
-                <span><MessageCircle size={15} /> Order on WhatsApp</span>
+                <span><MessageCircle size={15} strokeWidth={1.8} /> Order on WhatsApp</span>
               </div>
             </div>
             <div className="hero-right">
@@ -353,7 +351,7 @@ function FeatureVideoSection() {
           <li><CheckIcon /> Same-day delivery across Kathmandu Valley</li>
           <li><CheckIcon /> Order in seconds via WhatsApp</li>
         </ul>
-        <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products</motion.a>
+        <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Shop All Products <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
       </div>
     </div>
   </RevealSection>;
