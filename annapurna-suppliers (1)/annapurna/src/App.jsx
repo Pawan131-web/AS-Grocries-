@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
@@ -6,6 +6,9 @@ import {
 } from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
 import { useCart, cartKey } from './cartStore.jsx';
+
+const ADMIN_PATH = import.meta.env.VITE_ADMIN_PATH || '/ctrl-k9m4x7q2p8v1';
+const LazyAdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 const GRID_VARIANTS = {
   hidden: {},
@@ -858,6 +861,17 @@ function SearchBox({ hq, setHq, onSearch, onPick, className = '' }) {
 }
 
 function App() {
+  if (typeof window !== 'undefined' && window.location.pathname === ADMIN_PATH) {
+    return (
+      <Suspense fallback={<div style={{ padding: 32, fontFamily: 'sans-serif' }}>Loading...</div>}>
+        <LazyAdminApp />
+      </Suspense>
+    );
+  }
+  return <StorefrontApp />;
+}
+
+function StorefrontApp() {
   const { totalUnits, toast, restoreItems, clearToast, showToast, liveMsg, addItem, getItemQty, setQuantity, increment, decrement, removeItem } = useCart();
   const [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const [wish, setWish] = useState(() => load('ann-wish', []));
