@@ -612,7 +612,7 @@ function Footer() {
     <div><h4>Categories</h4>{[L('Snacks', '#products-snacks'), L('Cold Drinks', '#products-cold-drinks'), L('Juices & Beverages', '#products-juices'), L('Chocolates', '#products-chocolates'), L('Grocery', '#products-grocery')]}</div>
     <div><h4>Contact &amp; Hours</h4><p>Kathmandu Valley, Nepal</p><p><a href="tel:+9779801032139">+977 980-1032139</a></p><p>hello@annapurnasuppliers.example</p><p>Open daily: 7:00 AM – 8:00 PM</p></div>
     <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
-    <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span><span className="pay-chip">eSewa</span><span className="pay-chip">Khalti</span></div>
+    <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span></div>
     <div className="f-bottom"><span>© 2026 Annapurna Suppliers. All Rights Reserved.</span><div className="f-legal"><a href="#about">Privacy Policy</a><a href="#about">Terms of Service</a></div></div></div></footer>
 }
 

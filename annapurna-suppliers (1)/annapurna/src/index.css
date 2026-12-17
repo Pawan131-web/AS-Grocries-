@@ -4305,6 +4305,11 @@ body {
     color: #FFFFFF;
 }
 
+.f-socials a:hover svg {
+    stroke: #FFFFFF;
+    color: #FFFFFF;
+}
+
 .wa-float {
     background: #0B0B0C;
     border: 2px solid #FFFFFF;
