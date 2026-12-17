@@ -4413,6 +4413,7 @@ body {
     max-width: 58%;
     padding: 40px 44px;
     gap: 12px;
+    justify-content: flex-end;
 }
 
 .hero-top-meta {
@@ -4435,8 +4436,8 @@ body {
 }
 
 .hero-right-img {
-    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.85) 66%, #000 82%);
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.85) 66%, #000 82%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.38) 32%, rgba(0, 0, 0, 0.92) 56%, #000 72%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.38) 32%, rgba(0, 0, 0, 0.92) 56%, #000 72%);
 }
 
 .hero-picks {
