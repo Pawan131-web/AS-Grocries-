@@ -1083,12 +1083,13 @@ function StorefrontApp() {
   const [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const [wish, setWish] = useState(() => load('ann-wish', []));
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 25000, sort: 'popular' });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [menu, setMenu] = useState(false), [cartOpen, setCartOpen] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1);
   const [hq, setHq] = useState('');
   const openQv = p => { setQvQty(1); setQv(p); };
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 600); return () => clearTimeout(t); }, []);
   useEffect(() => { const onS = () => { setScrolled(window.scrollY > 8); setShowTop(window.scrollY > 400); }; addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
