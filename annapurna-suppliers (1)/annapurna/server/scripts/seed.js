@@ -74,6 +74,9 @@ async function run() {
       const existing = await tx.queryOne('SELECT id FROM categories WHERE slug = ?', [c.slug]);
       if (existing) {
         catIdBySlug.set(c.slug, existing.id);
+        if (c.image && c.image.startsWith('/Image/catalog/')) {
+          await tx.execute('UPDATE categories SET image = ? WHERE id = ?', [c.image, existing.id]);
+        }
       } else {
         const res = await tx.execute(
           'INSERT INTO categories (name, slug, image, sort_order, is_active) VALUES (?, ?, ?, ?, 1)',

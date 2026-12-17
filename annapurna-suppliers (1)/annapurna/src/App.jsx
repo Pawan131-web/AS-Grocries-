@@ -160,7 +160,16 @@ function Card({ p, onView, onWish, wish = [] }) {
     </div>}
     <motion.button type="button" className="wish" whileTap={{ scale: 0.85 }} animate={{ scale: wished ? [1, 1.28, 1] : 1 }} transition={{ duration: 0.25 }} onClick={e => { e.stopPropagation(); onWish(p.id); }} aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`} aria-pressed={wished}><HeartIcon filled={wished} /></motion.button>
     <div className="img">
-      <img src={p.img} alt={p.name} loading="lazy" decoding="async" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'; }} />
+      <img src={p.img} alt={p.name} loading="lazy" decoding="async" onError={e => {
+        const cur = e.currentTarget;
+        if (cur.src.includes('/Image/catalog/') && !cur.src.endsWith('.webp') && !cur.dataset.triedWebp) {
+          cur.dataset.triedWebp = '1';
+          cur.src = cur.src.replace(/\.[a-z]+(\?.*)?$/i, '.webp');
+          return;
+        }
+        cur.onerror = null;
+        cur.src = '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg';
+      }} />
       {onView && <button type="button" className="qv-btn" onClick={e => { e.stopPropagation(); onView(p); }}><Eye size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Quick view</button>}
     </div>
     <div className="b">
