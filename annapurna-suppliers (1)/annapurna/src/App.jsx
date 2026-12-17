@@ -1,5 +1,38 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
+
+const GRID_VARIANTS = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05 } }
+};
+
+const CARD_VARIANTS = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: 'easeOut' } }
+};
+
+const FLOAT_ITEMS = [
+  { icon: '🥤', top: '12%', left: '54%', size: 34, dur: 5.2, delay: 0, depth: 18, mob: false },
+  { icon: '🍪', top: '68%', left: '50%', size: 30, dur: 6.1, delay: 0.6, depth: 14, mob: false },
+  { icon: '🍫', top: '20%', left: '88%', size: 32, dur: 5.8, delay: 1.1, depth: 22, mob: false },
+  { icon: '🧃', top: '72%', left: '85%', size: 32, dur: 6.6, delay: 0.4, depth: 16, mob: true },
+  { icon: '🍟', top: '14%', left: '72%', size: 30, dur: 5.5, delay: 1.5, depth: 20, mob: true },
+  { icon: '🥨', top: '46%', left: '92%', size: 28, dur: 6.4, delay: 0.9, depth: 12, mob: true }
+];
+
+function PageLoader({ show }) {
+  return <AnimatePresence>
+    {show && <motion.div className="page-loader" role="status" aria-label="Loading Annapurna Suppliers" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
+      <motion.img src="/Image/logo-transparent.png" alt="Annapurna Suppliers" className="page-loader-logo" animate={{ scale: [1, 1.07, 1], opacity: [0.9, 1, 0.9] }} transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }} />
+      <span className="page-loader-name">ANNAPURNA SUPPLIERS</span>
+    </motion.div>}
+  </AnimatePresence>;
+}
+
+function RevealSection({ children, className = 's', ...rest }) {
+  return <motion.section className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.45, ease: 'easeOut' }} {...rest}>{children}</motion.section>;
+}
 
 /* Brand logo with light (footer) and dark (header) variants */
 function Logo({ variant = 'dark' }) {
@@ -29,45 +62,79 @@ function TruckIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fi
 
 function ShieldIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg> }
 
-/* Reusable product card with discount badge, wishlist toggle, and consistent CTAs */
-function Card({ p, onAdd, onView, onWish, wish = [] }) {
+/* Reusable product card with discount/new badges, rating, wishlist toggle, and clickable card */
+function Card({ p, onAdd, onWish, wish = [] }) {
   const wished = wish.includes(p.id);
-  return <article className="card">
-    <button type="button" className="wish" onClick={() => onWish(p.id)} aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`} aria-pressed={wished}><HeartIcon filled={wished} /></button>
-    <a href={'#product-' + p.id} className="img" aria-label={p.name}><img src={p.img} alt={p.name} loading="lazy" /></a>
+  const disc = p.old > p.price ? Math.round(((p.old - p.price) / p.old) * 100) : 0;
+  const rating = (4.5 + (p.pop % 5) * 0.1).toFixed(1);
+  return <motion.article className="card" variants={CARD_VARIANTS} whileHover={{ y: -4 }} transition={{ duration: 0.2 }} onClick={() => go('product-' + p.id)}>
+    {(disc > 0 || p.isNew === 1) && <div className="card-badges">
+      {disc > 0 && <span className="off">-{disc}%</span>}
+      {p.isNew === 1 && <span className="badge-new">New</span>}
+    </div>}
+    <motion.button type="button" className="wish" whileTap={{ scale: 0.85 }} animate={{ scale: wished ? [1, 1.28, 1] : 1 }} transition={{ duration: 0.25 }} onClick={e => { e.stopPropagation(); onWish(p.id); }} aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`} aria-pressed={wished}><HeartIcon filled={wished} /></motion.button>
+    <a href={'#product-' + p.id} className="img" aria-label={p.name} onClick={e => e.stopPropagation()}><img src={p.img} alt={p.name} loading="lazy" /></a>
     <div className="b">
-      <h3><a href={'#product-' + p.id}>{p.name}</a></h3>
-      <div className="card-price"><span className="price">{rs(p.price)}</span></div>
-      <div className="acts"><button type="button" className="btn sm" disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to Cart' : 'Sold out'}</button><button type="button" className="btn sm alt" onClick={() => onView(p)}>View</button></div>
+      <div className="card-rating" aria-label={`Rated ${rating} out of 5`}><span className="star" aria-hidden="true">★</span><span>{rating}</span></div>
+      <h3><a href={'#product-' + p.id} onClick={e => e.stopPropagation()}>{p.name}</a></h3>
+      <div className="card-price">
+        <span className="price">{rs(p.price)}</span>
+        {p.old > 0 && <span className="old">{rs(p.old)}</span>}
+      </div>
+      <div className="acts"><motion.button type="button" className="btn sm" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={e => { e.stopPropagation(); onAdd(p.id); }}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button></div>
     </div>
-  </article>
+  </motion.article>
 }
 
-/* Hero banner slider */
+/* Hero banner slider with floating food layer, desktop parallax, and slide-in transitions */
 function Slider() {
   const [i, setI] = useState(0);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const reduceMotion = useReducedMotion();
   useEffect(() => { const t = setInterval(() => setI(x => (x + 1) % SLIDES.length), 5500); return () => clearInterval(t) }, [i]);
-  return <div className="slider" role="region" aria-label="Featured highlights"><div className="track" style={{ transform: `translateX(-${i * 100}%)` }}>
-    {SLIDES.map((s, k) => <div className="slide" key={k} style={{ background: s.right }}>
-      <div className="slide-left" style={{ background: s.left }}>
-        <div className="slide-pattern" aria-hidden="true" />
-        <div className="slide-copy">
-          <h1>{s.title}</h1>
-          <p>{s.sub}</p>
-          <a className="hero-cta" href={'#' + s.to}>{s.cta}</a>
+  const onMove = e => {
+    if (reduceMotion || window.innerWidth <= 780) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setMouse({ x: nx, y: ny });
+  };
+  return <div className="slider" role="region" aria-label="Featured highlights" onMouseMove={onMove} onMouseLeave={() => setMouse({ x: 0, y: 0 })}>
+    <div className="track" style={{ transform: `translateX(-${i * 100}%)` }}>
+      {SLIDES.map((s, k) => {
+        const active = k === i;
+        return <div className="slide" key={k} style={{ background: s.right }}>
+          <div className="slide-left" style={{ background: s.left }}>
+            <div className="slide-pattern" aria-hidden="true" />
+            <div className="slide-copy">
+              <motion.h1 key={active ? `h-${i}` : `h-idle-${k}`} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: 'easeOut' }}>{s.title}</motion.h1>
+              <motion.p key={active ? `p-${i}` : `p-idle-${k}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.1, ease: 'easeOut' }}>{s.sub}</motion.p>
+              <motion.a key={active ? `c-${i}` : `c-idle-${k}`} className="hero-cta" href={'#' + s.to} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.35, delay: 0.18 }}>{s.cta}</motion.a>
+            </div>
+            <svg className="scallop" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L12,0 Q24,10 12,20 Q24,30 12,40 Q24,50 12,60 Q24,70 12,80 Q24,90 12,100 Q24,110 12,120 Q24,130 12,140 Q24,150 12,160 Q24,170 12,180 Q24,190 12,200 Q24,210 12,220 Q24,230 12,240 Q24,250 12,260 Q24,270 12,280 Q24,290 12,300 Q24,310 12,320 Q24,330 12,340 Q24,350 12,360 Q24,370 12,380 Q24,390 12,400 L0,400 Z" fill={s.left} />
+            </svg>
+          </div>
+          <div className="slide-right" style={{ background: s.right }}>
+            <img src={s.img} alt="" className="slide-bg" aria-hidden="true" />
+            <motion.img key={active ? `fg-${i}` : `fg-idle-${k}`} src={s.img} alt={s.title} className="slide-fg" initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }} />
+          </div>
+        </div>;
+      })}
+    </div>
+    <div className="hero-float-layer" aria-hidden="true">
+      {FLOAT_ITEMS.map((item, idx) => (
+        <div key={idx} className={'hero-float-item' + (item.mob ? ' hide-mob' : '')} style={{ top: item.top, left: item.left, fontSize: item.size, transform: `translate3d(${mouse.x * item.depth}px, ${mouse.y * item.depth}px, 0)`, transition: 'transform 0.25s ease-out' }}>
+          <motion.span style={{ display: 'inline-block' }} animate={reduceMotion ? undefined : { y: [-8, 8, -8], rotate: [-6, 6, -6] }} transition={{ duration: item.dur, delay: item.delay, repeat: Infinity, ease: 'easeInOut' }}>
+            {item.icon}
+          </motion.span>
         </div>
-        <svg className="scallop" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L12,0 Q24,10 12,20 Q24,30 12,40 Q24,50 12,60 Q24,70 12,80 Q24,90 12,100 Q24,110 12,120 Q24,130 12,140 Q24,150 12,160 Q24,170 12,180 Q24,190 12,200 Q24,210 12,220 Q24,230 12,240 Q24,250 12,260 Q24,270 12,280 Q24,290 12,300 Q24,310 12,320 Q24,330 12,340 Q24,350 12,360 Q24,370 12,380 Q24,390 12,400 L0,400 Z" fill={s.left} />
-        </svg>
-      </div>
-      <div className="slide-right" style={{ background: s.right }}>
-        <img src={s.img} alt="" className="slide-bg" aria-hidden="true" />
-        <img src={s.img} alt={s.title} className="slide-fg" />
-      </div>
-    </div>)}</div>
+      ))}
+    </div>
     <button type="button" className="arr" style={{ left: 14 }} onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide">‹</button>
     <button type="button" className="arr" style={{ right: 14 }} onClick={() => setI((i + 1) % SLIDES.length)} aria-label="Next slide">›</button>
-    <div className="dots">{SLIDES.map((_, k) => <button type="button" key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={'Slide ' + (k + 1)} />)}</div></div>
+    <div className="dots">{SLIDES.map((_, k) => <button type="button" key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={'Slide ' + (k + 1)} />)}</div>
+  </div>
 }
 
 /* Full-bleed seamless promo slider with infinite forward loop and hover details */
@@ -100,24 +167,200 @@ function PromoSlider() {
 /* Trust signal strip reinforcing reliability and fast ordering */
 function TrustStrip() {
   return <div className="trust-strip" aria-label="Store guarantees">
-    <div className="trust-item"><CheckIcon /><span><strong>Fresh Daily Stock</strong><small>Verified quality products</small></span></div>
-    <div className="trust-item"><TruckIcon /><span><strong>Wholesale &amp; Retail</strong><small>Kathmandu Valley delivery</small></span></div>
-    <div className="trust-item"><ShieldIcon /><span><strong>Fair Transparent Prices</strong><small>Direct supplier rates</small></span></div>
-    <div className="trust-item"><WhatsAppIcon size={20} /><span><strong>Instant WhatsApp Order</strong><small>+977 980-1032139</small></span></div>
+    <div className="trust-item"><div className="trust-icon"><CheckIcon /></div><span><strong>Fresh Daily Stock</strong><small>Verified quality products</small></span></div>
+    <div className="trust-item"><div className="trust-icon"><TruckIcon /></div><span><strong>Wholesale &amp; Retail</strong><small>Kathmandu Valley delivery</small></span></div>
+    <div className="trust-item"><div className="trust-icon"><ShieldIcon /></div><span><strong>Fair Transparent Prices</strong><small>Direct supplier rates</small></span></div>
+    <div className="trust-item"><div className="trust-icon"><WhatsAppIcon size={20} /></div><span><strong>Instant WhatsApp Order</strong><small>+977 980-1032139</small></span></div>
   </div>;
 }
 
+/* Combo Offer Banner with live countdown timer */
+function ComboBanner() {
+  const [secLeft, setSecLeft] = useState(5 * 3600 + 42 * 60 + 18);
+  useEffect(() => {
+    const t = setInterval(() => setSecLeft(s => (s > 0 ? s - 1 : 5 * 3600 + 42 * 60 + 18)), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const h = String(Math.floor(secLeft / 3600)).padStart(2, '0');
+  const m = String(Math.floor((secLeft % 3600) / 60)).padStart(2, '0');
+  const s = String(secLeft % 60).padStart(2, '0');
+  return <RevealSection aria-label="Weekend combo offer">
+    <div className="combo-banner">
+      <div className="combo-copy">
+        <span className="combo-tag">Limited Time Combo</span>
+        <h2>Weekend Snack &amp; Drink Bundle — Save up to 15%</h2>
+        <p>Mix your favorite chips, cold drinks, and biscuits for family nights or store restocks across Kathmandu Valley.</p>
+      </div>
+      <div className="combo-right">
+        <div className="countdown" aria-label="Offer countdown timer">
+          <div className="cd-box"><strong>{h}</strong><small>Hrs</small></div>
+          <div className="cd-box"><strong>{m}</strong><small>Min</small></div>
+          <div className="cd-box"><strong>{s}</strong><small>Sec</small></div>
+        </div>
+        <motion.a href="#products" className="btn btn-marigold" whileTap={{ scale: 0.97 }}>Shop Combo Deals →</motion.a>
+      </div>
+    </div>
+  </RevealSection>;
+}
+
+/* Customer reviews section */
+function ReviewsSection() {
+  const reviews = [
+    { name: 'Suman Shrestha', loc: 'Patan, Lalitpur', text: 'Ordered 4 cartons of cold drinks and snacks on WhatsApp. Delivered to our shop within two hours at great wholesale rates.' },
+    { name: 'Priya Adhikari', loc: 'Baneshwor, Kathmandu', text: 'Super easy to build our weekly grocery cart and send it on WhatsApp. Everything arrives fresh and well packed.' },
+    { name: 'Bikash Tamang', loc: 'Bouddha, Kathmandu', text: 'Honest pricing and reliable stock for our mini-mart. Annapurna Suppliers is our go-to distributor in the valley.' }
+  ];
+  return <RevealSection aria-label="Customer reviews">
+    <div className="hd"><h2>What Our Customers Say</h2></div>
+    <div className="reviews-grid">
+      {reviews.map(r => <article className="review-card" key={r.name}>
+        <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>“{r.text}”</p>
+        <div className="review-author"><strong>{r.name}</strong><span>{r.loc}</span></div>
+      </article>)}
+    </div>
+  </RevealSection>;
+}
+
+/* Bulk rates WhatsApp call-to-action */
+function BulkCta() {
+  return <RevealSection aria-label="Wholesale and bulk rates">
+    <div className="bulk-cta">
+      <div>
+        <h2>Need bulk rates?</h2>
+        <p>Stocking a retail store, cafe, or office pantry in Kathmandu Valley? Message us on WhatsApp for wholesale carton pricing and same-day dispatch.</p>
+      </div>
+      <motion.a className="btn btn-wa" whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20bulk%20wholesale%20rates." target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> Get Wholesale Quote</motion.a>
+    </div>
+  </RevealSection>;
+}
+
+/* Hook: show poster image only on mobile or when Data Saver is enabled */
+function usePosterOnly() {
+  const [posterOnly, setPosterOnly] = useState(() => {
+    const saveData = typeof navigator !== 'undefined' && navigator.connection && navigator.connection.saveData;
+    const isMob = typeof window !== 'undefined' && window.innerWidth <= 768;
+    return Boolean(saveData || isMob);
+  });
+  useEffect(() => {
+    const check = () => {
+      const saveData = navigator.connection && navigator.connection.saveData;
+      setPosterOnly(Boolean(saveData || window.innerWidth <= 768));
+    };
+    addEventListener('resize', check);
+    return () => removeEventListener('resize', check);
+  }, []);
+  return posterOnly;
+}
+
+/* Video 1: Rounded featured video section right after TrustStrip */
+function FeatureVideoSection() {
+  const wrapRef = useRef(null);
+  const vidRef = useRef(null);
+  const [near, setNear] = useState(false);
+  const posterOnly = usePosterOnly();
+
+  useEffect(() => {
+    if (posterOnly || !wrapRef.current) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setNear(true);
+      const v = vidRef.current;
+      if (!v) return;
+      if (entry.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { rootMargin: '150px', threshold: 0.15 });
+    io.observe(wrapRef.current);
+    return () => io.disconnect();
+  }, [posterOnly]);
+
+  return <RevealSection aria-label="Featured store showcase">
+    <div className="video-feature" ref={wrapRef}>
+      {posterOnly ? (
+        <img src="/Image/annapurna-banner.jpg" alt="Annapurna Suppliers fresh snacks and drinks" className="video-feature-media" loading="lazy" />
+      ) : (
+        <video ref={vidRef} className="video-feature-media" src={near ? '/videos/ad-1.mp4' : undefined} poster="/Image/annapurna-banner.jpg" muted loop playsInline preload="metadata" />
+      )}
+      <div className="video-feature-overlay" aria-hidden="true" />
+      <div className="video-feature-content">
+        <h2>Fresh Stock, Delivered Across Kathmandu</h2>
+        <p>From crispy snacks to chilled beverages, order in seconds and get doorstep delivery straight from our counter.</p>
+        <motion.a href="#products" className="btn btn-marigold" whileTap={{ scale: 0.97 }}>Explore Store →</motion.a>
+      </div>
+    </div>
+  </RevealSection>;
+}
+
+/* Video 2: Watch how we deliver section with click-to-play overlay */
+function DeliveryVideoSection() {
+  const wrapRef = useRef(null);
+  const vidRef = useRef(null);
+  const [near, setNear] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const posterOnly = usePosterOnly();
+
+  useEffect(() => {
+    if (posterOnly || !wrapRef.current) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setNear(true);
+      else if (vidRef.current && !vidRef.current.paused) {
+        vidRef.current.pause();
+        setPlaying(false);
+      }
+    }, { rootMargin: '150px', threshold: 0.1 });
+    io.observe(wrapRef.current);
+    return () => io.disconnect();
+  }, [posterOnly]);
+
+  const startVideo = () => {
+    setNear(true);
+    setPlaying(true);
+    setTimeout(() => { if (vidRef.current) vidRef.current.play().catch(() => {}); }, 50);
+  };
+
+  return <RevealSection aria-label="Watch how we deliver">
+    <div className="delivery-grid" ref={wrapRef}>
+      <div className="delivery-copy">
+        <h2>Watch How We Deliver</h2>
+        <p>Every order is hand-checked for freshness, packed securely for Kathmandu Valley roads, and dispatched straight to your home or retail shop.</p>
+        <ul className="delivery-points">
+          <li>✓ Same-day dispatch inside Ring Road</li>
+          <li>✓ Care-packed snacks, bottles &amp; groceries</li>
+          <li>✓ Instant WhatsApp confirmation</li>
+        </ul>
+      </div>
+      <div className="delivery-player">
+        {posterOnly ? (
+          <img src="/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg" alt="Annapurna Suppliers delivery" loading="lazy" />
+        ) : (
+          <>
+            <video ref={vidRef} src={near ? '/videos/ad-2.mp4' : undefined} poster="/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg" muted loop playsInline preload="metadata" controls={playing} />
+            {!playing && <button type="button" className="play-overlay" onClick={startVideo} aria-label="Play delivery video">
+              <span className="play-circle" aria-hidden="true">▶</span>
+              <strong>Watch Delivery Story</strong>
+            </button>}
+          </>
+        )}
+      </div>
+    </div>
+  </RevealSection>;
+}
+
 function Home(pr) {
-  const trend = [...P].sort((a, b) => b.pop - a.pop).slice(0, 10);
-  const snacks = P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 5);
-  const drinks = P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 5);
-  return <><section className="hero-full"><Slider /></section><div className="wrap"><TrustStrip /></div>
-    <section className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <a key={c[0]} className="cat" href={'#products-' + c[0]}><img src={c[2]} alt={c[1]} loading="lazy" /><span>{c[1]}</span></a>)}</div></section>
+  const trend = [...P].sort((a, b) => b.pop - a.pop).slice(0, 12);
+  const snacks = P.filter(p => p.cat === 'snacks' || p.cat === 'biscuits' || p.cat === 'chocolates').slice(0, 6);
+  const drinks = P.filter(p => p.cat === 'cold-drinks' || p.cat === 'juices' || p.cat === 'dairy').slice(0, 6);
+  return <><section className="hero-full"><Slider /></section><div className="wrap"><TrustStrip /><FeatureVideoSection /></div>
+    <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{CATS.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
-      <section className="s"><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><div className="grid">{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</div></section>
-      <section className="s"><PromoSlider /></section>
-      <section className="s"><div className="hd"><h2>Snacks &amp; Treats</h2><a href="#products-snacks">View All Snacks →</a></div><div className="grid">{snacks.map(p => <Card key={p.id} p={p} {...pr} />)}</div></section>
-      <section className="s"><div className="hd"><h2>Cold Drinks &amp; Beverages</h2><a href="#products-cold-drinks">View All Cold Drinks →</a></div><div className="grid">{drinks.map(p => <Card key={p.id} p={p} {...pr} />)}</div></section></div></>
+      <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <ComboBanner />
+      <RevealSection><PromoSlider /></RevealSection>
+      <RevealSection><div className="hd"><h2>Snacks &amp; Treats</h2><a href="#products-snacks">View All Snacks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{snacks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Cold Drinks &amp; Beverages</h2><a href="#products-cold-drinks">View All Cold Drinks →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinks.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <DeliveryVideoSection />
+      <ReviewsSection />
+      <BulkCta />
+    </div></>
 }
 
 function Products({ f, setF, ...pr }) {
@@ -193,32 +436,39 @@ function Info({ page }) {
   </div>;
 }
 
-/* Redesigned Footer with organized link columns, social icons, inline quick enquiry, and legal row */
+/* Redesigned Footer with 5 columns, newsletter, payment chips, and legal row */
 function Footer() {
-  const [msg, setMsg] = useState('');
+  const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
   const L = (t, h, ext) => <a href={h} key={t} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{t}</a>;
-  const sendWa = ev => {
+  const subscribe = ev => {
     ev.preventDefault();
-    const txt = encodeURIComponent(msg.trim() || 'Hello Annapurna Suppliers, I have an enquiry.');
-    window.open(`https://wa.me/9779801032139?text=${txt}`, '_blank', 'noopener,noreferrer');
-    setMsg('');
-    setStatus('Opening WhatsApp with your enquiry...');
-    setTimeout(() => setStatus(''), 3000);
+    if (!email.trim()) return;
+    setEmail('');
+    setStatus('Subscribed! Watch for weekly offers.');
+    setTimeout(() => setStatus(''), 3500);
   };
   return <footer><div className="wrap"><div className="fg">
-    <div className="f-brand"><Logo variant="light" /><p>Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials. Trusted by households and retailers.</p>
+    <div className="f-brand"><Logo variant="light" /><p>Your one-stop shop for fresh snacks, cold drinks, groceries and daily essentials in Kathmandu Valley. Trusted by households and retailers.</p>
       <div className="f-socials" aria-label="Social links">
         <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg></a>
         <a href="#contact" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
         <a href="#contact" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a>
       </div>
     </div>
-    <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Shopping Cart', '#cart'), L('Contact', '#contact')]}</div>
+    <div><h4>Quick Links</h4>{[L('Home', '#home'), L('About Us', '#about'), L('All Products', '#products'), L('Wishlist', '#wishlist'), L('Shopping Cart', '#cart'), L('Contact', '#contact')]}</div>
     <div><h4>Categories</h4>{[L('Snacks', '#products-snacks'), L('Cold Drinks', '#products-cold-drinks'), L('Juices & Beverages', '#products-juices'), L('Chocolates', '#products-chocolates'), L('Grocery', '#products-grocery')]}</div>
-    <div><h4>Contact Us</h4><p>Kathmandu Valley</p><p><a href="tel:+9779801032139">+977 980-1032139</a></p><p>hello@annapurnasuppliers.example</p><p>Open daily 7 AM – 8 PM</p></div>
-    <div><h4>Quick Enquiry</h4><p>Ask about stock, bulk rates or delivery on WhatsApp.</p><form className="f-inq" onSubmit={sendWa}><input type="text" value={msg} onChange={e => setMsg(e.target.value)} placeholder="Type your message..." aria-label="WhatsApp enquiry" /><button type="submit">Send</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
+    <div><h4>Contact &amp; Hours</h4><p>Kathmandu Valley, Nepal</p><p><a href="tel:+9779801032139">+977 980-1032139</a></p><p>hello@annapurnasuppliers.example</p><p>Open daily: 7:00 AM – 8:00 PM</p></div>
+    <div><h4>Newsletter</h4><p>Get weekly combo deals and fresh stock updates.</p><form className="f-inq" onSubmit={subscribe}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" aria-label="Newsletter email" required /><button type="submit">Join</button></form>{status && <div className="f-status" role="status">{status}</div>}</div></div>
+    <div className="f-pay" aria-label="Accepted payment methods"><span className="f-pay-label">We Accept:</span><span className="pay-chip">Cash on delivery</span><span className="pay-chip">eSewa</span><span className="pay-chip">Khalti</span></div>
     <div className="f-bottom"><span>© 2026 Annapurna Suppliers. All Rights Reserved.</span><div className="f-legal"><a href="#about">Privacy Policy</a><a href="#about">Terms of Service</a></div></div></div></footer>
+}
+
+function Wishlist({ wish, ...pr }) {
+  const items = P.filter(p => wish.includes(p.id));
+  return <div className="wrap"><div className="page-head"><h1 className="pt">Saved Wishlist</h1><span className="count-pill">{items.length} {items.length === 1 ? 'item' : 'items'}</span></div>
+    {items.length ? <div className="grid grid-shop">{items.map(p => <Card key={p.id} p={p} wish={wish} {...pr} />)}</div> : <div className="empty"><p>No saved items yet. Tap the heart icon on any product to save it.</p><a className="btn" href="#products">Browse Products</a></div>}
+  </div>;
 }
 
 function App() {
@@ -226,8 +476,10 @@ function App() {
   const [cart, setCart] = useState(() => load('ann-cart', {}));
   const [wish, setWish] = useState(() => load('ann-wish', []));
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
+  const [loading, setLoading] = useState(true);
   const [menu, setMenu] = useState(false), [qv, setQv] = useState(null), [toast, setToast] = useState('');
   const [hq, setHq] = useState('');
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
   useEffect(() => {
@@ -237,7 +489,7 @@ function App() {
   }, [route]);
   useEffect(() => save('ann-cart', cart), [cart]); useEffect(() => save('ann-wish', wish), [wish]);
   const say = t => { setToast(t); setTimeout(() => setToast(''), 1600) };
-  const add = (id, n = 1) => { setCart(c => ({ ...c, [id]: (c[id] || 0) + n })); say('Added to cart') };
+  const add = (id, n = 1) => { setCart(c => ({ ...c, [id]: (c[id] || 0) + n })); say('added to cart') };
   const setQty = (id, v) => setCart(c => ({ ...c, [id]: v }));
   const remove = id => setCart(c => { const d = { ...c }; delete d[id]; return d });
   const toggleW = id => setWish(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
@@ -258,12 +510,20 @@ function App() {
   const base = route.split('-')[0];
   let page;
   if (route === 'cart') page = <Cart cart={cart} setQty={setQty} remove={remove} />;
+  else if (route === 'wishlist') page = <Wishlist {...pageProps} />;
   else if (route === 'about' || route === 'contact') page = <Info page={route} />;
   else if (route.startsWith('product-')) page = <Detail p={P.find(x => x.id == route.slice(8))} onAdd={add} onView={setQv} wish={wish} onWish={toggleW} />;
   else if (base === 'products' || base === 'brand') page = <Products f={f} setF={setF} {...pageProps} />;
   else page = <Home {...pageProps} />;
-  return <>
+  return <MotionConfig reducedMotion="user">
+    <PageLoader show={loading} />
     <a className="skip-link" href="#main">Skip to main content</a>
+    <div className="promo-topbar">
+      <div className="wrap promo-topbar-inner">
+        <span>Free delivery in Kathmandu Valley on orders above Rs. 2,000</span>
+        <span className="promo-topbar-hours">Open daily: 7:00 AM – 8:00 PM</span>
+      </div>
+    </div>
     <header>
       <div className="wrap top-bar">
         <button type="button" className="ib mob" onClick={() => setMenu(true)} aria-label="Open menu"><MenuIcon /></button>
@@ -273,8 +533,9 @@ function App() {
           <button type="submit" aria-label="Search"><SearchIcon /></button>
         </form>
         <div className="hdr-right">
-          <a href="#products" className="btn sm outline d">Shop Store</a>
-          <a href="#cart" className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <span className="badge">{count}</span>}</a>
+          <motion.a whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20rates." target="_blank" rel="noopener noreferrer" className="btn sm wholesale-btn d">Wholesale</motion.a>
+          <a href="#wishlist" className="ib cart-btn" aria-label={`Wishlist (${wish.length} saved)`}><HeartIcon filled={wish.length > 0} />{wish.length > 0 && <span className="badge badge-wish">{wish.length}</span>}</a>
+          <a href="#cart" className="ib cart-btn" aria-label={`Shopping cart (${count} items)`}><CartIcon size={22} />{count > 0 && <motion.span key={count} className="badge" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 450, damping: 18 }}>{count}</motion.span>}</a>
         </div>
       </div>
       <div className="subnav-wrap d">
@@ -295,15 +556,23 @@ function App() {
       <a href="#home" onClick={() => setMenu(false)}>Home</a>
       {navLinks.map(l => <a key={l[0]} href={'#' + l[1]} onClick={() => setMenu(false)}>{l[0]}</a>)}
     </nav>
-    <main id="main">{page}</main><Footer />
+    <main id="main">
+      <AnimatePresence mode="wait">
+        <motion.div key={route} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+          {page}
+        </motion.div>
+      </AnimatePresence>
+    </main><Footer />
     {qv && <div className="modal" role="dialog" aria-modal="true" aria-label={qv.name} onClick={() => setQv(null)}><div className="mbox" onClick={e => e.stopPropagation()}>
       <div className="img"><img src={qv.img} alt={qv.name} /></div>
       <div className="mbox-body"><span className="card-cat">{catName(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
         <div className="det-price"><span className="price">{rs(qv.price)}</span></div>
         <p className="mbox-desc">Fresh {qv.name.toLowerCase()} from {qv.brand}, ready for retail and bulk order.</p>
         <div className="mbox-acts"><button type="button" className="btn" disabled={!qv.stock} onClick={() => { add(qv.id); setQv(null) }}>{qv.stock ? 'Add to Cart' : 'Sold out'}</button><a className="btn alt" href={'#product-' + qv.id} onClick={() => setQv(null)}>Details</a><button type="button" className="btn alt" onClick={() => setQv(null)}>Close</button></div></div></div></div>}
-    {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
-    <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="wa-float"><WhatsAppIcon size={46} /></a></>
+    <AnimatePresence>
+      {toast && <motion.div className="toast" role="status" aria-live="polite" initial={{ opacity: 0, y: 16, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.95 }} transition={{ duration: 0.2 }}>{toast}</motion.div>}
+    </AnimatePresence>
+    <a href="https://wa.me/9779801032139" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="wa-float"><WhatsAppIcon size={46} /></a></MotionConfig>
 }
 
 export default App;
