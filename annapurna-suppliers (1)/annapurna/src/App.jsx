@@ -398,9 +398,37 @@ function Products({ f, setF, ...pr }) {
       ) : list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
 }
 
-function Qty({ v, set, min = 1 }) { return <div className="qty"><motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => set(Math.max(min, v - 1))} aria-label="Decrease quantity">−</motion.button><span aria-live="polite">{v}</span><motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => set(v + 1)} aria-label="Increase quantity">+</motion.button></div> }
+function Qty({ v, set, min = 1, max = 999, label = 'item', onDec, onInc }) {
+  const [draft, setDraft] = useState(String(v));
+  useEffect(() => { setDraft(String(v)); }, [v]);
+  const commit = () => {
+    const n = parseInt(draft, 10);
+    if (!Number.isFinite(n) || n < min) {
+      setDraft(String(v));
+      return;
+    }
+    const clamped = Math.min(max, Math.max(min, n));
+    set(clamped);
+    setDraft(String(clamped));
+  };
+  return <div className="qty">
+    <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => (onDec ? onDec() : set(Math.max(min, v - 1)))} aria-label={`Decrease quantity of ${label}`}>−</motion.button>
+    <input
+      type="text"
+      inputMode="numeric"
+      className="qty-input"
+      value={draft}
+      aria-label={`Quantity of ${label}`}
+      onChange={e => setDraft(e.target.value.replace(/[^0-9]/g, ''))}
+      onBlur={commit}
+      onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+    />
+    <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => (onInc ? onInc() : set(Math.min(max, v + 1)))} aria-label={`Increase quantity of ${label}`}>+</motion.button>
+  </div>;
+}
 
-function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSay }) {
+function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
+  const { getItemQty, addItem, setQuantity, increment, decrement, removeItem } = useCart();
   const [q, setQ] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
   const [tab, setTab] = useState('desc');
@@ -411,6 +439,12 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
   useEffect(() => { setQ(1); setImgIdx(0); setTab('desc'); setVariant(0); setPackType('retail'); setLightbox(false); }, [p && p.id]);
 
   if (!p) return <div className="wrap empty"><h2>Product not found</h2><p>This product may have been removed or the link is incorrect.</p><a className="btn" href="#products">Back to shop</a></div>;
+
+  const activeVariant = (p.variants && p.variants.length) ? p.variants[variant] : null;
+  const itemKey = cartKey(p.id, activeVariant);
+  const cartQty = getItemQty(p.id, activeVariant);
+  const inCart = cartQty > 0;
+  const displayQty = inCart ? cartQty : q;
 
   const imgs = (p.images && p.images.length ? p.images : [p.img]);
   const mainImg = imgs[imgIdx] || p.img;
@@ -423,8 +457,8 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
   const savePct = hasDisc ? Math.round((saveRs / p.old) * 100) : 0;
   const waMsg = encodeURIComponent(
     packType === 'wholesale'
-      ? `Hello Annapurna Suppliers, I would like wholesale/carton rates for:\n- ${p.name} (Qty: ${q} cartons/packs)`
-      : `Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${q} (${rs(p.price * q)})`
+      ? `Hello Annapurna Suppliers, I would like wholesale/carton rates for:\n- ${p.name} (Qty: ${displayQty} cartons/packs)`
+      : `Hello Annapurna Suppliers, I would like to order:\n- ${p.name} x ${displayQty} (${rs(p.price * displayQty)})`
   );
   const waUrl = `https://wa.me/9779801032139?text=${waMsg}`;
 
@@ -466,7 +500,13 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
           {hasDisc && <span className="old">{rs(p.old)}</span>}
           {hasDisc && <span className="pdp-save">You save {rs(saveRs)} ({savePct}%)</span>}
         </div>
-        <span className={`stock-pill ${stockTone}`} style={{ alignSelf: 'flex-start' }}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Sold out'}</span>
+        {inCart && (
+          <div className="pdp-line-total">{rs(p.price)} × {cartQty} = {rs(p.price * cartQty)}</div>
+        )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <span className={`stock-pill ${stockTone}`}>{p.stock ? (p.stock < 25 ? `Only ${p.stock} left` : 'In stock') : 'Sold out'}</span>
+          {inCart && <span className="pdp-in-cart-badge"><Check size={14} strokeWidth={2.4} /> In your cart ({cartQty})</span>}
+        </div>
         <div className="pdp-opt-group">
           <span className="pdp-opt-label">Order Option</span>
           <div className="pdp-variants" role="group" aria-label="Order option">
@@ -487,9 +527,40 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
           <div><small>Category</small><strong>{catName(p.cat)}</strong></div>
         </div>
         <div className="pdp-actions">
-          <Qty v={q} set={setQ} />
-          <motion.button type="button" className="btn btn-primary-lg" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id, q)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+          {inCart ? (
+            <>
+              <Qty v={cartQty} min={1} max={p.stock} label={p.name} set={val => setQuantity(itemKey, val)} onDec={() => decrement(itemKey)} onInc={() => increment(itemKey)} />
+              <motion.button type="button" className="btn btn-primary-lg" whileTap={{ scale: 0.97 }} onClick={onOpenCart}>Go to cart <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.button>
+              <motion.button type="button" className="btn alt" whileTap={{ scale: 0.97 }} onClick={() => removeItem(itemKey)}>Remove from cart</motion.button>
+            </>
+          ) : (
+            <>
+              <Qty v={q} min={1} max={Math.max(1, p.stock)} label={p.name} set={setQ} />
+              <motion.button type="button" className="btn btn-primary-lg" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => addItem(p, q, activeVariant)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+            </>
+          )}
         </div>
+        {p.stock > 0 && (
+          <div className="pdp-quick-adds" aria-label="Quick add quantities">
+            {[1, 2, 5, 10].map(step => (
+              <button
+                type="button"
+                key={step}
+                className="pdp-qchip"
+                disabled={inCart && cartQty >= p.stock}
+                onClick={() => {
+                  if (inCart) {
+                    const next = Math.min(p.stock, cartQty + step);
+                    if (next === cartQty) onSay && onSay('Max available');
+                    else setQuantity(itemKey, next);
+                  } else {
+                    addItem(p, Math.min(p.stock, step), activeVariant);
+                  }
+                }}
+              >+{step}</button>
+            ))}
+          </div>
+        )}
         <div className="pdp-util-btns">
           <a className="btn btn-wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ gap: 8 }}><WhatsAppIcon size={18} /> Order on WhatsApp</a>
           <button type="button" className="btn alt" style={{ gap: 8 }} onClick={() => onWish(p.id)}><HeartIcon filled={wish.includes(p.id)} />{wish.includes(p.id) ? 'Saved' : 'Wishlist'}</button>
@@ -512,14 +583,24 @@ function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSa
       {tab === 'specs' && <div className="pdp-specs">{specRows.map(([k, v]) => <div className="pdp-spec" key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>}
       {tab === 'deliv' && <p style={{ color: 'var(--muted)', maxWidth: 720, lineHeight: 1.6 }}>Orders placed via WhatsApp are confirmed by our counter and delivered across Kathmandu Valley. Free delivery on orders above Rs. 2,000. Open daily 7:00 AM – 8:00 PM.</p>}
     </div>
-    {rel.length > 0 && <section className="s"><div className="hd"><h2>You May Also Like</h2></div><div className="grid">{rel.map(r => <Card key={r.id} p={r} onAdd={onAdd} onView={onView} wish={wish} onWish={onWish} cart={cart} onSetQty={onSetQty} onRemove={onRemove} />)}</div></section>}
+    {rel.length > 0 && <section className="s"><div className="hd"><h2>You May Also Like</h2></div><div className="grid">{rel.map(r => <Card key={r.id} p={r} onView={onView} wish={wish} onWish={onWish} />)}</div></section>}
     {lightbox && <div className="lightbox" role="dialog" aria-modal="true" aria-label={p.name} onClick={() => setLightbox(false)}>
       <button type="button" className="lightbox-close" onClick={() => setLightbox(false)} aria-label="Close zoom"><X size={20} /></button>
       <img src={mainImg} alt={p.name} onClick={e => e.stopPropagation()} />
     </div>}
     <div className="pdp-mob-bar">
-      <div><strong className="price" style={{ fontSize: 18 }}>{rs(p.price)}</strong>{hasDisc && <span className="old">{rs(p.old)}</span>}</div>
-      <button type="button" className="btn" disabled={!p.stock} onClick={() => onAdd(p.id, q)}>{p.stock ? 'Add to cart' : 'Sold out'}</button>
+      <div>
+        <strong className="price" style={{ fontSize: 18 }}>{rs(inCart ? p.price * cartQty : p.price)}</strong>
+        {hasDisc && !inCart && <span className="old">{rs(p.old)}</span>}
+      </div>
+      {inCart ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Qty v={cartQty} min={1} max={p.stock} label={p.name} set={val => setQuantity(itemKey, val)} onDec={() => decrement(itemKey)} onInc={() => increment(itemKey)} />
+          <button type="button" className="btn alt sm" onClick={() => removeItem(itemKey)}>Remove</button>
+        </div>
+      ) : (
+        <button type="button" className="btn" disabled={!p.stock} onClick={() => addItem(p, q, activeVariant)}>{p.stock ? 'Add to cart' : 'Sold out'}</button>
+      )}
     </div>
   </div>;
 }
