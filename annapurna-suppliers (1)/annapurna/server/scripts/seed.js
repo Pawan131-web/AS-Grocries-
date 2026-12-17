@@ -4,7 +4,13 @@ import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import dotenv from 'dotenv';
 import { query, queryOne, withTransaction } from '../src/db.js';
-import { SLIDES } from '../../src/data.js';
+
+const SLIDES = [
+  { title: 'Refresh Your Day', sub: 'Cold drinks and juices for every thirst.', cta: 'Shop Cold Drinks', img: '/Image/34e79cf59224ac81fa60a59649ba961f.jpg', to: 'products-drinks' },
+  { title: 'Everyday Essentials', sub: 'Groceries and household items delivered fresh.', cta: 'Shop Essentials', img: '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg', to: 'products' },
+  { title: 'Snacks & Sweet Treats', sub: 'Chips, biscuits and chocolates your family loves.', cta: 'Shop Snacks', img: '/Image/1104045bb1f71e45f3742323117d13af.jpg', to: 'products-chocolate-sweetners' },
+  { title: 'New Arrivals Weekly', sub: 'Discover the latest snacks, teas and daily staples.', cta: 'Shop New Arrivals', img: '/Image/70917e6c6db97bb3f01bb7975e2bdf9f.jpg', to: 'products-new' }
+];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
@@ -115,6 +121,11 @@ async function run() {
             [productId, imgs[imIdx], prod.name.slice(0, 200), imIdx]
           );
         }
+      } else if (prod.img && prod.img.startsWith('/Image/catalog/')) {
+        await tx.execute(
+          'UPDATE product_images SET url = ? WHERE product_id = ? AND sort_order = 0',
+          [prod.img, existing.id]
+        );
       }
     }
 
