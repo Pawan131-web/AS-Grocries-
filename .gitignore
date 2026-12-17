@@ -8,7 +8,7 @@ dist/
 uploads/
 server/uploads/
 backups/
-*.sql
 *.sql.gz
 *.dump
 *.bak
+!**/migrations/*.sql
