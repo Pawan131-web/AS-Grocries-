@@ -145,12 +145,10 @@ function Slider() {
           <div className="hero-card" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setMouse({ x: 0, y: 0 }); }} onMouseMove={onMove}>
             <div className="hero-left">
               <span className="hero-pill">{pill}</span>
-              <AnimatePresence mode="wait">
-                <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
-                  <h1>{s.title}</h1>
-                  <p style={{ marginTop: 10 }}>{s.sub}</p>
-                </motion.div>
-              </AnimatePresence>
+              <motion.div key={i} initial={{ opacity: 0.25, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
+                <h1>{s.title}</h1>
+                <p style={{ marginTop: 10 }}>{s.sub}</p>
+              </motion.div>
               <div className="hero-ctas">
                 <motion.a className="btn" href={'#' + s.to} whileTap={{ scale: 0.97 }}>{s.cta} <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
                 <motion.a className="btn alt" href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.97 }}>Order on WhatsApp</motion.a>
@@ -162,19 +160,15 @@ function Slider() {
               </div>
             </div>
             <div className="hero-right">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={i}
-                  src={s.img}
-                  alt={s.title}
-                  className="hero-right-img"
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24, scale: 1.04 }}
-                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: mouse.x, y: mouse.y, scale: [1.0, 1.04] }}
-                  exit={{ opacity: 0 }}
-                  transition={{ opacity: { duration: 0.35 }, x: { duration: 0.4, ease: 'easeOut' }, y: { duration: 0.25 }, scale: { duration: 6, ease: 'linear' } }}
-                />
-              </AnimatePresence>
-              <div className="hero-right-fade" aria-hidden="true" />
+              <motion.img
+                key={i}
+                src={s.img}
+                alt={s.title}
+                className="hero-right-img"
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0.35, x: 20, scale: 1.04 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: mouse.x, y: mouse.y, scale: [1.0, 1.04] }}
+                transition={{ opacity: { duration: 0.28 }, x: { duration: 0.35, ease: 'easeOut' }, y: { duration: 0.25 }, scale: { duration: 6, ease: 'linear' } }}
+              />
             </div>
             <div className="hero-arrows">
               <button type="button" className="hero-arr" onClick={() => setI((i + SLIDES.length - 1) % SLIDES.length)} aria-label="Previous slide"><ChevronLeft size={18} /></button>
@@ -196,26 +190,6 @@ function Slider() {
               </button>
             ))}
           </div>
-        </div>
-        <div className="hero-aside">
-          <a href="#products-cold-drinks" className="hero-tile">
-            <img src={IMG.drinksFridge} alt="Cold drinks & juices" loading="lazy" />
-            <div className="hero-tile-scrim" aria-hidden="true" />
-            <div className="hero-tile-body">
-              <span className="hero-tile-tag">Chilled Beverages</span>
-              <h3>Cold Drinks</h3>
-              <span>Shop now <ChevronRight size={15} /></span>
-            </div>
-          </a>
-          <a href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20wholesale%20carton%20rates." target="_blank" rel="noopener noreferrer" className="hero-tile">
-            <img src={IMG.snacksShelf} alt="Wholesale snacks & groceries" loading="lazy" />
-            <div className="hero-tile-scrim" aria-hidden="true" />
-            <div className="hero-tile-body">
-              <span className="hero-tile-tag">Retailers &amp; Cafes</span>
-              <h3>Wholesale Orders</h3>
-              <span>Get carton rates <ChevronRight size={15} /></span>
-            </div>
-          </a>
         </div>
       </div>
     </div>
