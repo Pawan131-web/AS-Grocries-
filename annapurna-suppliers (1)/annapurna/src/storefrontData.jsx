@@ -34,17 +34,18 @@ export function StorefrontProvider({ children }) {
           fetch('/api/settings')
         ]);
         if (cancelled) return;
-        if (pRes.ok) {
+        const isJson = r => r.ok && (r.headers.get('content-type') || '').includes('application/json');
+        if (isJson(pRes)) {
           const pj = await pRes.json();
           if (Array.isArray(pj.products) && pj.products.length) setProducts(pj.products);
         }
-        if (cRes.ok) {
+        if (isJson(cRes)) {
           const cj = await cRes.json();
           if (Array.isArray(cj.categories) && cj.categories.length) {
             setCategories(cj.categories.map(c => [c.slug, c.name, c.image || '/Image/image.png']));
           }
         }
-        if (bRes.ok) {
+        if (isJson(bRes)) {
           const bj = await bRes.json();
           if (Array.isArray(bj.banners) && bj.banners.length) {
             setBanners(bj.banners.map(b => ({
@@ -56,11 +57,11 @@ export function StorefrontProvider({ children }) {
             })));
           }
         }
-        if (sRes.ok) {
+        if (isJson(sRes)) {
           const sj = await sRes.json();
           if (sj.settings) setSettings(prev => ({ ...prev, ...sj.settings }));
         }
-        setLive(pRes.ok);
+        setLive(isJson(pRes));
       } catch {
         // Safe fallback to static data if API is offline
       } finally {

@@ -160,7 +160,7 @@ function Card({ p, onView, onWish, wish = [] }) {
     </div>}
     <motion.button type="button" className="wish" whileTap={{ scale: 0.85 }} animate={{ scale: wished ? [1, 1.28, 1] : 1 }} transition={{ duration: 0.25 }} onClick={e => { e.stopPropagation(); onWish(p.id); }} aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`} aria-pressed={wished}><HeartIcon filled={wished} /></motion.button>
     <div className="img">
-      <img src={p.img} alt={p.name} loading="lazy" />
+      <img src={p.img} alt={p.name} loading="lazy" decoding="async" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = '/Image/0ecd0786e139032ab1002d7e4dfda72a.jpg'; }} />
       {onView && <button type="button" className="qv-btn" onClick={e => { e.stopPropagation(); onView(p); }}><Eye size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Quick view</button>}
     </div>
     <div className="b">
@@ -445,10 +445,10 @@ function Home(pr) {
     <div className="wrap"><RevealSection className="s cats-full"><div className="hd"><h2>Shop by Category</h2></div><div className="cats">{categories.map(c => <motion.a key={c[0]} className="cat" href={'#products-' + c[0]} whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }} transition={{ type: 'spring', stiffness: 360, damping: 20 }}><span className="cat-ring"><img src={c[2]} alt={c[1]} loading="lazy" /></span><span>{c[1]}</span></motion.a>)}</div></RevealSection></div>
     <div className="wrap">
       <FeatureVideoSection />
-      <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Trending Products</h2><a href="#products">View All Products →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01 }}>{trend.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <RevealSection><PromoSlider /></RevealSection>
-      <RevealSection><div className="hd"><h2>Pantry, Olive Oil &amp; Pasta</h2><a href="#products-olive-oil">View Olive Oil &amp; Pantry →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{pantry.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
-      <RevealSection><div className="hd"><h2>Drinks, Dairy &amp; Sweet Treats</h2><a href="#products-drinks">View All Drinks &amp; Dairy →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.08 }}>{drinksAndDairy.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Pantry, Olive Oil &amp; Pasta</h2><a href="#products-olive-oil">View Olive Oil &amp; Pantry →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01 }}>{pantry.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
+      <RevealSection><div className="hd"><h2>Drinks, Dairy &amp; Sweet Treats</h2><a href="#products-drinks">View All Drinks &amp; Dairy →</a></div><motion.div className="grid" variants={GRID_VARIANTS} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01 }}>{drinksAndDairy.map(p => <Card key={p.id} p={p} {...pr} />)}</motion.div></RevealSection>
       <WholesaleVideoSection />
     </div></>
 }
@@ -1080,7 +1080,7 @@ function StorefrontApp() {
   const [menu, setMenu] = useState(false), [cartOpen, setCartOpen] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1);
   const [hq, setHq] = useState('');
   const openQv = p => { setQvQty(1); setQv(p); };
-  useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setLoading(false), 320); return () => clearTimeout(t); }, []);
   useEffect(() => { const onS = () => { setScrolled(window.scrollY > 8); setShowTop(window.scrollY > 400); }; addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);

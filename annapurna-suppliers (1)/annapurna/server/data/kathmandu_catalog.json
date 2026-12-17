@@ -88,7 +88,7 @@
     {
       "slug": "all-products",
       "name": "All Products",
-      "image": "/Image/catalog/p502_0_0000948_instant-oats.jpeg"
+      "image": "/Image/catalog/p502_0_0000948_instant-oats.webp"
     }
   ],
   "products": [
@@ -105,9 +105,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p502_0_0000948_instant-oats.jpeg",
+      "img": "/Image/catalog/p502_0_0000948_instant-oats.webp",
       "images": [
-        "/Image/catalog/p502_0_0000948_instant-oats.jpeg"
+        "/Image/catalog/p502_0_0000948_instant-oats.webp"
       ]
     },
     {
@@ -123,9 +123,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p501_0_0000947_rolled-oats.jpeg",
+      "img": "/Image/catalog/p501_0_0000947_rolled-oats.webp",
       "images": [
-        "/Image/catalog/p501_0_0000947_rolled-oats.jpeg"
+        "/Image/catalog/p501_0_0000947_rolled-oats.webp"
       ]
     },
     {
@@ -141,9 +141,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5 kg",
-      "img": "/Image/catalog/p500_0_0000946_artichokes-hearts.jpeg",
+      "img": "/Image/catalog/p500_0_0000946_artichokes-hearts.webp",
       "images": [
-        "/Image/catalog/p500_0_0000946_artichokes-hearts.jpeg"
+        "/Image/catalog/p500_0_0000946_artichokes-hearts.webp"
       ]
     },
     {
@@ -159,9 +159,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p499_0_0000945_drinking-chocolate.jpeg",
+      "img": "/Image/catalog/p499_0_0000945_drinking-chocolate.webp",
       "images": [
-        "/Image/catalog/p499_0_0000945_drinking-chocolate.jpeg"
+        "/Image/catalog/p499_0_0000945_drinking-chocolate.webp"
       ]
     },
     {
@@ -177,9 +177,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5ltr",
-      "img": "/Image/catalog/p498_0_0000944_olive-oil-pomace.jpeg",
+      "img": "/Image/catalog/p498_0_0000944_olive-oil-pomace.webp",
       "images": [
-        "/Image/catalog/p498_0_0000944_olive-oil-pomace.jpeg"
+        "/Image/catalog/p498_0_0000944_olive-oil-pomace.webp"
       ]
     },
     {
@@ -195,9 +195,9 @@
       "old": 0,
       "stock": 50,
       "weight": "800g",
-      "img": "/Image/catalog/p497_0_0000943_chicken-borth-powder.jpeg",
+      "img": "/Image/catalog/p497_0_0000943_chicken-borth-powder.webp",
       "images": [
-        "/Image/catalog/p497_0_0000943_chicken-borth-powder.jpeg"
+        "/Image/catalog/p497_0_0000943_chicken-borth-powder.webp"
       ]
     },
     {
@@ -213,9 +213,9 @@
       "old": 0,
       "stock": 50,
       "weight": "8g",
-      "img": "/Image/catalog/p496_0_0000941_butter-chiplet.jpeg",
+      "img": "/Image/catalog/p496_0_0000941_butter-chiplet.webp",
       "images": [
-        "/Image/catalog/p496_0_0000941_butter-chiplet.jpeg"
+        "/Image/catalog/p496_0_0000941_butter-chiplet.webp"
       ]
     },
     {
@@ -231,9 +231,9 @@
       "old": 0,
       "stock": 50,
       "weight": "600g",
-      "img": "/Image/catalog/p495_0_0000938_capers-in-vinegar-.jpeg",
+      "img": "/Image/catalog/p495_0_0000938_capers-in-vinegar-.webp",
       "images": [
-        "/Image/catalog/p495_0_0000938_capers-in-vinegar-.jpeg"
+        "/Image/catalog/p495_0_0000938_capers-in-vinegar-.webp"
       ]
     },
     {
@@ -249,9 +249,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p494_0_0000937_garlic-powder.jpeg",
+      "img": "/Image/catalog/p494_0_0000937_garlic-powder.webp",
       "images": [
-        "/Image/catalog/p494_0_0000937_garlic-powder.jpeg"
+        "/Image/catalog/p494_0_0000937_garlic-powder.webp"
       ]
     },
     {
@@ -267,9 +267,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p493_0_0000936_onion-powder.jpeg",
+      "img": "/Image/catalog/p493_0_0000936_onion-powder.webp",
       "images": [
-        "/Image/catalog/p493_0_0000936_onion-powder.jpeg"
+        "/Image/catalog/p493_0_0000936_onion-powder.webp"
       ]
     },
     {
@@ -285,9 +285,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2500g",
-      "img": "/Image/catalog/p492_0_0000932_whole-peeled-tomatoes.png",
+      "img": "/Image/catalog/p492_0_0000932_whole-peeled-tomatoes.webp",
       "images": [
-        "/Image/catalog/p492_0_0000932_whole-peeled-tomatoes.png"
+        "/Image/catalog/p492_0_0000932_whole-peeled-tomatoes.webp"
       ]
     },
     {
@@ -303,9 +303,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5ltr",
-      "img": "/Image/catalog/p491_0_0000930_olive-oil-pomacekent.png",
+      "img": "/Image/catalog/p491_0_0000930_olive-oil-pomacekent.webp",
       "images": [
-        "/Image/catalog/p491_0_0000930_olive-oil-pomacekent.png"
+        "/Image/catalog/p491_0_0000930_olive-oil-pomacekent.webp"
       ]
     },
     {
@@ -321,9 +321,9 @@
       "old": 0,
       "stock": 50,
       "weight": "727 g",
-      "img": "/Image/catalog/p490_0_0000928_red-maraschino-cherry.jpeg",
+      "img": "/Image/catalog/p490_0_0000928_red-maraschino-cherry.webp",
       "images": [
-        "/Image/catalog/p490_0_0000928_red-maraschino-cherry.jpeg"
+        "/Image/catalog/p490_0_0000928_red-maraschino-cherry.webp"
       ]
     },
     {
@@ -339,9 +339,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5 ltr",
-      "img": "/Image/catalog/p489_0_0000927_white-synthetic-vinegar.jpeg",
+      "img": "/Image/catalog/p489_0_0000927_white-synthetic-vinegar.webp",
       "images": [
-        "/Image/catalog/p489_0_0000927_white-synthetic-vinegar.jpeg"
+        "/Image/catalog/p489_0_0000927_white-synthetic-vinegar.webp"
       ]
     },
     {
@@ -357,9 +357,9 @@
       "old": 0,
       "stock": 50,
       "weight": "830g",
-      "img": "/Image/catalog/p488_0_0000926_red-cherry-without-stems.jpeg",
+      "img": "/Image/catalog/p488_0_0000926_red-cherry-without-stems.webp",
       "images": [
-        "/Image/catalog/p488_0_0000926_red-cherry-without-stems.jpeg"
+        "/Image/catalog/p488_0_0000926_red-cherry-without-stems.webp"
       ]
     },
     {
@@ -375,9 +375,9 @@
       "old": 0,
       "stock": 50,
       "weight": "900g",
-      "img": "/Image/catalog/p487_0_0000925_go-cheese-slice.jpeg",
+      "img": "/Image/catalog/p487_0_0000925_go-cheese-slice.webp",
       "images": [
-        "/Image/catalog/p487_0_0000925_go-cheese-slice.jpeg"
+        "/Image/catalog/p487_0_0000925_go-cheese-slice.webp"
       ]
     },
     {
@@ -393,9 +393,9 @@
       "old": 0,
       "stock": 50,
       "weight": "3kg",
-      "img": "/Image/catalog/p486_0_0000924_jalapenos-sliced-rio-santo.jpeg",
+      "img": "/Image/catalog/p486_0_0000924_jalapenos-sliced-rio-santo.webp",
       "images": [
-        "/Image/catalog/p486_0_0000924_jalapenos-sliced-rio-santo.jpeg"
+        "/Image/catalog/p486_0_0000924_jalapenos-sliced-rio-santo.webp"
       ]
     },
     {
@@ -411,9 +411,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p485_0_0000923_pizza-cheese-shredded.png",
+      "img": "/Image/catalog/p485_0_0000923_pizza-cheese-shredded.webp",
       "images": [
-        "/Image/catalog/p485_0_0000923_pizza-cheese-shredded.png"
+        "/Image/catalog/p485_0_0000923_pizza-cheese-shredded.webp"
       ]
     },
     {
@@ -429,9 +429,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5L",
-      "img": "/Image/catalog/p484_0_0000922_shampoo-kimirica.png",
+      "img": "/Image/catalog/p484_0_0000922_shampoo-kimirica.webp",
       "images": [
-        "/Image/catalog/p484_0_0000922_shampoo-kimirica.png"
+        "/Image/catalog/p484_0_0000922_shampoo-kimirica.webp"
       ]
     },
     {
@@ -447,9 +447,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3kg",
-      "img": "/Image/catalog/p483_0_0000921_chocolate-topping.png",
+      "img": "/Image/catalog/p483_0_0000921_chocolate-topping.webp",
       "images": [
-        "/Image/catalog/p483_0_0000921_chocolate-topping.png"
+        "/Image/catalog/p483_0_0000921_chocolate-topping.webp"
       ]
     },
     {
@@ -465,9 +465,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3 kg",
-      "img": "/Image/catalog/p482_0_0000920_caramel-topping.jpeg",
+      "img": "/Image/catalog/p482_0_0000920_caramel-topping.webp",
       "images": [
-        "/Image/catalog/p482_0_0000920_caramel-topping.jpeg"
+        "/Image/catalog/p482_0_0000920_caramel-topping.webp"
       ]
     },
     {
@@ -483,9 +483,9 @@
       "old": 0,
       "stock": 50,
       "weight": "200 g",
-      "img": "/Image/catalog/p481_0_0000919_chocolate-wafer.jpeg",
+      "img": "/Image/catalog/p481_0_0000919_chocolate-wafer.webp",
       "images": [
-        "/Image/catalog/p481_0_0000919_chocolate-wafer.jpeg"
+        "/Image/catalog/p481_0_0000919_chocolate-wafer.webp"
       ]
     },
     {
@@ -519,9 +519,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p479_0_0000916_hotel-dental-kit.png",
+      "img": "/Image/catalog/p479_0_0000916_hotel-dental-kit.webp",
       "images": [
-        "/Image/catalog/p479_0_0000916_hotel-dental-kit.png"
+        "/Image/catalog/p479_0_0000916_hotel-dental-kit.webp"
       ]
     },
     {
@@ -537,9 +537,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850g",
-      "img": "/Image/catalog/p478_rel_chh.png",
+      "img": "/Image/catalog/p478_rel_chh.webp",
       "images": [
-        "/Image/catalog/p478_rel_chh.png"
+        "/Image/catalog/p478_rel_chh.webp"
       ]
     },
     {
@@ -555,9 +555,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5 ltr",
-      "img": "/Image/catalog/p477_0_0000912_body-lotion-lemon-pine.jpeg",
+      "img": "/Image/catalog/p477_0_0000912_body-lotion-lemon-pine.webp",
       "images": [
-        "/Image/catalog/p477_0_0000912_body-lotion-lemon-pine.jpeg"
+        "/Image/catalog/p477_0_0000912_body-lotion-lemon-pine.webp"
       ]
     },
     {
@@ -591,9 +591,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500ml",
-      "img": "/Image/catalog/p475_0_0000909_red-wine-vinegar-borges_550.jpeg",
+      "img": "/Image/catalog/p475_0_0000909_red-wine-vinegar-borges_550.webp",
       "images": [
-        "/Image/catalog/p475_0_0000909_red-wine-vinegar-borges_550.jpeg"
+        "/Image/catalog/p475_0_0000909_red-wine-vinegar-borges_550.webp"
       ]
     },
     {
@@ -609,9 +609,9 @@
       "old": 0,
       "stock": 50,
       "weight": "800g",
-      "img": "/Image/catalog/p474_0_0000908_pomodori-pelati-peeled-tomatoes.jpeg",
+      "img": "/Image/catalog/p474_0_0000908_pomodori-pelati-peeled-tomatoes.webp",
       "images": [
-        "/Image/catalog/p474_0_0000908_pomodori-pelati-peeled-tomatoes.jpeg"
+        "/Image/catalog/p474_0_0000908_pomodori-pelati-peeled-tomatoes.webp"
       ]
     },
     {
@@ -627,9 +627,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p473_0_0000907_whip-cream.jpeg",
+      "img": "/Image/catalog/p473_0_0000907_whip-cream.webp",
       "images": [
-        "/Image/catalog/p473_0_0000907_whip-cream.jpeg"
+        "/Image/catalog/p473_0_0000907_whip-cream.webp"
       ]
     },
     {
@@ -645,9 +645,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p470_0_0000902_liquid-glucose.png",
+      "img": "/Image/catalog/p470_0_0000902_liquid-glucose.webp",
       "images": [
-        "/Image/catalog/p470_0_0000902_liquid-glucose.png"
+        "/Image/catalog/p470_0_0000902_liquid-glucose.webp"
       ]
     },
     {
@@ -663,9 +663,9 @@
       "old": 0,
       "stock": 50,
       "weight": "700 g",
-      "img": "/Image/catalog/p469_0_0000901_cartoon-tape.jpeg",
+      "img": "/Image/catalog/p469_0_0000901_cartoon-tape.webp",
       "images": [
-        "/Image/catalog/p469_0_0000901_cartoon-tape.jpeg"
+        "/Image/catalog/p469_0_0000901_cartoon-tape.webp"
       ]
     },
     {
@@ -681,9 +681,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p468_0_0000900_paper-wrap.jpeg",
+      "img": "/Image/catalog/p468_0_0000900_paper-wrap.webp",
       "images": [
-        "/Image/catalog/p468_0_0000900_paper-wrap.jpeg"
+        "/Image/catalog/p468_0_0000900_paper-wrap.webp"
       ]
     },
     {
@@ -699,9 +699,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p467_0_0000899_dinner-napkin.jpeg",
+      "img": "/Image/catalog/p467_0_0000899_dinner-napkin.webp",
       "images": [
-        "/Image/catalog/p467_0_0000899_dinner-napkin.jpeg"
+        "/Image/catalog/p467_0_0000899_dinner-napkin.webp"
       ]
     },
     {
@@ -717,9 +717,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p466_0_0000898_kitchen-towel.jpeg",
+      "img": "/Image/catalog/p466_0_0000898_kitchen-towel.webp",
       "images": [
-        "/Image/catalog/p466_0_0000898_kitchen-towel.jpeg"
+        "/Image/catalog/p466_0_0000898_kitchen-towel.webp"
       ]
     },
     {
@@ -735,9 +735,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p465_rel_butter-paper.jpg",
+      "img": "/Image/catalog/p465_rel_butter-paper.webp",
       "images": [
-        "/Image/catalog/p465_rel_butter-paper.jpg"
+        "/Image/catalog/p465_rel_butter-paper.webp"
       ]
     },
     {
@@ -753,9 +753,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p464_0_0000893_van-houten-dark-chocolate-55-cocoa.jpeg",
+      "img": "/Image/catalog/p464_0_0000893_van-houten-dark-chocolate-55-cocoa.webp",
       "images": [
-        "/Image/catalog/p464_0_0000893_van-houten-dark-chocolate-55-cocoa.jpeg"
+        "/Image/catalog/p464_0_0000893_van-houten-dark-chocolate-55-cocoa.webp"
       ]
     },
     {
@@ -771,9 +771,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p463_0_0000887_tortilla-wrap.jpeg",
+      "img": "/Image/catalog/p463_0_0000887_tortilla-wrap.webp",
       "images": [
-        "/Image/catalog/p463_0_0000887_tortilla-wrap.jpeg"
+        "/Image/catalog/p463_0_0000887_tortilla-wrap.webp"
       ]
     },
     {
@@ -789,9 +789,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p462_0_0000882_tortilla-wrap.jpeg",
+      "img": "/Image/catalog/p462_0_0000882_tortilla-wrap.webp",
       "images": [
-        "/Image/catalog/p462_0_0000882_tortilla-wrap.jpeg"
+        "/Image/catalog/p462_0_0000882_tortilla-wrap.webp"
       ]
     },
     {
@@ -807,9 +807,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p461_0_0000881_tortilla-wrap.jpeg",
+      "img": "/Image/catalog/p461_0_0000881_tortilla-wrap.webp",
       "images": [
-        "/Image/catalog/p461_0_0000881_tortilla-wrap.jpeg"
+        "/Image/catalog/p461_0_0000881_tortilla-wrap.webp"
       ]
     },
     {
@@ -825,9 +825,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p460_0_0000889_yellow-mustard-orient-garden.png",
+      "img": "/Image/catalog/p460_0_0000889_yellow-mustard-orient-garden.webp",
       "images": [
-        "/Image/catalog/p460_0_0000889_yellow-mustard-orient-garden.png"
+        "/Image/catalog/p460_0_0000889_yellow-mustard-orient-garden.webp"
       ]
     },
     {
@@ -843,9 +843,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2 kg",
-      "img": "/Image/catalog/p459_0_0000879_gauva-crush-osterberg.jpeg",
+      "img": "/Image/catalog/p459_0_0000879_gauva-crush-osterberg.webp",
       "images": [
-        "/Image/catalog/p459_0_0000879_gauva-crush-osterberg.jpeg"
+        "/Image/catalog/p459_0_0000879_gauva-crush-osterberg.webp"
       ]
     },
     {
@@ -861,9 +861,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p458_0_0000878_prime-hydration_550.png",
+      "img": "/Image/catalog/p458_0_0000878_prime-hydration_550.webp",
       "images": [
-        "/Image/catalog/p458_0_0000878_prime-hydration_550.png"
+        "/Image/catalog/p458_0_0000878_prime-hydration_550.webp"
       ]
     },
     {
@@ -879,9 +879,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750 ML",
-      "img": "/Image/catalog/p457_0_0000877_blueberry-crush-malas.jpeg",
+      "img": "/Image/catalog/p457_0_0000877_blueberry-crush-malas.webp",
       "images": [
-        "/Image/catalog/p457_0_0000877_blueberry-crush-malas.jpeg"
+        "/Image/catalog/p457_0_0000877_blueberry-crush-malas.webp"
       ]
     },
     {
@@ -897,9 +897,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.2kg",
-      "img": "/Image/catalog/p456_0_0000874_kiwi-crush.jpeg",
+      "img": "/Image/catalog/p456_0_0000874_kiwi-crush.webp",
       "images": [
-        "/Image/catalog/p456_0_0000874_kiwi-crush.jpeg"
+        "/Image/catalog/p456_0_0000874_kiwi-crush.webp"
       ]
     },
     {
@@ -915,9 +915,9 @@
       "old": 0,
       "stock": 50,
       "weight": "160ml",
-      "img": "/Image/catalog/p455_0_0000873_coconut-creamchaokoh.jpeg",
+      "img": "/Image/catalog/p455_0_0000873_coconut-creamchaokoh.webp",
       "images": [
-        "/Image/catalog/p455_0_0000873_coconut-creamchaokoh.jpeg"
+        "/Image/catalog/p455_0_0000873_coconut-creamchaokoh.webp"
       ]
     },
     {
@@ -933,9 +933,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p454_0_0000872_watermelon-seed.jpeg",
+      "img": "/Image/catalog/p454_0_0000872_watermelon-seed.webp",
       "images": [
-        "/Image/catalog/p454_0_0000872_watermelon-seed.jpeg"
+        "/Image/catalog/p454_0_0000872_watermelon-seed.webp"
       ]
     },
     {
@@ -951,9 +951,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p453_0_0000871_flax-seed.jpeg",
+      "img": "/Image/catalog/p453_0_0000871_flax-seed.webp",
       "images": [
-        "/Image/catalog/p453_0_0000871_flax-seed.jpeg"
+        "/Image/catalog/p453_0_0000871_flax-seed.webp"
       ]
     },
     {
@@ -969,9 +969,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 ltr",
-      "img": "/Image/catalog/p452_0_0000870_olitalia-pomace-olive-oil.jpeg",
+      "img": "/Image/catalog/p452_0_0000870_olitalia-pomace-olive-oil.webp",
       "images": [
-        "/Image/catalog/p452_0_0000870_olitalia-pomace-olive-oil.jpeg"
+        "/Image/catalog/p452_0_0000870_olitalia-pomace-olive-oil.webp"
       ]
     },
     {
@@ -1005,9 +1005,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 ltr",
-      "img": "/Image/catalog/p450_0_0000868_olitalia-pure-olive-oil.jpeg",
+      "img": "/Image/catalog/p450_0_0000868_olitalia-pure-olive-oil.webp",
       "images": [
-        "/Image/catalog/p450_0_0000868_olitalia-pure-olive-oil.jpeg"
+        "/Image/catalog/p450_0_0000868_olitalia-pure-olive-oil.webp"
       ]
     },
     {
@@ -1023,9 +1023,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p449_0_0000890_olitalia-balsamis-vinegar.png",
+      "img": "/Image/catalog/p449_0_0000890_olitalia-balsamis-vinegar.webp",
       "images": [
-        "/Image/catalog/p449_0_0000890_olitalia-balsamis-vinegar.png"
+        "/Image/catalog/p449_0_0000890_olitalia-balsamis-vinegar.webp"
       ]
     },
     {
@@ -1041,9 +1041,9 @@
       "old": 0,
       "stock": 50,
       "weight": "800g",
-      "img": "/Image/catalog/p448_0_0000866_tomato-paste.png",
+      "img": "/Image/catalog/p448_0_0000866_tomato-paste.webp",
       "images": [
-        "/Image/catalog/p448_0_0000866_tomato-paste.png"
+        "/Image/catalog/p448_0_0000866_tomato-paste.webp"
       ]
     },
     {
@@ -1059,9 +1059,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850 g",
-      "img": "/Image/catalog/p447_rel_pineapple-slice.jpg",
+      "img": "/Image/catalog/p447_rel_pineapple-slice.webp",
       "images": [
-        "/Image/catalog/p447_rel_pineapple-slice.jpg"
+        "/Image/catalog/p447_rel_pineapple-slice.webp"
       ]
     },
     {
@@ -1077,9 +1077,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p446_0_0000863_sunflower-seed.jpeg",
+      "img": "/Image/catalog/p446_0_0000863_sunflower-seed.webp",
       "images": [
-        "/Image/catalog/p446_0_0000863_sunflower-seed.jpeg"
+        "/Image/catalog/p446_0_0000863_sunflower-seed.webp"
       ]
     },
     {
@@ -1095,9 +1095,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p445_0_0000862_pumpkin-seed.jpeg",
+      "img": "/Image/catalog/p445_0_0000862_pumpkin-seed.webp",
       "images": [
-        "/Image/catalog/p445_0_0000862_pumpkin-seed.jpeg"
+        "/Image/catalog/p445_0_0000862_pumpkin-seed.webp"
       ]
     },
     {
@@ -1113,9 +1113,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750ml",
-      "img": "/Image/catalog/p444_0_0000854_strawberry-crush.jpeg",
+      "img": "/Image/catalog/p444_0_0000854_strawberry-crush.webp",
       "images": [
-        "/Image/catalog/p444_0_0000854_strawberry-crush.jpeg"
+        "/Image/catalog/p444_0_0000854_strawberry-crush.webp"
       ]
     },
     {
@@ -1131,9 +1131,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1500ml",
-      "img": "/Image/catalog/p443_0_0000853_kao-bleach.jpeg",
+      "img": "/Image/catalog/p443_0_0000853_kao-bleach.webp",
       "images": [
-        "/Image/catalog/p443_0_0000853_kao-bleach.jpeg"
+        "/Image/catalog/p443_0_0000853_kao-bleach.webp"
       ]
     },
     {
@@ -1149,9 +1149,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400g",
-      "img": "/Image/catalog/p442_rel_baking-powder-2.png",
+      "img": "/Image/catalog/p442_rel_baking-powder-2.webp",
       "images": [
-        "/Image/catalog/p442_rel_baking-powder-2.png"
+        "/Image/catalog/p442_rel_baking-powder-2.webp"
       ]
     },
     {
@@ -1185,9 +1185,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.02kg",
-      "img": "/Image/catalog/p440_0_0000848_tomato-ketchup-american-garden.jpeg",
+      "img": "/Image/catalog/p440_0_0000848_tomato-ketchup-american-garden.webp",
       "images": [
-        "/Image/catalog/p440_0_0000848_tomato-ketchup-american-garden.jpeg"
+        "/Image/catalog/p440_0_0000848_tomato-ketchup-american-garden.webp"
       ]
     },
     {
@@ -1239,9 +1239,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3 kg",
-      "img": "/Image/catalog/p437_0_0000845_chocolate-dressing.png",
+      "img": "/Image/catalog/p437_0_0000845_chocolate-dressing.webp",
       "images": [
-        "/Image/catalog/p437_0_0000845_chocolate-dressing.png"
+        "/Image/catalog/p437_0_0000845_chocolate-dressing.webp"
       ]
     },
     {
@@ -1257,9 +1257,9 @@
       "old": 575,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p436_0_0000891_chicken-sausage.png",
+      "img": "/Image/catalog/p436_0_0000891_chicken-sausage.webp",
       "images": [
-        "/Image/catalog/p436_0_0000891_chicken-sausage.png"
+        "/Image/catalog/p436_0_0000891_chicken-sausage.webp"
       ]
     },
     {
@@ -1275,9 +1275,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1ltr",
-      "img": "/Image/catalog/p435_0_0000843_strawberry-crush.jpeg",
+      "img": "/Image/catalog/p435_0_0000843_strawberry-crush.webp",
       "images": [
-        "/Image/catalog/p435_0_0000843_strawberry-crush.jpeg"
+        "/Image/catalog/p435_0_0000843_strawberry-crush.webp"
       ]
     },
     {
@@ -1293,9 +1293,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1ltr",
-      "img": "/Image/catalog/p434_0_0000842_mango-crush.jpeg",
+      "img": "/Image/catalog/p434_0_0000842_mango-crush.webp",
       "images": [
-        "/Image/catalog/p434_0_0000842_mango-crush.jpeg"
+        "/Image/catalog/p434_0_0000842_mango-crush.webp"
       ]
     },
     {
@@ -1311,9 +1311,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1Ltr",
-      "img": "/Image/catalog/p433_0_0000840_blueberry-crush.jpeg",
+      "img": "/Image/catalog/p433_0_0000840_blueberry-crush.webp",
       "images": [
-        "/Image/catalog/p433_0_0000840_blueberry-crush.jpeg"
+        "/Image/catalog/p433_0_0000840_blueberry-crush.webp"
       ]
     },
     {
@@ -1329,9 +1329,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400ml",
-      "img": "/Image/catalog/p432_0_0000839_coconut-milk.jpeg",
+      "img": "/Image/catalog/p432_0_0000839_coconut-milk.webp",
       "images": [
-        "/Image/catalog/p432_0_0000839_coconut-milk.jpeg"
+        "/Image/catalog/p432_0_0000839_coconut-milk.webp"
       ]
     },
     {
@@ -1347,9 +1347,9 @@
       "old": 0,
       "stock": 50,
       "weight": "4.25g",
-      "img": "/Image/catalog/p431_0_0000836_sugar-sachets-brown_550.jpeg",
+      "img": "/Image/catalog/p431_0_0000836_sugar-sachets-brown_550.webp",
       "images": [
-        "/Image/catalog/p431_0_0000836_sugar-sachets-brown_550.jpeg"
+        "/Image/catalog/p431_0_0000836_sugar-sachets-brown_550.webp"
       ]
     },
     {
@@ -1365,9 +1365,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5g",
-      "img": "/Image/catalog/p429_0_0000814_sugar-sachets-white_550.jpeg",
+      "img": "/Image/catalog/p429_0_0000814_sugar-sachets-white_550.webp",
       "images": [
-        "/Image/catalog/p429_0_0000814_sugar-sachets-white_550.jpeg"
+        "/Image/catalog/p429_0_0000814_sugar-sachets-white_550.webp"
       ]
     },
     {
@@ -1401,9 +1401,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5L",
-      "img": "/Image/catalog/p426_0_0000892_handwash-kimirica.png",
+      "img": "/Image/catalog/p426_0_0000892_handwash-kimirica.webp",
       "images": [
-        "/Image/catalog/p426_0_0000892_handwash-kimirica.png"
+        "/Image/catalog/p426_0_0000892_handwash-kimirica.webp"
       ]
     },
     {
@@ -1491,9 +1491,9 @@
       "old": 630,
       "stock": 50,
       "weight": "1000g",
-      "img": "/Image/catalog/p421_0_0000786_divella-fusilli-pasta.png",
+      "img": "/Image/catalog/p421_0_0000786_divella-fusilli-pasta.webp",
       "images": [
-        "/Image/catalog/p421_0_0000786_divella-fusilli-pasta.png"
+        "/Image/catalog/p421_0_0000786_divella-fusilli-pasta.webp"
       ]
     },
     {
@@ -1617,9 +1617,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p414_0_0000904_bread-improver.jpeg",
+      "img": "/Image/catalog/p414_0_0000904_bread-improver.webp",
       "images": [
-        "/Image/catalog/p414_0_0000904_bread-improver.jpeg"
+        "/Image/catalog/p414_0_0000904_bread-improver.webp"
       ]
     },
     {
@@ -1635,9 +1635,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p412_0_0000905_breadcrumbs.jpeg",
+      "img": "/Image/catalog/p412_0_0000905_breadcrumbs.webp",
       "images": [
-        "/Image/catalog/p412_0_0000905_breadcrumbs.jpeg"
+        "/Image/catalog/p412_0_0000905_breadcrumbs.webp"
       ]
     },
     {
@@ -1653,9 +1653,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p411_0_0000736_mazza-white-wine-vinegar_550.jpeg",
+      "img": "/Image/catalog/p411_0_0000736_mazza-white-wine-vinegar_550.webp",
       "images": [
-        "/Image/catalog/p411_0_0000736_mazza-white-wine-vinegar_550.jpeg"
+        "/Image/catalog/p411_0_0000736_mazza-white-wine-vinegar_550.webp"
       ]
     },
     {
@@ -1671,9 +1671,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p410_0_0000728_dhampure-icing-sugar_550.jpeg",
+      "img": "/Image/catalog/p410_0_0000728_dhampure-icing-sugar_550.webp",
       "images": [
-        "/Image/catalog/p410_0_0000728_dhampure-icing-sugar_550.jpeg"
+        "/Image/catalog/p410_0_0000728_dhampure-icing-sugar_550.webp"
       ]
     },
     {
@@ -1689,9 +1689,9 @@
       "old": 0,
       "stock": 50,
       "weight": "200g",
-      "img": "/Image/catalog/p409_0_0000726_gel-fuel_550.jpeg",
+      "img": "/Image/catalog/p409_0_0000726_gel-fuel_550.webp",
       "images": [
-        "/Image/catalog/p409_0_0000726_gel-fuel_550.jpeg"
+        "/Image/catalog/p409_0_0000726_gel-fuel_550.webp"
       ]
     },
     {
@@ -1707,9 +1707,9 @@
       "old": 0,
       "stock": 50,
       "weight": "125g",
-      "img": "/Image/catalog/p408_0_0000715_brie-cheese.jpeg",
+      "img": "/Image/catalog/p408_0_0000715_brie-cheese.webp",
       "images": [
-        "/Image/catalog/p408_0_0000715_brie-cheese.jpeg"
+        "/Image/catalog/p408_0_0000715_brie-cheese.webp"
       ]
     },
     {
@@ -1725,9 +1725,9 @@
       "old": 0,
       "stock": 50,
       "weight": "250g",
-      "img": "/Image/catalog/p407_0_0000705_feta-cheese-delecta.jpeg",
+      "img": "/Image/catalog/p407_0_0000705_feta-cheese-delecta.webp",
       "images": [
-        "/Image/catalog/p407_0_0000705_feta-cheese-delecta.jpeg"
+        "/Image/catalog/p407_0_0000705_feta-cheese-delecta.webp"
       ]
     },
     {
@@ -1743,9 +1743,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 LTR",
-      "img": "/Image/catalog/p406_rel_orkid-exrta-virgin-olive-oil.png",
+      "img": "/Image/catalog/p406_rel_orkid-exrta-virgin-olive-oil.webp",
       "images": [
-        "/Image/catalog/p406_rel_orkid-exrta-virgin-olive-oil.png"
+        "/Image/catalog/p406_rel_orkid-exrta-virgin-olive-oil.webp"
       ]
     },
     {
@@ -1761,9 +1761,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p405_0_0000691_dhampure-caster-sugar_550.jpeg",
+      "img": "/Image/catalog/p405_0_0000691_dhampure-caster-sugar_550.webp",
       "images": [
-        "/Image/catalog/p405_0_0000691_dhampure-caster-sugar_550.jpeg"
+        "/Image/catalog/p405_0_0000691_dhampure-caster-sugar_550.webp"
       ]
     },
     {
@@ -1779,9 +1779,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5ltr",
-      "img": "/Image/catalog/p403_0_0000687_meizan-sunflower-oil.jpeg",
+      "img": "/Image/catalog/p403_0_0000687_meizan-sunflower-oil.webp",
       "images": [
-        "/Image/catalog/p403_0_0000687_meizan-sunflower-oil.jpeg"
+        "/Image/catalog/p403_0_0000687_meizan-sunflower-oil.webp"
       ]
     },
     {
@@ -1797,9 +1797,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p402_0_0000686_dhampure-golden-brown-sugar-sachet.jpeg",
+      "img": "/Image/catalog/p402_0_0000686_dhampure-golden-brown-sugar-sachet.webp",
       "images": [
-        "/Image/catalog/p402_0_0000686_dhampure-golden-brown-sugar-sachet.jpeg"
+        "/Image/catalog/p402_0_0000686_dhampure-golden-brown-sugar-sachet.webp"
       ]
     },
     {
@@ -1815,9 +1815,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p401_0_0000682_dhampure-white-sugar-sachet.jpeg",
+      "img": "/Image/catalog/p401_0_0000682_dhampure-white-sugar-sachet.webp",
       "images": [
-        "/Image/catalog/p401_0_0000682_dhampure-white-sugar-sachet.jpeg"
+        "/Image/catalog/p401_0_0000682_dhampure-white-sugar-sachet.webp"
       ]
     },
     {
@@ -1833,9 +1833,9 @@
       "old": 0,
       "stock": 50,
       "weight": "185g",
-      "img": "/Image/catalog/p400_0_0000681_roza-tuna-chunks-in-vegetable-oil.jpeg",
+      "img": "/Image/catalog/p400_0_0000681_roza-tuna-chunks-in-vegetable-oil.webp",
       "images": [
-        "/Image/catalog/p400_0_0000681_roza-tuna-chunks-in-vegetable-oil.jpeg"
+        "/Image/catalog/p400_0_0000681_roza-tuna-chunks-in-vegetable-oil.webp"
       ]
     },
     {
@@ -1851,9 +1851,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p399_0_0000679_viva-oregano.jpeg",
+      "img": "/Image/catalog/p399_0_0000679_viva-oregano.webp",
       "images": [
-        "/Image/catalog/p399_0_0000679_viva-oregano.jpeg"
+        "/Image/catalog/p399_0_0000679_viva-oregano.webp"
       ]
     },
     {
@@ -1869,9 +1869,9 @@
       "old": 125,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p398_0_0000675_hotel-resort-premium-amenity-kit_550.jpeg",
+      "img": "/Image/catalog/p398_0_0000675_hotel-resort-premium-amenity-kit_550.webp",
       "images": [
-        "/Image/catalog/p398_0_0000675_hotel-resort-premium-amenity-kit_550.jpeg"
+        "/Image/catalog/p398_0_0000675_hotel-resort-premium-amenity-kit_550.webp"
       ]
     },
     {
@@ -1887,9 +1887,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p397_0_0000701_basic-resort-hotel-amenity-kit_550.jpeg",
+      "img": "/Image/catalog/p397_0_0000701_basic-resort-hotel-amenity-kit_550.webp",
       "images": [
-        "/Image/catalog/p397_0_0000701_basic-resort-hotel-amenity-kit_550.jpeg"
+        "/Image/catalog/p397_0_0000701_basic-resort-hotel-amenity-kit_550.webp"
       ]
     },
     {
@@ -1923,9 +1923,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p395_0_0000732_olitalia-red-wine-vinegar_550.jpeg",
+      "img": "/Image/catalog/p395_0_0000732_olitalia-red-wine-vinegar_550.webp",
       "images": [
-        "/Image/catalog/p395_0_0000732_olitalia-red-wine-vinegar_550.jpeg"
+        "/Image/catalog/p395_0_0000732_olitalia-red-wine-vinegar_550.webp"
       ]
     },
     {
@@ -1941,9 +1941,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640 ml",
-      "img": "/Image/catalog/p394_0_0000661_woh-hup-superior-dark-soy-sauce.jpeg",
+      "img": "/Image/catalog/p394_0_0000661_woh-hup-superior-dark-soy-sauce.webp",
       "images": [
-        "/Image/catalog/p394_0_0000661_woh-hup-superior-dark-soy-sauce.jpeg"
+        "/Image/catalog/p394_0_0000661_woh-hup-superior-dark-soy-sauce.webp"
       ]
     },
     {
@@ -1959,9 +1959,9 @@
       "old": 0,
       "stock": 50,
       "weight": "623g",
-      "img": "/Image/catalog/p393_rel_caramel-syrup-.jpg",
+      "img": "/Image/catalog/p393_rel_caramel-syrup-.webp",
       "images": [
-        "/Image/catalog/p393_rel_caramel-syrup-.jpg"
+        "/Image/catalog/p393_rel_caramel-syrup-.webp"
       ]
     },
     {
@@ -1977,9 +1977,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640ml",
-      "img": "/Image/catalog/p392_0_0000658_woh-hup-premium-dark-soya-sauce.jpeg",
+      "img": "/Image/catalog/p392_0_0000658_woh-hup-premium-dark-soya-sauce.webp",
       "images": [
-        "/Image/catalog/p392_0_0000658_woh-hup-premium-dark-soya-sauce.jpeg"
+        "/Image/catalog/p392_0_0000658_woh-hup-premium-dark-soya-sauce.webp"
       ]
     },
     {
@@ -2013,9 +2013,9 @@
       "old": 0,
       "stock": 50,
       "weight": "935g",
-      "img": "/Image/catalog/p390_0_0000655_cornichonsgherkin.jpeg",
+      "img": "/Image/catalog/p390_0_0000655_cornichonsgherkin.webp",
       "images": [
-        "/Image/catalog/p390_0_0000655_cornichonsgherkin.jpeg"
+        "/Image/catalog/p390_0_0000655_cornichonsgherkin.webp"
       ]
     },
     {
@@ -2031,9 +2031,9 @@
       "old": 0,
       "stock": 50,
       "weight": "700 gm",
-      "img": "/Image/catalog/p388_0_0000652_capers-in-vinegar-.jpeg",
+      "img": "/Image/catalog/p388_0_0000652_capers-in-vinegar-.webp",
       "images": [
-        "/Image/catalog/p388_0_0000652_capers-in-vinegar-.jpeg"
+        "/Image/catalog/p388_0_0000652_capers-in-vinegar-.webp"
       ]
     },
     {
@@ -2049,9 +2049,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p386_rel_cooking-cream.jpg",
+      "img": "/Image/catalog/p386_rel_cooking-cream.webp",
       "images": [
-        "/Image/catalog/p386_rel_cooking-cream.jpg"
+        "/Image/catalog/p386_rel_cooking-cream.webp"
       ]
     },
     {
@@ -2067,9 +2067,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 KG",
-      "img": "/Image/catalog/p385_0_0000648_desiccated-coconut-hf.jpeg",
+      "img": "/Image/catalog/p385_0_0000648_desiccated-coconut-hf.webp",
       "images": [
-        "/Image/catalog/p385_0_0000648_desiccated-coconut-hf.jpeg"
+        "/Image/catalog/p385_0_0000648_desiccated-coconut-hf.webp"
       ]
     },
     {
@@ -2085,9 +2085,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p384_0_0000644_black-fungus.jpeg",
+      "img": "/Image/catalog/p384_0_0000644_black-fungus.webp",
       "images": [
-        "/Image/catalog/p384_0_0000644_black-fungus.jpeg"
+        "/Image/catalog/p384_0_0000644_black-fungus.webp"
       ]
     },
     {
@@ -2121,9 +2121,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p382_0_0000645_spring-roll-sheets.jpeg",
+      "img": "/Image/catalog/p382_0_0000645_spring-roll-sheets.webp",
       "images": [
-        "/Image/catalog/p382_0_0000645_spring-roll-sheets.jpeg"
+        "/Image/catalog/p382_0_0000645_spring-roll-sheets.webp"
       ]
     },
     {
@@ -2139,9 +2139,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p381_0_0000640_spring-roll-sheets.jpeg",
+      "img": "/Image/catalog/p381_0_0000640_spring-roll-sheets.webp",
       "images": [
-        "/Image/catalog/p381_0_0000640_spring-roll-sheets.jpeg"
+        "/Image/catalog/p381_0_0000640_spring-roll-sheets.webp"
       ]
     },
     {
@@ -2157,9 +2157,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.9 ltr",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2175,9 +2175,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500ml",
-      "img": "/Image/catalog/p379_0_0000940_premium-light-soy-sauce-lee-kum-kee.jpeg",
+      "img": "/Image/catalog/p379_0_0000940_premium-light-soy-sauce-lee-kum-kee.webp",
       "images": [
-        "/Image/catalog/p379_0_0000940_premium-light-soy-sauce-lee-kum-kee.jpeg"
+        "/Image/catalog/p379_0_0000940_premium-light-soy-sauce-lee-kum-kee.webp"
       ]
     },
     {
@@ -2193,9 +2193,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.9 ltr",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2211,9 +2211,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500ml",
-      "img": "/Image/catalog/p377_0_0000939_premium-dark-soy-sauce-lee-kum-kee.jpeg",
+      "img": "/Image/catalog/p377_0_0000939_premium-dark-soy-sauce-lee-kum-kee.webp",
       "images": [
-        "/Image/catalog/p377_0_0000939_premium-dark-soy-sauce-lee-kum-kee.jpeg"
+        "/Image/catalog/p377_0_0000939_premium-dark-soy-sauce-lee-kum-kee.webp"
       ]
     },
     {
@@ -2229,9 +2229,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2247,9 +2247,9 @@
       "old": 0,
       "stock": 50,
       "weight": "200 ml",
-      "img": "/Image/catalog/p375_0_0000929_sesame-oil-lee-kum-kee.png",
+      "img": "/Image/catalog/p375_0_0000929_sesame-oil-lee-kum-kee.webp",
       "images": [
-        "/Image/catalog/p375_0_0000929_sesame-oil-lee-kum-kee.png"
+        "/Image/catalog/p375_0_0000929_sesame-oil-lee-kum-kee.webp"
       ]
     },
     {
@@ -2265,9 +2265,9 @@
       "old": 0,
       "stock": 50,
       "weight": "260g",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2283,9 +2283,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2301,9 +2301,9 @@
       "old": 0,
       "stock": 50,
       "weight": "226g",
-      "img": "/Image/catalog/p372_0_0000856_spicy-black-bean-sauce.jpeg",
+      "img": "/Image/catalog/p372_0_0000856_spicy-black-bean-sauce.webp",
       "images": [
-        "/Image/catalog/p372_0_0000856_spicy-black-bean-sauce.jpeg"
+        "/Image/catalog/p372_0_0000856_spicy-black-bean-sauce.webp"
       ]
     },
     {
@@ -2319,9 +2319,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2337,9 +2337,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p380_0_default-image_550.png",
+      "img": "/Image/catalog/p380_0_default-image_550.webp",
       "images": [
-        "/Image/catalog/p380_0_default-image_550.png"
+        "/Image/catalog/p380_0_default-image_550.webp"
       ]
     },
     {
@@ -2355,9 +2355,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p369_0_0000743_teriyaki-sauce_550.jpeg",
+      "img": "/Image/catalog/p369_0_0000743_teriyaki-sauce_550.webp",
       "images": [
-        "/Image/catalog/p369_0_0000743_teriyaki-sauce_550.jpeg"
+        "/Image/catalog/p369_0_0000743_teriyaki-sauce_550.webp"
       ]
     },
     {
@@ -2373,9 +2373,9 @@
       "old": 0,
       "stock": 50,
       "weight": "0.9GM",
-      "img": "/Image/catalog/p368_0_0000931_bhanbhori-instant-coffee-sachets.png",
+      "img": "/Image/catalog/p368_0_0000931_bhanbhori-instant-coffee-sachets.webp",
       "images": [
-        "/Image/catalog/p368_0_0000931_bhanbhori-instant-coffee-sachets.png"
+        "/Image/catalog/p368_0_0000931_bhanbhori-instant-coffee-sachets.webp"
       ]
     },
     {
@@ -2391,9 +2391,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 ltr",
-      "img": "/Image/catalog/p367_0_0000654_white-wine-vinegar.png",
+      "img": "/Image/catalog/p367_0_0000654_white-wine-vinegar.webp",
       "images": [
-        "/Image/catalog/p367_0_0000654_white-wine-vinegar.png"
+        "/Image/catalog/p367_0_0000654_white-wine-vinegar.webp"
       ]
     },
     {
@@ -2409,9 +2409,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750ml",
-      "img": "/Image/catalog/p366_0_0000634_guava-crush.jpeg",
+      "img": "/Image/catalog/p366_0_0000634_guava-crush.webp",
       "images": [
-        "/Image/catalog/p366_0_0000634_guava-crush.jpeg"
+        "/Image/catalog/p366_0_0000634_guava-crush.webp"
       ]
     },
     {
@@ -2427,9 +2427,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750 ml",
-      "img": "/Image/catalog/p365_0_0000633_mango-crush.jpeg",
+      "img": "/Image/catalog/p365_0_0000633_mango-crush.webp",
       "images": [
-        "/Image/catalog/p365_0_0000633_mango-crush.jpeg"
+        "/Image/catalog/p365_0_0000633_mango-crush.webp"
       ]
     },
     {
@@ -2445,9 +2445,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750 ml",
-      "img": "/Image/catalog/p364_0_0000632_black-currant-crush.jpeg",
+      "img": "/Image/catalog/p364_0_0000632_black-currant-crush.webp",
       "images": [
-        "/Image/catalog/p364_0_0000632_black-currant-crush.jpeg"
+        "/Image/catalog/p364_0_0000632_black-currant-crush.webp"
       ]
     },
     {
@@ -2463,9 +2463,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 gm",
-      "img": "/Image/catalog/p363_0_0000823_pasta-gomitidivella.jpeg",
+      "img": "/Image/catalog/p363_0_0000823_pasta-gomitidivella.webp",
       "images": [
-        "/Image/catalog/p363_0_0000823_pasta-gomitidivella.jpeg"
+        "/Image/catalog/p363_0_0000823_pasta-gomitidivella.webp"
       ]
     },
     {
@@ -2481,9 +2481,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p362_0_0000762_lavazza-coffee-beans_550.jpeg",
+      "img": "/Image/catalog/p362_0_0000762_lavazza-coffee-beans_550.webp",
       "images": [
-        "/Image/catalog/p362_0_0000762_lavazza-coffee-beans_550.jpeg"
+        "/Image/catalog/p362_0_0000762_lavazza-coffee-beans_550.webp"
       ]
     },
     {
@@ -2499,9 +2499,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p360_0_0000739_gluten-powder_550.jpeg",
+      "img": "/Image/catalog/p360_0_0000739_gluten-powder_550.webp",
       "images": [
-        "/Image/catalog/p360_0_0000739_gluten-powder_550.jpeg"
+        "/Image/catalog/p360_0_0000739_gluten-powder_550.webp"
       ]
     },
     {
@@ -2517,9 +2517,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p359_0_0000619_pizza-flour-.jpeg",
+      "img": "/Image/catalog/p359_0_0000619_pizza-flour-.webp",
       "images": [
-        "/Image/catalog/p359_0_0000619_pizza-flour-.jpeg"
+        "/Image/catalog/p359_0_0000619_pizza-flour-.webp"
       ]
     },
     {
@@ -2535,9 +2535,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 gm",
-      "img": "/Image/catalog/p358_0_0000616_agnesi-pasta-fuisilli.jpeg",
+      "img": "/Image/catalog/p358_0_0000616_agnesi-pasta-fuisilli.webp",
       "images": [
-        "/Image/catalog/p358_0_0000616_agnesi-pasta-fuisilli.jpeg"
+        "/Image/catalog/p358_0_0000616_agnesi-pasta-fuisilli.webp"
       ]
     },
     {
@@ -2553,9 +2553,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p357_0_0000825_agnesi-pasta-spaghetti.jpeg",
+      "img": "/Image/catalog/p357_0_0000825_agnesi-pasta-spaghetti.webp",
       "images": [
-        "/Image/catalog/p357_0_0000825_agnesi-pasta-spaghetti.jpeg"
+        "/Image/catalog/p357_0_0000825_agnesi-pasta-spaghetti.webp"
       ]
     },
     {
@@ -2571,9 +2571,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 gm",
-      "img": "/Image/catalog/p356_0_0000614_agnesi-pasta-penne.jpeg",
+      "img": "/Image/catalog/p356_0_0000614_agnesi-pasta-penne.webp",
       "images": [
-        "/Image/catalog/p356_0_0000614_agnesi-pasta-penne.jpeg"
+        "/Image/catalog/p356_0_0000614_agnesi-pasta-penne.webp"
       ]
     },
     {
@@ -2589,9 +2589,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p355_0_0000612_cous-cous.jpeg",
+      "img": "/Image/catalog/p355_0_0000612_cous-cous.webp",
       "images": [
-        "/Image/catalog/p355_0_0000612_cous-cous.jpeg"
+        "/Image/catalog/p355_0_0000612_cous-cous.webp"
       ]
     },
     {
@@ -2607,9 +2607,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p354_0_0000606_strawberry-fruit-filling-.jpeg",
+      "img": "/Image/catalog/p354_0_0000606_strawberry-fruit-filling-.webp",
       "images": [
-        "/Image/catalog/p354_0_0000606_strawberry-fruit-filling-.jpeg"
+        "/Image/catalog/p354_0_0000606_strawberry-fruit-filling-.webp"
       ]
     },
     {
@@ -2625,9 +2625,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p353_0_0000605_blueberry-fruit-filling.jpeg",
+      "img": "/Image/catalog/p353_0_0000605_blueberry-fruit-filling.webp",
       "images": [
-        "/Image/catalog/p353_0_0000605_blueberry-fruit-filling.jpeg"
+        "/Image/catalog/p353_0_0000605_blueberry-fruit-filling.webp"
       ]
     },
     {
@@ -2643,9 +2643,9 @@
       "old": 0,
       "stock": 50,
       "weight": "250 ml",
-      "img": "/Image/catalog/p352_0_0000601_truffle-oil.jpeg",
+      "img": "/Image/catalog/p352_0_0000601_truffle-oil.webp",
       "images": [
-        "/Image/catalog/p352_0_0000601_truffle-oil.jpeg"
+        "/Image/catalog/p352_0_0000601_truffle-oil.webp"
       ]
     },
     {
@@ -2661,9 +2661,9 @@
       "old": 0,
       "stock": 50,
       "weight": "800 ml",
-      "img": "/Image/catalog/p350_0_0000595_soy-sauce.png",
+      "img": "/Image/catalog/p350_0_0000595_soy-sauce.webp",
       "images": [
-        "/Image/catalog/p350_0_0000595_soy-sauce.png"
+        "/Image/catalog/p350_0_0000595_soy-sauce.webp"
       ]
     },
     {
@@ -2679,9 +2679,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p349_0_0000824_pasta-lasagne.jpeg",
+      "img": "/Image/catalog/p349_0_0000824_pasta-lasagne.webp",
       "images": [
-        "/Image/catalog/p349_0_0000824_pasta-lasagne.jpeg"
+        "/Image/catalog/p349_0_0000824_pasta-lasagne.webp"
       ]
     },
     {
@@ -2697,9 +2697,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p348_0_0000592_peach-syrup.jpeg",
+      "img": "/Image/catalog/p348_0_0000592_peach-syrup.webp",
       "images": [
-        "/Image/catalog/p348_0_0000592_peach-syrup.jpeg"
+        "/Image/catalog/p348_0_0000592_peach-syrup.webp"
       ]
     },
     {
@@ -2715,9 +2715,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p347_0_0000591_raspberry-syrup.jpeg",
+      "img": "/Image/catalog/p347_0_0000591_raspberry-syrup.webp",
       "images": [
-        "/Image/catalog/p347_0_0000591_raspberry-syrup.jpeg"
+        "/Image/catalog/p347_0_0000591_raspberry-syrup.webp"
       ]
     },
     {
@@ -2733,9 +2733,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p346_0_0000590_green-mint-syrup.jpeg",
+      "img": "/Image/catalog/p346_0_0000590_green-mint-syrup.webp",
       "images": [
-        "/Image/catalog/p346_0_0000590_green-mint-syrup.jpeg"
+        "/Image/catalog/p346_0_0000590_green-mint-syrup.webp"
       ]
     },
     {
@@ -2751,9 +2751,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p345_0_0000589_mojito-mint-syrup.jpeg",
+      "img": "/Image/catalog/p345_0_0000589_mojito-mint-syrup.webp",
       "images": [
-        "/Image/catalog/p345_0_0000589_mojito-mint-syrup.jpeg"
+        "/Image/catalog/p345_0_0000589_mojito-mint-syrup.webp"
       ]
     },
     {
@@ -2769,9 +2769,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p344_0_0000588_hazelnut-syrup.jpeg",
+      "img": "/Image/catalog/p344_0_0000588_hazelnut-syrup.webp",
       "images": [
-        "/Image/catalog/p344_0_0000588_hazelnut-syrup.jpeg"
+        "/Image/catalog/p344_0_0000588_hazelnut-syrup.webp"
       ]
     },
     {
@@ -2787,9 +2787,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p343_0_0000587_vanilla-syrup.jpeg",
+      "img": "/Image/catalog/p343_0_0000587_vanilla-syrup.webp",
       "images": [
-        "/Image/catalog/p343_0_0000587_vanilla-syrup.jpeg"
+        "/Image/catalog/p343_0_0000587_vanilla-syrup.webp"
       ]
     },
     {
@@ -2805,9 +2805,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p342_0_0000586_passion-fruit-syrup.jpeg",
+      "img": "/Image/catalog/p342_0_0000586_passion-fruit-syrup.webp",
       "images": [
-        "/Image/catalog/p342_0_0000586_passion-fruit-syrup.jpeg"
+        "/Image/catalog/p342_0_0000586_passion-fruit-syrup.webp"
       ]
     },
     {
@@ -2823,9 +2823,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p341_0_0000585_fraisemarie-brizard.jpeg",
+      "img": "/Image/catalog/p341_0_0000585_fraisemarie-brizard.webp",
       "images": [
-        "/Image/catalog/p341_0_0000585_fraisemarie-brizard.jpeg"
+        "/Image/catalog/p341_0_0000585_fraisemarie-brizard.webp"
       ]
     },
     {
@@ -2841,9 +2841,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p340_0_0000582_cassismarie-brizard.jpeg",
+      "img": "/Image/catalog/p340_0_0000582_cassismarie-brizard.webp",
       "images": [
-        "/Image/catalog/p340_0_0000582_cassismarie-brizard.jpeg"
+        "/Image/catalog/p340_0_0000582_cassismarie-brizard.webp"
       ]
     },
     {
@@ -2859,9 +2859,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p339_0_0000581_cacao.jpeg",
+      "img": "/Image/catalog/p339_0_0000581_cacao.webp",
       "images": [
-        "/Image/catalog/p339_0_0000581_cacao.jpeg"
+        "/Image/catalog/p339_0_0000581_cacao.webp"
       ]
     },
     {
@@ -2877,9 +2877,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p338_0_0000580_curacao-blue.jpeg",
+      "img": "/Image/catalog/p338_0_0000580_curacao-blue.webp",
       "images": [
-        "/Image/catalog/p338_0_0000580_curacao-blue.jpeg"
+        "/Image/catalog/p338_0_0000580_curacao-blue.webp"
       ]
     },
     {
@@ -2895,9 +2895,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p336_0_0000574_grenadine-syrupmarie-brizard.jpeg",
+      "img": "/Image/catalog/p336_0_0000574_grenadine-syrupmarie-brizard.webp",
       "images": [
-        "/Image/catalog/p336_0_0000574_grenadine-syrupmarie-brizard.jpeg"
+        "/Image/catalog/p336_0_0000574_grenadine-syrupmarie-brizard.webp"
       ]
     },
     {
@@ -2913,9 +2913,9 @@
       "old": 0,
       "stock": 50,
       "weight": "50 kg",
-      "img": "/Image/catalog/p335_0_0000573_breakfast-sugar.jpeg",
+      "img": "/Image/catalog/p335_0_0000573_breakfast-sugar.webp",
       "images": [
-        "/Image/catalog/p335_0_0000573_breakfast-sugar.jpeg"
+        "/Image/catalog/p335_0_0000573_breakfast-sugar.webp"
       ]
     },
     {
@@ -2931,9 +2931,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p334_0_0000569_chocolate-white-compoundmaxichoco.jpeg",
+      "img": "/Image/catalog/p334_0_0000569_chocolate-white-compoundmaxichoco.webp",
       "images": [
-        "/Image/catalog/p334_0_0000569_chocolate-white-compoundmaxichoco.jpeg"
+        "/Image/catalog/p334_0_0000569_chocolate-white-compoundmaxichoco.webp"
       ]
     },
     {
@@ -2949,9 +2949,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p333_0_0000568_chocolate-dark-compoundmaxichoco.jpeg",
+      "img": "/Image/catalog/p333_0_0000568_chocolate-dark-compoundmaxichoco.webp",
       "images": [
-        "/Image/catalog/p333_0_0000568_chocolate-dark-compoundmaxichoco.jpeg"
+        "/Image/catalog/p333_0_0000568_chocolate-dark-compoundmaxichoco.webp"
       ]
     },
     {
@@ -2967,9 +2967,9 @@
       "old": 0,
       "stock": 50,
       "weight": "552 g",
-      "img": "/Image/catalog/p332_0_0000563_bamboo-shoot-hosen.jpeg",
+      "img": "/Image/catalog/p332_0_0000563_bamboo-shoot-hosen.webp",
       "images": [
-        "/Image/catalog/p332_0_0000563_bamboo-shoot-hosen.jpeg"
+        "/Image/catalog/p332_0_0000563_bamboo-shoot-hosen.webp"
       ]
     },
     {
@@ -2985,9 +2985,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 ltr",
-      "img": "/Image/catalog/p331_0_0000562_apple-cider-vinegar.jpeg",
+      "img": "/Image/catalog/p331_0_0000562_apple-cider-vinegar.webp",
       "images": [
-        "/Image/catalog/p331_0_0000562_apple-cider-vinegar.jpeg"
+        "/Image/catalog/p331_0_0000562_apple-cider-vinegar.webp"
       ]
     },
     {
@@ -3003,9 +3003,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p330_0_0000935_orsini-extra-virgin-olive-oil.png",
+      "img": "/Image/catalog/p330_0_0000935_orsini-extra-virgin-olive-oil.webp",
       "images": [
-        "/Image/catalog/p330_0_0000935_orsini-extra-virgin-olive-oil.png"
+        "/Image/catalog/p330_0_0000935_orsini-extra-virgin-olive-oil.webp"
       ]
     },
     {
@@ -3021,9 +3021,9 @@
       "old": 0,
       "stock": 50,
       "weight": "450ml",
-      "img": "/Image/catalog/p327_0_0000552_sesame-oil-chinese.jpeg",
+      "img": "/Image/catalog/p327_0_0000552_sesame-oil-chinese.webp",
       "images": [
-        "/Image/catalog/p327_0_0000552_sesame-oil-chinese.jpeg"
+        "/Image/catalog/p327_0_0000552_sesame-oil-chinese.webp"
       ]
     },
     {
@@ -3039,9 +3039,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p326_0_0000551_potato-starch.jpeg",
+      "img": "/Image/catalog/p326_0_0000551_potato-starch.webp",
       "images": [
-        "/Image/catalog/p326_0_0000551_potato-starch.jpeg"
+        "/Image/catalog/p326_0_0000551_potato-starch.webp"
       ]
     },
     {
@@ -3075,9 +3075,9 @@
       "old": 0,
       "stock": 50,
       "weight": "670 gm",
-      "img": "/Image/catalog/p324_0_0000549_golden-crown-gherkin.jpeg",
+      "img": "/Image/catalog/p324_0_0000549_golden-crown-gherkin.webp",
       "images": [
-        "/Image/catalog/p324_0_0000549_golden-crown-gherkin.jpeg"
+        "/Image/catalog/p324_0_0000549_golden-crown-gherkin.webp"
       ]
     },
     {
@@ -3093,9 +3093,9 @@
       "old": 0,
       "stock": 50,
       "weight": "355 ml",
-      "img": "/Image/catalog/p323_0_0000543_american-garden-hot-sauce.jpeg",
+      "img": "/Image/catalog/p323_0_0000543_american-garden-hot-sauce.webp",
       "images": [
-        "/Image/catalog/p323_0_0000543_american-garden-hot-sauce.jpeg"
+        "/Image/catalog/p323_0_0000543_american-garden-hot-sauce.webp"
       ]
     },
     {
@@ -3111,9 +3111,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 KG",
-      "img": "/Image/catalog/p322_rel_thyme.jpg",
+      "img": "/Image/catalog/p322_rel_thyme.webp",
       "images": [
-        "/Image/catalog/p322_rel_thyme.jpg"
+        "/Image/catalog/p322_rel_thyme.webp"
       ]
     },
     {
@@ -3129,9 +3129,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.8 kg",
-      "img": "/Image/catalog/p320_rel_frozen-prawn.jpg",
+      "img": "/Image/catalog/p320_rel_frozen-prawn.webp",
       "images": [
-        "/Image/catalog/p320_rel_frozen-prawn.jpg"
+        "/Image/catalog/p320_rel_frozen-prawn.webp"
       ]
     },
     {
@@ -3147,9 +3147,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p319_0_0000535_almond.png",
+      "img": "/Image/catalog/p319_0_0000535_almond.webp",
       "images": [
-        "/Image/catalog/p319_0_0000535_almond.png"
+        "/Image/catalog/p319_0_0000535_almond.webp"
       ]
     },
     {
@@ -3183,9 +3183,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p316_0_0000529_coconut-cream-powder.jpeg",
+      "img": "/Image/catalog/p316_0_0000529_coconut-cream-powder.webp",
       "images": [
-        "/Image/catalog/p316_0_0000529_coconut-cream-powder.jpeg"
+        "/Image/catalog/p316_0_0000529_coconut-cream-powder.webp"
       ]
     },
     {
@@ -3201,9 +3201,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 ml",
-      "img": "/Image/catalog/p315_0_0000528_coconut-milkchaokoh.jpeg",
+      "img": "/Image/catalog/p315_0_0000528_coconut-milkchaokoh.webp",
       "images": [
-        "/Image/catalog/p315_0_0000528_coconut-milkchaokoh.jpeg"
+        "/Image/catalog/p315_0_0000528_coconut-milkchaokoh.webp"
       ]
     },
     {
@@ -3219,9 +3219,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p314_0_0000523_figaro-pitted-black-olive-pitted-green-olives.jpeg",
+      "img": "/Image/catalog/p314_0_0000523_figaro-pitted-black-olive-pitted-green-olives.webp",
       "images": [
-        "/Image/catalog/p314_0_0000523_figaro-pitted-black-olive-pitted-green-olives.jpeg"
+        "/Image/catalog/p314_0_0000523_figaro-pitted-black-olive-pitted-green-olives.webp"
       ]
     },
     {
@@ -3237,9 +3237,9 @@
       "old": 0,
       "stock": 50,
       "weight": "155g",
-      "img": "/Image/catalog/p313_0_0000522_roza-mackerel-in-tomato-sauce.jpeg",
+      "img": "/Image/catalog/p313_0_0000522_roza-mackerel-in-tomato-sauce.webp",
       "images": [
-        "/Image/catalog/p313_0_0000522_roza-mackerel-in-tomato-sauce.jpeg"
+        "/Image/catalog/p313_0_0000522_roza-mackerel-in-tomato-sauce.webp"
       ]
     },
     {
@@ -3255,9 +3255,9 @@
       "old": 0,
       "stock": 50,
       "weight": "185 g",
-      "img": "/Image/catalog/p312_0_0000521_roza-mackerel-in-tomato-sauce.jpeg",
+      "img": "/Image/catalog/p312_0_0000521_roza-mackerel-in-tomato-sauce.webp",
       "images": [
-        "/Image/catalog/p312_0_0000521_roza-mackerel-in-tomato-sauce.jpeg"
+        "/Image/catalog/p312_0_0000521_roza-mackerel-in-tomato-sauce.webp"
       ]
     },
     {
@@ -3273,9 +3273,9 @@
       "old": 0,
       "stock": 50,
       "weight": "185 g",
-      "img": "/Image/catalog/p311_0_0000520_roza-sardine-in-tomato-sauce.jpeg",
+      "img": "/Image/catalog/p311_0_0000520_roza-sardine-in-tomato-sauce.webp",
       "images": [
-        "/Image/catalog/p311_0_0000520_roza-sardine-in-tomato-sauce.jpeg"
+        "/Image/catalog/p311_0_0000520_roza-sardine-in-tomato-sauce.webp"
       ]
     },
     {
@@ -3291,9 +3291,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640 ml",
-      "img": "/Image/catalog/p310_0_0000518_tiger-standard-grade-light-soya-sauce.jpeg",
+      "img": "/Image/catalog/p310_0_0000518_tiger-standard-grade-light-soya-sauce.webp",
       "images": [
-        "/Image/catalog/p310_0_0000518_tiger-standard-grade-light-soya-sauce.jpeg"
+        "/Image/catalog/p310_0_0000518_tiger-standard-grade-light-soya-sauce.webp"
       ]
     },
     {
@@ -3309,9 +3309,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2Ltr",
-      "img": "/Image/catalog/p309_0_0000526_tiger-light-soya-sauce.jpeg",
+      "img": "/Image/catalog/p309_0_0000526_tiger-light-soya-sauce.webp",
       "images": [
-        "/Image/catalog/p309_0_0000526_tiger-light-soya-sauce.jpeg"
+        "/Image/catalog/p309_0_0000526_tiger-light-soya-sauce.webp"
       ]
     },
     {
@@ -3345,9 +3345,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2 Ltr",
-      "img": "/Image/catalog/p307_0_0000527_tiger-dark-soya-sauce.jpeg",
+      "img": "/Image/catalog/p307_0_0000527_tiger-dark-soya-sauce.webp",
       "images": [
-        "/Image/catalog/p307_0_0000527_tiger-dark-soya-sauce.jpeg"
+        "/Image/catalog/p307_0_0000527_tiger-dark-soya-sauce.webp"
       ]
     },
     {
@@ -3363,9 +3363,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p306_rel_strawberry-syrup-orient-gardens.jpg",
+      "img": "/Image/catalog/p306_rel_strawberry-syrup-orient-gardens.webp",
       "images": [
-        "/Image/catalog/p306_rel_strawberry-syrup-orient-gardens.jpg"
+        "/Image/catalog/p306_rel_strawberry-syrup-orient-gardens.webp"
       ]
     },
     {
@@ -3381,9 +3381,9 @@
       "old": 0,
       "stock": 50,
       "weight": "250g",
-      "img": "/Image/catalog/p305_rel_cadbury-hot-chocolate.jpg",
+      "img": "/Image/catalog/p305_rel_cadbury-hot-chocolate.webp",
       "images": [
-        "/Image/catalog/p305_rel_cadbury-hot-chocolate.jpg"
+        "/Image/catalog/p305_rel_cadbury-hot-chocolate.webp"
       ]
     },
     {
@@ -3399,9 +3399,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1Kg",
-      "img": "/Image/catalog/p304_0_0000504_cranberry-dry.jpeg",
+      "img": "/Image/catalog/p304_0_0000504_cranberry-dry.webp",
       "images": [
-        "/Image/catalog/p304_0_0000504_cranberry-dry.jpeg"
+        "/Image/catalog/p304_0_0000504_cranberry-dry.webp"
       ]
     },
     {
@@ -3417,9 +3417,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p303_0_0000558_cranberry-sauce.jpeg",
+      "img": "/Image/catalog/p303_0_0000558_cranberry-sauce.webp",
       "images": [
-        "/Image/catalog/p303_0_0000558_cranberry-sauce.jpeg"
+        "/Image/catalog/p303_0_0000558_cranberry-sauce.webp"
       ]
     },
     {
@@ -3435,9 +3435,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p302_0_0000559_cranberry-sauce.jpeg",
+      "img": "/Image/catalog/p302_0_0000559_cranberry-sauce.webp",
       "images": [
-        "/Image/catalog/p302_0_0000559_cranberry-sauce.jpeg"
+        "/Image/catalog/p302_0_0000559_cranberry-sauce.webp"
       ]
     },
     {
@@ -3453,9 +3453,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p299_0_0000656_cow-cheese.jpeg",
+      "img": "/Image/catalog/p299_0_0000656_cow-cheese.webp",
       "images": [
-        "/Image/catalog/p299_0_0000656_cow-cheese.jpeg"
+        "/Image/catalog/p299_0_0000656_cow-cheese.webp"
       ]
     },
     {
@@ -3471,9 +3471,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.3 kg",
-      "img": "/Image/catalog/p298_0_0000486_pizza-topping-block.png",
+      "img": "/Image/catalog/p298_0_0000486_pizza-topping-block.webp",
       "images": [
-        "/Image/catalog/p298_0_0000486_pizza-topping-block.png"
+        "/Image/catalog/p298_0_0000486_pizza-topping-block.webp"
       ]
     },
     {
@@ -3489,9 +3489,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p297_0_0000741_mozzarella-cheese_550.jpeg",
+      "img": "/Image/catalog/p297_0_0000741_mozzarella-cheese_550.webp",
       "images": [
-        "/Image/catalog/p297_0_0000741_mozzarella-cheese_550.jpeg"
+        "/Image/catalog/p297_0_0000741_mozzarella-cheese_550.webp"
       ]
     },
     {
@@ -3507,9 +3507,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 ml",
-      "img": "/Image/catalog/p294_0_0000807_evian-water-.jpeg",
+      "img": "/Image/catalog/p294_0_0000807_evian-water-.webp",
       "images": [
-        "/Image/catalog/p294_0_0000807_evian-water-.jpeg"
+        "/Image/catalog/p294_0_0000807_evian-water-.webp"
       ]
     },
     {
@@ -3525,9 +3525,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p293_0_0000706_extra-virgin-olive-oil_550.jpeg",
+      "img": "/Image/catalog/p293_0_0000706_extra-virgin-olive-oil_550.webp",
       "images": [
-        "/Image/catalog/p293_0_0000706_extra-virgin-olive-oil_550.jpeg"
+        "/Image/catalog/p293_0_0000706_extra-virgin-olive-oil_550.webp"
       ]
     },
     {
@@ -3543,9 +3543,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p292_0_0000493_kiwi-fruit-crush.png",
+      "img": "/Image/catalog/p292_0_0000493_kiwi-fruit-crush.webp",
       "images": [
-        "/Image/catalog/p292_0_0000493_kiwi-fruit-crush.png"
+        "/Image/catalog/p292_0_0000493_kiwi-fruit-crush.webp"
       ]
     },
     {
@@ -3561,9 +3561,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p291_0_0000609_breakfast-sugar.jpeg",
+      "img": "/Image/catalog/p291_0_0000609_breakfast-sugar.webp",
       "images": [
-        "/Image/catalog/p291_0_0000609_breakfast-sugar.jpeg"
+        "/Image/catalog/p291_0_0000609_breakfast-sugar.webp"
       ]
     },
     {
@@ -3579,9 +3579,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p290_0_0000629_drinking-chocolate_550.jpeg",
+      "img": "/Image/catalog/p290_0_0000629_drinking-chocolate_550.webp",
       "images": [
-        "/Image/catalog/p290_0_0000629_drinking-chocolate_550.jpeg"
+        "/Image/catalog/p290_0_0000629_drinking-chocolate_550.webp"
       ]
     },
     {
@@ -3597,9 +3597,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p289_0_0000491_flexi-cream.png",
+      "img": "/Image/catalog/p289_0_0000491_flexi-cream.webp",
       "images": [
-        "/Image/catalog/p289_0_0000491_flexi-cream.png"
+        "/Image/catalog/p289_0_0000491_flexi-cream.webp"
       ]
     },
     {
@@ -3615,9 +3615,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p288_rel_strow-pipe.jpg",
+      "img": "/Image/catalog/p288_rel_strow-pipe.webp",
       "images": [
-        "/Image/catalog/p288_rel_strow-pipe.jpg"
+        "/Image/catalog/p288_rel_strow-pipe.webp"
       ]
     },
     {
@@ -3633,9 +3633,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p287_0_0000463_pepperoni-slice-pork.jpeg",
+      "img": "/Image/catalog/p287_0_0000463_pepperoni-slice-pork.webp",
       "images": [
-        "/Image/catalog/p287_0_0000463_pepperoni-slice-pork.jpeg"
+        "/Image/catalog/p287_0_0000463_pepperoni-slice-pork.webp"
       ]
     },
     {
@@ -3651,9 +3651,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p284_0_0000457_vegetarian-oyster-sauce.jpeg",
+      "img": "/Image/catalog/p284_0_0000457_vegetarian-oyster-sauce.webp",
       "images": [
-        "/Image/catalog/p284_0_0000457_vegetarian-oyster-sauce.jpeg"
+        "/Image/catalog/p284_0_0000457_vegetarian-oyster-sauce.webp"
       ]
     },
     {
@@ -3669,9 +3669,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p283_0_0000454_cheese-seasoning-powder.jpeg",
+      "img": "/Image/catalog/p283_0_0000454_cheese-seasoning-powder.webp",
       "images": [
-        "/Image/catalog/p283_0_0000454_cheese-seasoning-powder.jpeg"
+        "/Image/catalog/p283_0_0000454_cheese-seasoning-powder.webp"
       ]
     },
     {
@@ -3687,9 +3687,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p282_0_0000453_sugar-dark-demerar-bhanbhori.jpeg",
+      "img": "/Image/catalog/p282_0_0000453_sugar-dark-demerar-bhanbhori.webp",
       "images": [
-        "/Image/catalog/p282_0_0000453_sugar-dark-demerar-bhanbhori.jpeg"
+        "/Image/catalog/p282_0_0000453_sugar-dark-demerar-bhanbhori.webp"
       ]
     },
     {
@@ -3705,9 +3705,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p278_0_0000442_jalapenos-slices-bhanbhori.jpeg",
+      "img": "/Image/catalog/p278_0_0000442_jalapenos-slices-bhanbhori.webp",
       "images": [
-        "/Image/catalog/p278_0_0000442_jalapenos-slices-bhanbhori.jpeg"
+        "/Image/catalog/p278_0_0000442_jalapenos-slices-bhanbhori.webp"
       ]
     },
     {
@@ -3723,9 +3723,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 g",
-      "img": "/Image/catalog/p276_0_0000439_mascarpone-cheese_550.jpeg",
+      "img": "/Image/catalog/p276_0_0000439_mascarpone-cheese_550.webp",
       "images": [
-        "/Image/catalog/p276_0_0000439_mascarpone-cheese_550.jpeg"
+        "/Image/catalog/p276_0_0000439_mascarpone-cheese_550.webp"
       ]
     },
     {
@@ -3741,9 +3741,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3 ltr",
-      "img": "/Image/catalog/p275_0_0000437_caramel-topping-creamooz.jpeg",
+      "img": "/Image/catalog/p275_0_0000437_caramel-topping-creamooz.webp",
       "images": [
-        "/Image/catalog/p275_0_0000437_caramel-topping-creamooz.jpeg"
+        "/Image/catalog/p275_0_0000437_caramel-topping-creamooz.webp"
       ]
     },
     {
@@ -3759,9 +3759,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5 kg",
-      "img": "/Image/catalog/p274_0_0000435_mellow-cheddar-cheese-white.jpeg",
+      "img": "/Image/catalog/p274_0_0000435_mellow-cheddar-cheese-white.webp",
       "images": [
-        "/Image/catalog/p274_0_0000435_mellow-cheddar-cheese-white.jpeg"
+        "/Image/catalog/p274_0_0000435_mellow-cheddar-cheese-white.webp"
       ]
     },
     {
@@ -3777,9 +3777,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p272_0_0000745_red-chilli-flakes_550.jpeg",
+      "img": "/Image/catalog/p272_0_0000745_red-chilli-flakes_550.webp",
       "images": [
-        "/Image/catalog/p272_0_0000745_red-chilli-flakes_550.jpeg"
+        "/Image/catalog/p272_0_0000745_red-chilli-flakes_550.webp"
       ]
     },
     {
@@ -3795,9 +3795,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3 ltr",
-      "img": "/Image/catalog/p271_0_0000828_strawberry-topping-creamooz.jpeg",
+      "img": "/Image/catalog/p271_0_0000828_strawberry-topping-creamooz.webp",
       "images": [
-        "/Image/catalog/p271_0_0000828_strawberry-topping-creamooz.jpeg"
+        "/Image/catalog/p271_0_0000828_strawberry-topping-creamooz.webp"
       ]
     },
     {
@@ -3831,9 +3831,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400g",
-      "img": "/Image/catalog/p269_0_0000427_apple-ice-tea-drink.jpeg",
+      "img": "/Image/catalog/p269_0_0000427_apple-ice-tea-drink.webp",
       "images": [
-        "/Image/catalog/p269_0_0000427_apple-ice-tea-drink.jpeg"
+        "/Image/catalog/p269_0_0000427_apple-ice-tea-drink.webp"
       ]
     },
     {
@@ -3867,9 +3867,9 @@
       "old": 0,
       "stock": 50,
       "weight": "525 g",
-      "img": "/Image/catalog/p266_0_0000424_cornichons_550.jpeg",
+      "img": "/Image/catalog/p266_0_0000424_cornichons_550.webp",
       "images": [
-        "/Image/catalog/p266_0_0000424_cornichons_550.jpeg"
+        "/Image/catalog/p266_0_0000424_cornichons_550.webp"
       ]
     },
     {
@@ -3885,9 +3885,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p265_0_0000422_pasteur-orange-powder-juice.jpeg",
+      "img": "/Image/catalog/p265_0_0000422_pasteur-orange-powder-juice.webp",
       "images": [
-        "/Image/catalog/p265_0_0000422_pasteur-orange-powder-juice.jpeg"
+        "/Image/catalog/p265_0_0000422_pasteur-orange-powder-juice.webp"
       ]
     },
     {
@@ -3903,9 +3903,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p264_0_0000421_pasteur-mango-powder-juice.jpeg",
+      "img": "/Image/catalog/p264_0_0000421_pasteur-mango-powder-juice.webp",
       "images": [
-        "/Image/catalog/p264_0_0000421_pasteur-mango-powder-juice.jpeg"
+        "/Image/catalog/p264_0_0000421_pasteur-mango-powder-juice.webp"
       ]
     },
     {
@@ -3921,9 +3921,9 @@
       "old": 0,
       "stock": 50,
       "weight": "935g",
-      "img": "/Image/catalog/p263_0_0000420_capers_550.jpeg",
+      "img": "/Image/catalog/p263_0_0000420_capers_550.webp",
       "images": [
-        "/Image/catalog/p263_0_0000420_capers_550.jpeg"
+        "/Image/catalog/p263_0_0000420_capers_550.webp"
       ]
     },
     {
@@ -3939,9 +3939,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p262_0_0000412_dental-kit-with-paste.jpeg",
+      "img": "/Image/catalog/p262_0_0000412_dental-kit-with-paste.webp",
       "images": [
-        "/Image/catalog/p262_0_0000412_dental-kit-with-paste.jpeg"
+        "/Image/catalog/p262_0_0000412_dental-kit-with-paste.webp"
       ]
     },
     {
@@ -3957,9 +3957,9 @@
       "old": 0,
       "stock": 50,
       "weight": "295 ml",
-      "img": "/Image/catalog/p261_0_0000411_worcestershire-sauce.jpeg",
+      "img": "/Image/catalog/p261_0_0000411_worcestershire-sauce.webp",
       "images": [
-        "/Image/catalog/p261_0_0000411_worcestershire-sauce.jpeg"
+        "/Image/catalog/p261_0_0000411_worcestershire-sauce.webp"
       ]
     },
     {
@@ -3975,9 +3975,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2950 g",
-      "img": "/Image/catalog/p260_0_0000410_pizza-sauce-rio-santo.jpeg",
+      "img": "/Image/catalog/p260_0_0000410_pizza-sauce-rio-santo.webp",
       "images": [
-        "/Image/catalog/p260_0_0000410_pizza-sauce-rio-santo.jpeg"
+        "/Image/catalog/p260_0_0000410_pizza-sauce-rio-santo.webp"
       ]
     },
     {
@@ -3993,9 +3993,9 @@
       "old": 0,
       "stock": 50,
       "weight": "700 ml",
-      "img": "/Image/catalog/p257_0_0000404_fish-sauce.jpeg",
+      "img": "/Image/catalog/p257_0_0000404_fish-sauce.webp",
       "images": [
-        "/Image/catalog/p257_0_0000404_fish-sauce.jpeg"
+        "/Image/catalog/p257_0_0000404_fish-sauce.webp"
       ]
     },
     {
@@ -4011,9 +4011,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2200g",
-      "img": "/Image/catalog/p256_0_0000942_whole-mushroom.jpeg",
+      "img": "/Image/catalog/p256_0_0000942_whole-mushroom.webp",
       "images": [
-        "/Image/catalog/p256_0_0000942_whole-mushroom.jpeg"
+        "/Image/catalog/p256_0_0000942_whole-mushroom.webp"
       ]
     },
     {
@@ -4029,9 +4029,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p254_0_0000372_tom-yum-curry-paste.jpeg",
+      "img": "/Image/catalog/p254_0_0000372_tom-yum-curry-paste.webp",
       "images": [
-        "/Image/catalog/p254_0_0000372_tom-yum-curry-paste.jpeg"
+        "/Image/catalog/p254_0_0000372_tom-yum-curry-paste.webp"
       ]
     },
     {
@@ -4047,9 +4047,9 @@
       "old": 0,
       "stock": 50,
       "weight": "198gm",
-      "img": "/Image/catalog/p253_0_0000371_tomato-paste.png",
+      "img": "/Image/catalog/p253_0_0000371_tomato-paste.webp",
       "images": [
-        "/Image/catalog/p253_0_0000371_tomato-paste.png"
+        "/Image/catalog/p253_0_0000371_tomato-paste.webp"
       ]
     },
     {
@@ -4065,9 +4065,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.3 kg",
-      "img": "/Image/catalog/p252_0_0000566_chocolate-topping_550.jpeg",
+      "img": "/Image/catalog/p252_0_0000566_chocolate-topping_550.webp",
       "images": [
-        "/Image/catalog/p252_0_0000566_chocolate-topping_550.jpeg"
+        "/Image/catalog/p252_0_0000566_chocolate-topping_550.webp"
       ]
     },
     {
@@ -4083,9 +4083,9 @@
       "old": 0,
       "stock": 50,
       "weight": "825gm",
-      "img": "/Image/catalog/p251_0_0000369_peach-halves-in-syrup.jpeg",
+      "img": "/Image/catalog/p251_0_0000369_peach-halves-in-syrup.webp",
       "images": [
-        "/Image/catalog/p251_0_0000369_peach-halves-in-syrup.jpeg"
+        "/Image/catalog/p251_0_0000369_peach-halves-in-syrup.webp"
       ]
     },
     {
@@ -4101,9 +4101,9 @@
       "old": 0,
       "stock": 50,
       "weight": "425gm",
-      "img": "/Image/catalog/p249_0_0000367_sweet-kernel-corn-in-brine.jpeg",
+      "img": "/Image/catalog/p249_0_0000367_sweet-kernel-corn-in-brine.webp",
       "images": [
-        "/Image/catalog/p249_0_0000367_sweet-kernel-corn-in-brine.jpeg"
+        "/Image/catalog/p249_0_0000367_sweet-kernel-corn-in-brine.webp"
       ]
     },
     {
@@ -4119,9 +4119,9 @@
       "old": 0,
       "stock": 50,
       "weight": "300 gm",
-      "img": "/Image/catalog/p248_0_0000366_hazelnut-cream-with-cocoa.png",
+      "img": "/Image/catalog/p248_0_0000366_hazelnut-cream-with-cocoa.webp",
       "images": [
-        "/Image/catalog/p248_0_0000366_hazelnut-cream-with-cocoa.png"
+        "/Image/catalog/p248_0_0000366_hazelnut-cream-with-cocoa.webp"
       ]
     },
     {
@@ -4137,9 +4137,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p244_0_0000364_hazelnut-cream-with-milk-and-cocoa.png",
+      "img": "/Image/catalog/p244_0_0000364_hazelnut-cream-with-milk-and-cocoa.webp",
       "images": [
-        "/Image/catalog/p244_0_0000364_hazelnut-cream-with-milk-and-cocoa.png"
+        "/Image/catalog/p244_0_0000364_hazelnut-cream-with-milk-and-cocoa.webp"
       ]
     },
     {
@@ -4155,9 +4155,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p243_0_0000363_shower-cap_550.jpeg",
+      "img": "/Image/catalog/p243_0_0000363_shower-cap_550.webp",
       "images": [
-        "/Image/catalog/p243_0_0000363_shower-cap_550.jpeg"
+        "/Image/catalog/p243_0_0000363_shower-cap_550.webp"
       ]
     },
     {
@@ -4173,9 +4173,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p238_0_0000832_shower-gel-kimirica_550.jpeg",
+      "img": "/Image/catalog/p238_0_0000832_shower-gel-kimirica_550.webp",
       "images": [
-        "/Image/catalog/p238_0_0000832_shower-gel-kimirica_550.jpeg"
+        "/Image/catalog/p238_0_0000832_shower-gel-kimirica_550.webp"
       ]
     },
     {
@@ -4191,9 +4191,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 ml",
-      "img": "/Image/catalog/p237_0_0000343_vanilla-essence.png",
+      "img": "/Image/catalog/p237_0_0000343_vanilla-essence.webp",
       "images": [
-        "/Image/catalog/p237_0_0000343_vanilla-essence.png"
+        "/Image/catalog/p237_0_0000343_vanilla-essence.webp"
       ]
     },
     {
@@ -4209,9 +4209,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p236_0_0000339_rice-stick.jpeg",
+      "img": "/Image/catalog/p236_0_0000339_rice-stick.webp",
       "images": [
-        "/Image/catalog/p236_0_0000339_rice-stick.jpeg"
+        "/Image/catalog/p236_0_0000339_rice-stick.webp"
       ]
     },
     {
@@ -4227,9 +4227,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p235_0_0000337_nepali-sichuan-pepper-timur-.jpeg",
+      "img": "/Image/catalog/p235_0_0000337_nepali-sichuan-pepper-timur-.webp",
       "images": [
-        "/Image/catalog/p235_0_0000337_nepali-sichuan-pepper-timur-.jpeg"
+        "/Image/catalog/p235_0_0000337_nepali-sichuan-pepper-timur-.webp"
       ]
     },
     {
@@ -4245,9 +4245,9 @@
       "old": 0,
       "stock": 50,
       "weight": "4.1 kg",
-      "img": "/Image/catalog/p234_0_0000336_pizza-sauce-grantrito.jpeg",
+      "img": "/Image/catalog/p234_0_0000336_pizza-sauce-grantrito.webp",
       "images": [
-        "/Image/catalog/p234_0_0000336_pizza-sauce-grantrito.jpeg"
+        "/Image/catalog/p234_0_0000336_pizza-sauce-grantrito.webp"
       ]
     },
     {
@@ -4263,9 +4263,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p233_rel_light-brown-sugar.jpg",
+      "img": "/Image/catalog/p233_rel_light-brown-sugar.webp",
       "images": [
-        "/Image/catalog/p233_rel_light-brown-sugar.jpg"
+        "/Image/catalog/p233_rel_light-brown-sugar.webp"
       ]
     },
     {
@@ -4281,9 +4281,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p232_0_0000335_dark-brown-sugar-tate-lyle.jpeg",
+      "img": "/Image/catalog/p232_0_0000335_dark-brown-sugar-tate-lyle.webp",
       "images": [
-        "/Image/catalog/p232_0_0000335_dark-brown-sugar-tate-lyle.jpeg"
+        "/Image/catalog/p232_0_0000335_dark-brown-sugar-tate-lyle.webp"
       ]
     },
     {
@@ -4299,9 +4299,9 @@
       "old": 0,
       "stock": 50,
       "weight": "765 g",
-      "img": "/Image/catalog/p230_0_0000933_cheese-slice-delecta.jpeg",
+      "img": "/Image/catalog/p230_0_0000933_cheese-slice-delecta.webp",
       "images": [
-        "/Image/catalog/p230_0_0000933_cheese-slice-delecta.jpeg"
+        "/Image/catalog/p230_0_0000933_cheese-slice-delecta.webp"
       ]
     },
     {
@@ -4317,9 +4317,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500ml",
-      "img": "/Image/catalog/p224_0_0000323_pocari-sweat.jpeg",
+      "img": "/Image/catalog/p224_0_0000323_pocari-sweat.webp",
       "images": [
-        "/Image/catalog/p224_0_0000323_pocari-sweat.jpeg"
+        "/Image/catalog/p224_0_0000323_pocari-sweat.webp"
       ]
     },
     {
@@ -4335,9 +4335,9 @@
       "old": 0,
       "stock": 50,
       "weight": "515 ml",
-      "img": "/Image/catalog/p222_0_0000322_gatorade-sports-drink_550.jpeg",
+      "img": "/Image/catalog/p222_0_0000322_gatorade-sports-drink_550.webp",
       "images": [
-        "/Image/catalog/p222_0_0000322_gatorade-sports-drink_550.jpeg"
+        "/Image/catalog/p222_0_0000322_gatorade-sports-drink_550.webp"
       ]
     },
     {
@@ -4353,9 +4353,9 @@
       "old": 0,
       "stock": 50,
       "weight": "125g",
-      "img": "/Image/catalog/p220_0_0000320_brie-cheese.jpeg",
+      "img": "/Image/catalog/p220_0_0000320_brie-cheese.webp",
       "images": [
-        "/Image/catalog/p220_0_0000320_brie-cheese.jpeg"
+        "/Image/catalog/p220_0_0000320_brie-cheese.webp"
       ]
     },
     {
@@ -4371,9 +4371,9 @@
       "old": 0,
       "stock": 50,
       "weight": "410 GM",
-      "img": "/Image/catalog/p217_0_0000308_garlic-chilli-sauce.jpeg",
+      "img": "/Image/catalog/p217_0_0000308_garlic-chilli-sauce.webp",
       "images": [
-        "/Image/catalog/p217_0_0000308_garlic-chilli-sauce.jpeg"
+        "/Image/catalog/p217_0_0000308_garlic-chilli-sauce.webp"
       ]
     },
     {
@@ -4389,9 +4389,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 GM",
-      "img": "/Image/catalog/p216_0_0000307_pasta-tagliatelle.jpeg",
+      "img": "/Image/catalog/p216_0_0000307_pasta-tagliatelle.webp",
       "images": [
-        "/Image/catalog/p216_0_0000307_pasta-tagliatelle.jpeg"
+        "/Image/catalog/p216_0_0000307_pasta-tagliatelle.webp"
       ]
     },
     {
@@ -4407,9 +4407,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 GM",
-      "img": "/Image/catalog/p215_0_0000306_pasta-spaghetti.jpeg",
+      "img": "/Image/catalog/p215_0_0000306_pasta-spaghetti.webp",
       "images": [
-        "/Image/catalog/p215_0_0000306_pasta-spaghetti.jpeg"
+        "/Image/catalog/p215_0_0000306_pasta-spaghetti.webp"
       ]
     },
     {
@@ -4425,9 +4425,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 GM",
-      "img": "/Image/catalog/p214_0_0000304_pasta-penne-rigate.jpeg",
+      "img": "/Image/catalog/p214_0_0000304_pasta-penne-rigate.webp",
       "images": [
-        "/Image/catalog/p214_0_0000304_pasta-penne-rigate.jpeg"
+        "/Image/catalog/p214_0_0000304_pasta-penne-rigate.webp"
       ]
     },
     {
@@ -4443,9 +4443,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 KG",
-      "img": "/Image/catalog/p213_0_0000570_chocolate-chips-dark-maxichoco_550.jpeg",
+      "img": "/Image/catalog/p213_0_0000570_chocolate-chips-dark-maxichoco_550.webp",
       "images": [
-        "/Image/catalog/p213_0_0000570_chocolate-chips-dark-maxichoco_550.jpeg"
+        "/Image/catalog/p213_0_0000570_chocolate-chips-dark-maxichoco_550.webp"
       ]
     },
     {
@@ -4461,9 +4461,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1KG",
-      "img": "/Image/catalog/p212_0_0000301_rice-arborio-.jpeg",
+      "img": "/Image/catalog/p212_0_0000301_rice-arborio-.webp",
       "images": [
-        "/Image/catalog/p212_0_0000301_rice-arborio-.jpeg"
+        "/Image/catalog/p212_0_0000301_rice-arborio-.webp"
       ]
     },
     {
@@ -4479,9 +4479,9 @@
       "old": 0,
       "stock": 50,
       "weight": "340 GM",
-      "img": "/Image/catalog/p211_0_0000300_woh-hup-black-bean-sauce.jpeg",
+      "img": "/Image/catalog/p211_0_0000300_woh-hup-black-bean-sauce.webp",
       "images": [
-        "/Image/catalog/p211_0_0000300_woh-hup-black-bean-sauce.jpeg"
+        "/Image/catalog/p211_0_0000300_woh-hup-black-bean-sauce.webp"
       ]
     },
     {
@@ -4497,9 +4497,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p210_0_0000299_orient-gardens-mayonnaise.jpeg",
+      "img": "/Image/catalog/p210_0_0000299_orient-gardens-mayonnaise.webp",
       "images": [
-        "/Image/catalog/p210_0_0000299_orient-gardens-mayonnaise.jpeg"
+        "/Image/catalog/p210_0_0000299_orient-gardens-mayonnaise.webp"
       ]
     },
     {
@@ -4515,9 +4515,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750ml",
-      "img": "/Image/catalog/p208_0_0000297_san-pellegrino-water.jpeg",
+      "img": "/Image/catalog/p208_0_0000297_san-pellegrino-water.webp",
       "images": [
-        "/Image/catalog/p208_0_0000297_san-pellegrino-water.jpeg"
+        "/Image/catalog/p208_0_0000297_san-pellegrino-water.webp"
       ]
     },
     {
@@ -4533,9 +4533,9 @@
       "old": 0,
       "stock": 50,
       "weight": "450 gm",
-      "img": "/Image/catalog/p207_0_0000296_figaro-sliced-jalapeno.jpeg",
+      "img": "/Image/catalog/p207_0_0000296_figaro-sliced-jalapeno.webp",
       "images": [
-        "/Image/catalog/p207_0_0000296_figaro-sliced-jalapeno.jpeg"
+        "/Image/catalog/p207_0_0000296_figaro-sliced-jalapeno.webp"
       ]
     },
     {
@@ -4569,9 +4569,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850 GM",
-      "img": "/Image/catalog/p203_0_0000291_tinsels-pineapple-slices-in-light-syrup.jpeg",
+      "img": "/Image/catalog/p203_0_0000291_tinsels-pineapple-slices-in-light-syrup.webp",
       "images": [
-        "/Image/catalog/p203_0_0000291_tinsels-pineapple-slices-in-light-syrup.jpeg"
+        "/Image/catalog/p203_0_0000291_tinsels-pineapple-slices-in-light-syrup.webp"
       ]
     },
     {
@@ -4587,9 +4587,9 @@
       "old": 0,
       "stock": 50,
       "weight": "425GM",
-      "img": "/Image/catalog/p200_rel_tinsels-sweet-kernel-corn-in-brine.jpg",
+      "img": "/Image/catalog/p200_rel_tinsels-sweet-kernel-corn-in-brine.webp",
       "images": [
-        "/Image/catalog/p200_rel_tinsels-sweet-kernel-corn-in-brine.jpg"
+        "/Image/catalog/p200_rel_tinsels-sweet-kernel-corn-in-brine.webp"
       ]
     },
     {
@@ -4605,9 +4605,9 @@
       "old": 0,
       "stock": 50,
       "weight": "350 GM",
-      "img": "/Image/catalog/p198_0_0000286_woh-hup-hoisin-sauce.jpeg",
+      "img": "/Image/catalog/p198_0_0000286_woh-hup-hoisin-sauce.webp",
       "images": [
-        "/Image/catalog/p198_0_0000286_woh-hup-hoisin-sauce.jpeg"
+        "/Image/catalog/p198_0_0000286_woh-hup-hoisin-sauce.webp"
       ]
     },
     {
@@ -4623,9 +4623,9 @@
       "old": 0,
       "stock": 50,
       "weight": "5 GM",
-      "img": "/Image/catalog/p195_0_0000419_brown-sugar-sachets.jpeg",
+      "img": "/Image/catalog/p195_0_0000419_brown-sugar-sachets.webp",
       "images": [
-        "/Image/catalog/p195_0_0000419_brown-sugar-sachets.jpeg"
+        "/Image/catalog/p195_0_0000419_brown-sugar-sachets.webp"
       ]
     },
     {
@@ -4641,9 +4641,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 GM",
-      "img": "/Image/catalog/p193_0_0000280_bhanbhori-salt-sachets.jpeg",
+      "img": "/Image/catalog/p193_0_0000280_bhanbhori-salt-sachets.webp",
       "images": [
-        "/Image/catalog/p193_0_0000280_bhanbhori-salt-sachets.jpeg"
+        "/Image/catalog/p193_0_0000280_bhanbhori-salt-sachets.webp"
       ]
     },
     {
@@ -4659,9 +4659,9 @@
       "old": 0,
       "stock": 50,
       "weight": "0.5 GM",
-      "img": "/Image/catalog/p192_0_0000279_bhanbhori-pepper-sachets.jpeg",
+      "img": "/Image/catalog/p192_0_0000279_bhanbhori-pepper-sachets.webp",
       "images": [
-        "/Image/catalog/p192_0_0000279_bhanbhori-pepper-sachets.jpeg"
+        "/Image/catalog/p192_0_0000279_bhanbhori-pepper-sachets.webp"
       ]
     },
     {
@@ -4677,9 +4677,9 @@
       "old": 0,
       "stock": 50,
       "weight": "3 GM",
-      "img": "/Image/catalog/p191_0_0000278_milk-creamer.jpeg",
+      "img": "/Image/catalog/p191_0_0000278_milk-creamer.webp",
       "images": [
-        "/Image/catalog/p191_0_0000278_milk-creamer.jpeg"
+        "/Image/catalog/p191_0_0000278_milk-creamer.webp"
       ]
     },
     {
@@ -4695,9 +4695,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 gm",
-      "img": "/Image/catalog/p190_0_0000512_nescafe-sachets-.jpeg",
+      "img": "/Image/catalog/p190_0_0000512_nescafe-sachets-.webp",
       "images": [
-        "/Image/catalog/p190_0_0000512_nescafe-sachets-.jpeg"
+        "/Image/catalog/p190_0_0000512_nescafe-sachets-.webp"
       ]
     },
     {
@@ -4713,9 +4713,9 @@
       "old": 0,
       "stock": 50,
       "weight": "709 ML",
-      "img": "/Image/catalog/p189_0_0000275_pancake-syrup.jpeg",
+      "img": "/Image/catalog/p189_0_0000275_pancake-syrup.webp",
       "images": [
-        "/Image/catalog/p189_0_0000275_pancake-syrup.jpeg"
+        "/Image/catalog/p189_0_0000275_pancake-syrup.webp"
       ]
     },
     {
@@ -4731,9 +4731,9 @@
       "old": 0,
       "stock": 50,
       "weight": "946ml",
-      "img": "/Image/catalog/p187_0_0000273_white-vinegar.jpeg",
+      "img": "/Image/catalog/p187_0_0000273_white-vinegar.webp",
       "images": [
-        "/Image/catalog/p187_0_0000273_white-vinegar.jpeg"
+        "/Image/catalog/p187_0_0000273_white-vinegar.webp"
       ]
     },
     {
@@ -4749,9 +4749,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 GM",
-      "img": "/Image/catalog/p186_0_0000272_rice-paper.jpeg",
+      "img": "/Image/catalog/p186_0_0000272_rice-paper.webp",
       "images": [
-        "/Image/catalog/p186_0_0000272_rice-paper.jpeg"
+        "/Image/catalog/p186_0_0000272_rice-paper.webp"
       ]
     },
     {
@@ -4767,9 +4767,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 GM",
-      "img": "/Image/catalog/p185_0_0000270_pasta-fusilli-tricolour-40.jpeg",
+      "img": "/Image/catalog/p185_0_0000270_pasta-fusilli-tricolour-40.webp",
       "images": [
-        "/Image/catalog/p185_0_0000270_pasta-fusilli-tricolour-40.jpeg"
+        "/Image/catalog/p185_0_0000270_pasta-fusilli-tricolour-40.webp"
       ]
     },
     {
@@ -4785,9 +4785,9 @@
       "old": 0,
       "stock": 50,
       "weight": "360G",
-      "img": "/Image/catalog/p184_0_0000667_nescafe-red-cup.jpeg",
+      "img": "/Image/catalog/p184_0_0000667_nescafe-red-cup.webp",
       "images": [
-        "/Image/catalog/p184_0_0000667_nescafe-red-cup.jpeg"
+        "/Image/catalog/p184_0_0000667_nescafe-red-cup.webp"
       ]
     },
     {
@@ -4803,9 +4803,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p183_0_0000269_pasteur-lemon-powder-juice.jpeg",
+      "img": "/Image/catalog/p183_0_0000269_pasteur-lemon-powder-juice.webp",
       "images": [
-        "/Image/catalog/p183_0_0000269_pasteur-lemon-powder-juice.jpeg"
+        "/Image/catalog/p183_0_0000269_pasteur-lemon-powder-juice.webp"
       ]
     },
     {
@@ -4821,9 +4821,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640 ML",
-      "img": "/Image/catalog/p182_rel_tiger-brand-rice-vinegar.jpg",
+      "img": "/Image/catalog/p182_rel_tiger-brand-rice-vinegar.webp",
       "images": [
-        "/Image/catalog/p182_rel_tiger-brand-rice-vinegar.jpg"
+        "/Image/catalog/p182_rel_tiger-brand-rice-vinegar.webp"
       ]
     },
     {
@@ -4839,9 +4839,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 GM",
-      "img": "/Image/catalog/p181_0_0000267_sunlee-rice-vermicelli.jpeg",
+      "img": "/Image/catalog/p181_0_0000267_sunlee-rice-vermicelli.webp",
       "images": [
-        "/Image/catalog/p181_0_0000267_sunlee-rice-vermicelli.jpeg"
+        "/Image/catalog/p181_0_0000267_sunlee-rice-vermicelli.webp"
       ]
     },
     {
@@ -4857,9 +4857,9 @@
       "old": 0,
       "stock": 50,
       "weight": "600 GM",
-      "img": "/Image/catalog/p180_rel_true-elements-quinoa.jpg",
+      "img": "/Image/catalog/p180_rel_true-elements-quinoa.webp",
       "images": [
-        "/Image/catalog/p180_rel_true-elements-quinoa.jpg"
+        "/Image/catalog/p180_rel_true-elements-quinoa.webp"
       ]
     },
     {
@@ -4875,9 +4875,9 @@
       "old": 3300,
       "stock": 50,
       "weight": "4.5 Ltr",
-      "img": "/Image/catalog/p179_0_0000264_oyster-sauce.jpeg",
+      "img": "/Image/catalog/p179_0_0000264_oyster-sauce.webp",
       "images": [
-        "/Image/catalog/p179_0_0000264_oyster-sauce.jpeg"
+        "/Image/catalog/p179_0_0000264_oyster-sauce.webp"
       ]
     },
     {
@@ -4893,9 +4893,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 GM",
-      "img": "/Image/catalog/p178_0_0000530_tahina-paste_550.jpeg",
+      "img": "/Image/catalog/p178_0_0000530_tahina-paste_550.webp",
       "images": [
-        "/Image/catalog/p178_0_0000530_tahina-paste_550.jpeg"
+        "/Image/catalog/p178_0_0000530_tahina-paste_550.webp"
       ]
     },
     {
@@ -4911,9 +4911,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p177_rel_twinings-earl-grey-tea.jpg",
+      "img": "/Image/catalog/p177_rel_twinings-earl-grey-tea.webp",
       "images": [
-        "/Image/catalog/p177_rel_twinings-earl-grey-tea.jpg"
+        "/Image/catalog/p177_rel_twinings-earl-grey-tea.webp"
       ]
     },
     {
@@ -4929,9 +4929,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p175_0_0000258_twinings-english-breakfast-tea_550.jpeg",
+      "img": "/Image/catalog/p175_0_0000258_twinings-english-breakfast-tea_550.webp",
       "images": [
-        "/Image/catalog/p175_0_0000258_twinings-english-breakfast-tea_550.jpeg"
+        "/Image/catalog/p175_0_0000258_twinings-english-breakfast-tea_550.webp"
       ]
     },
     {
@@ -4947,9 +4947,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p174_0_0000256_piu-bella-pizza-pasta-sauce.jpeg",
+      "img": "/Image/catalog/p174_0_0000256_piu-bella-pizza-pasta-sauce.webp",
       "images": [
-        "/Image/catalog/p174_0_0000256_piu-bella-pizza-pasta-sauce.jpeg"
+        "/Image/catalog/p174_0_0000256_piu-bella-pizza-pasta-sauce.webp"
       ]
     },
     {
@@ -4965,9 +4965,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p173_0_0000257_piu-bella-peeled-tomatoes.jpeg",
+      "img": "/Image/catalog/p173_0_0000257_piu-bella-peeled-tomatoes.webp",
       "images": [
-        "/Image/catalog/p173_0_0000257_piu-bella-peeled-tomatoes.jpeg"
+        "/Image/catalog/p173_0_0000257_piu-bella-peeled-tomatoes.webp"
       ]
     },
     {
@@ -4983,9 +4983,9 @@
       "old": 0,
       "stock": 50,
       "weight": "150Gms",
-      "img": "/Image/catalog/p170_rel_mexican-design-corn-chips.jpg",
+      "img": "/Image/catalog/p170_rel_mexican-design-corn-chips.webp",
       "images": [
-        "/Image/catalog/p170_rel_mexican-design-corn-chips.jpg"
+        "/Image/catalog/p170_rel_mexican-design-corn-chips.webp"
       ]
     },
     {
@@ -5019,9 +5019,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.5KG",
-      "img": "/Image/catalog/p164_0_0000243_french-fries-9mm.jpeg",
+      "img": "/Image/catalog/p164_0_0000243_french-fries-9mm.webp",
       "images": [
-        "/Image/catalog/p164_0_0000243_french-fries-9mm.jpeg"
+        "/Image/catalog/p164_0_0000243_french-fries-9mm.webp"
       ]
     },
     {
@@ -5037,9 +5037,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2 Kg",
-      "img": "/Image/catalog/p163_rel_cheese-factory-mozzarella-cheese.jpg",
+      "img": "/Image/catalog/p163_rel_cheese-factory-mozzarella-cheese.webp",
       "images": [
-        "/Image/catalog/p163_rel_cheese-factory-mozzarella-cheese.jpg"
+        "/Image/catalog/p163_rel_cheese-factory-mozzarella-cheese.webp"
       ]
     },
     {
@@ -5055,9 +5055,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p162_0_0000240_craft-duplex-pizza-box-12-inch.jpeg",
+      "img": "/Image/catalog/p162_0_0000240_craft-duplex-pizza-box-12-inch.webp",
       "images": [
-        "/Image/catalog/p162_0_0000240_craft-duplex-pizza-box-12-inch.jpeg"
+        "/Image/catalog/p162_0_0000240_craft-duplex-pizza-box-12-inch.webp"
       ]
     },
     {
@@ -5073,9 +5073,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p161_rel_craft-duplex-pizza-box-10-inch-2.jpg",
+      "img": "/Image/catalog/p161_rel_craft-duplex-pizza-box-10-inch-2.webp",
       "images": [
-        "/Image/catalog/p161_rel_craft-duplex-pizza-box-10-inch-2.jpg"
+        "/Image/catalog/p161_rel_craft-duplex-pizza-box-10-inch-2.webp"
       ]
     },
     {
@@ -5091,9 +5091,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p160_0_0000238_craft-duplex-pizza-box-12-inch.jpeg",
+      "img": "/Image/catalog/p160_0_0000238_craft-duplex-pizza-box-12-inch.webp",
       "images": [
-        "/Image/catalog/p160_0_0000238_craft-duplex-pizza-box-12-inch.jpeg"
+        "/Image/catalog/p160_0_0000238_craft-duplex-pizza-box-12-inch.webp"
       ]
     },
     {
@@ -5109,9 +5109,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p159_0_0000235_craft-duplex-pizza-box-10-inch_550.jpeg",
+      "img": "/Image/catalog/p159_0_0000235_craft-duplex-pizza-box-10-inch_550.webp",
       "images": [
-        "/Image/catalog/p159_0_0000235_craft-duplex-pizza-box-10-inch_550.jpeg"
+        "/Image/catalog/p159_0_0000235_craft-duplex-pizza-box-10-inch_550.webp"
       ]
     },
     {
@@ -5127,9 +5127,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p158_0_0000234_craft-duplex-pizza-box-9-inch.jpeg",
+      "img": "/Image/catalog/p158_0_0000234_craft-duplex-pizza-box-9-inch.webp",
       "images": [
-        "/Image/catalog/p158_0_0000234_craft-duplex-pizza-box-9-inch.jpeg"
+        "/Image/catalog/p158_0_0000234_craft-duplex-pizza-box-9-inch.webp"
       ]
     },
     {
@@ -5145,9 +5145,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p157_0_0000233_craft-duplex-pizza-box.jpeg",
+      "img": "/Image/catalog/p157_0_0000233_craft-duplex-pizza-box.webp",
       "images": [
-        "/Image/catalog/p157_0_0000233_craft-duplex-pizza-box.jpeg"
+        "/Image/catalog/p157_0_0000233_craft-duplex-pizza-box.webp"
       ]
     },
     {
@@ -5163,9 +5163,9 @@
       "old": 0,
       "stock": 50,
       "weight": "390 GM",
-      "img": "/Image/catalog/p156_0_0000498_condensed-milk.jpeg",
+      "img": "/Image/catalog/p156_0_0000498_condensed-milk.webp",
       "images": [
-        "/Image/catalog/p156_0_0000498_condensed-milk.jpeg"
+        "/Image/catalog/p156_0_0000498_condensed-milk.webp"
       ]
     },
     {
@@ -5181,9 +5181,9 @@
       "old": 0,
       "stock": 50,
       "weight": "565gm",
-      "img": "/Image/catalog/p155_0_0000231_water-chestnuts.jpeg",
+      "img": "/Image/catalog/p155_0_0000231_water-chestnuts.webp",
       "images": [
-        "/Image/catalog/p155_0_0000231_water-chestnuts.jpeg"
+        "/Image/catalog/p155_0_0000231_water-chestnuts.webp"
       ]
     },
     {
@@ -5199,9 +5199,9 @@
       "old": 0,
       "stock": 50,
       "weight": "70g",
-      "img": "/Image/catalog/p154_0_0000230_bean-vermicelli.jpeg",
+      "img": "/Image/catalog/p154_0_0000230_bean-vermicelli.webp",
       "images": [
-        "/Image/catalog/p154_0_0000230_bean-vermicelli.jpeg"
+        "/Image/catalog/p154_0_0000230_bean-vermicelli.webp"
       ]
     },
     {
@@ -5217,9 +5217,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2550GM",
-      "img": "/Image/catalog/p153_0_0000229_casa-rinaldi-peeled-tomatoes.jpeg",
+      "img": "/Image/catalog/p153_0_0000229_casa-rinaldi-peeled-tomatoes.webp",
       "images": [
-        "/Image/catalog/p153_0_0000229_casa-rinaldi-peeled-tomatoes.jpeg"
+        "/Image/catalog/p153_0_0000229_casa-rinaldi-peeled-tomatoes.webp"
       ]
     },
     {
@@ -5235,9 +5235,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2500GM",
-      "img": "/Image/catalog/p152_0_0000228_casa-rinaldi-artichokes-in-brine.jpeg",
+      "img": "/Image/catalog/p152_0_0000228_casa-rinaldi-artichokes-in-brine.webp",
       "images": [
-        "/Image/catalog/p152_0_0000228_casa-rinaldi-artichokes-in-brine.jpeg"
+        "/Image/catalog/p152_0_0000228_casa-rinaldi-artichokes-in-brine.webp"
       ]
     },
     {
@@ -5253,9 +5253,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 KG",
-      "img": "/Image/catalog/p151_rel_viva-italia-oregano.jpg",
+      "img": "/Image/catalog/p151_rel_viva-italia-oregano.webp",
       "images": [
-        "/Image/catalog/p151_rel_viva-italia-oregano.jpg"
+        "/Image/catalog/p151_rel_viva-italia-oregano.webp"
       ]
     },
     {
@@ -5271,9 +5271,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400GM",
-      "img": "/Image/catalog/p149_0_0000224_sweet-paprika-powder.jpeg",
+      "img": "/Image/catalog/p149_0_0000224_sweet-paprika-powder.webp",
       "images": [
-        "/Image/catalog/p149_0_0000224_sweet-paprika-powder.jpeg"
+        "/Image/catalog/p149_0_0000224_sweet-paprika-powder.webp"
       ]
     },
     {
@@ -5289,9 +5289,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 gm",
-      "img": "/Image/catalog/p148_rel_royal-arm-tahina-sesame-seeds.jpg",
+      "img": "/Image/catalog/p148_rel_royal-arm-tahina-sesame-seeds.webp",
       "images": [
-        "/Image/catalog/p148_rel_royal-arm-tahina-sesame-seeds.jpg"
+        "/Image/catalog/p148_rel_royal-arm-tahina-sesame-seeds.webp"
       ]
     },
     {
@@ -5307,9 +5307,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p147_0_0000222_shiitake-mushroom-dried_550.jpeg",
+      "img": "/Image/catalog/p147_0_0000222_shiitake-mushroom-dried_550.webp",
       "images": [
-        "/Image/catalog/p147_0_0000222_shiitake-mushroom-dried_550.jpeg"
+        "/Image/catalog/p147_0_0000222_shiitake-mushroom-dried_550.webp"
       ]
     },
     {
@@ -5325,9 +5325,9 @@
       "old": 0,
       "stock": 50,
       "weight": "390 GM",
-      "img": "/Image/catalog/p146_0_0000219_hearts-of-artichokes.jpeg",
+      "img": "/Image/catalog/p146_0_0000219_hearts-of-artichokes.webp",
       "images": [
-        "/Image/catalog/p146_0_0000219_hearts-of-artichokes.jpeg"
+        "/Image/catalog/p146_0_0000219_hearts-of-artichokes.webp"
       ]
     },
     {
@@ -5343,9 +5343,9 @@
       "old": 0,
       "stock": 50,
       "weight": "920g",
-      "img": "/Image/catalog/p145_0_0000217_pitted-black-olives.jpeg",
+      "img": "/Image/catalog/p145_0_0000217_pitted-black-olives.webp",
       "images": [
-        "/Image/catalog/p145_0_0000217_pitted-black-olives.jpeg"
+        "/Image/catalog/p145_0_0000217_pitted-black-olives.webp"
       ]
     },
     {
@@ -5361,9 +5361,9 @@
       "old": 0,
       "stock": 50,
       "weight": "920g",
-      "img": "/Image/catalog/p144_0_0000218_pitted-green-olives.jpeg",
+      "img": "/Image/catalog/p144_0_0000218_pitted-green-olives.webp",
       "images": [
-        "/Image/catalog/p144_0_0000218_pitted-green-olives.jpeg"
+        "/Image/catalog/p144_0_0000218_pitted-green-olives.webp"
       ]
     },
     {
@@ -5379,9 +5379,9 @@
       "old": 0,
       "stock": 50,
       "weight": "700 G",
-      "img": "/Image/catalog/p143_rel_red-chilli-sauce.png",
+      "img": "/Image/catalog/p143_rel_red-chilli-sauce.webp",
       "images": [
-        "/Image/catalog/p143_rel_red-chilli-sauce.png"
+        "/Image/catalog/p143_rel_red-chilli-sauce.webp"
       ]
     },
     {
@@ -5397,9 +5397,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p141_0_0000210_hotel-slippers.png",
+      "img": "/Image/catalog/p141_0_0000210_hotel-slippers.webp",
       "images": [
-        "/Image/catalog/p141_0_0000210_hotel-slippers.png"
+        "/Image/catalog/p141_0_0000210_hotel-slippers.webp"
       ]
     },
     {
@@ -5415,9 +5415,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p140_0_0000209_shaving-kit.png",
+      "img": "/Image/catalog/p140_0_0000209_shaving-kit.webp",
       "images": [
-        "/Image/catalog/p140_0_0000209_shaving-kit.png"
+        "/Image/catalog/p140_0_0000209_shaving-kit.webp"
       ]
     },
     {
@@ -5883,9 +5883,9 @@
       "old": 0,
       "stock": 50,
       "weight": "320 ML",
-      "img": "/Image/catalog/p99_0_0000165_diet-coke.png",
+      "img": "/Image/catalog/p99_0_0000165_diet-coke.webp",
       "images": [
-        "/Image/catalog/p99_0_0000165_diet-coke.png"
+        "/Image/catalog/p99_0_0000165_diet-coke.webp"
       ]
     },
     {
@@ -5901,9 +5901,9 @@
       "old": 0,
       "stock": 50,
       "weight": "20ml",
-      "img": "/Image/catalog/p98_0_0000164_body-lotion.png",
+      "img": "/Image/catalog/p98_0_0000164_body-lotion.webp",
       "images": [
-        "/Image/catalog/p98_0_0000164_body-lotion.png"
+        "/Image/catalog/p98_0_0000164_body-lotion.webp"
       ]
     },
     {
@@ -5919,9 +5919,9 @@
       "old": 0,
       "stock": 50,
       "weight": "20ml",
-      "img": "/Image/catalog/p96_0_0000163_bath-gelshower-gel.png",
+      "img": "/Image/catalog/p96_0_0000163_bath-gelshower-gel.webp",
       "images": [
-        "/Image/catalog/p96_0_0000163_bath-gelshower-gel.png"
+        "/Image/catalog/p96_0_0000163_bath-gelshower-gel.webp"
       ]
     },
     {
@@ -5937,9 +5937,9 @@
       "old": 0,
       "stock": 50,
       "weight": "20ml",
-      "img": "/Image/catalog/p95_0_0000162_conditioner_550.png",
+      "img": "/Image/catalog/p95_0_0000162_conditioner_550.webp",
       "images": [
-        "/Image/catalog/p95_0_0000162_conditioner_550.png"
+        "/Image/catalog/p95_0_0000162_conditioner_550.webp"
       ]
     },
     {
@@ -5955,9 +5955,9 @@
       "old": 0,
       "stock": 50,
       "weight": "15 gm",
-      "img": "/Image/catalog/p94_0_0000561_soap.jpeg",
+      "img": "/Image/catalog/p94_0_0000561_soap.webp",
       "images": [
-        "/Image/catalog/p94_0_0000561_soap.jpeg"
+        "/Image/catalog/p94_0_0000561_soap.webp"
       ]
     },
     {
@@ -5973,9 +5973,9 @@
       "old": 0,
       "stock": 50,
       "weight": "20ml",
-      "img": "/Image/catalog/p93_rel_shampoo.png",
+      "img": "/Image/catalog/p93_rel_shampoo.webp",
       "images": [
-        "/Image/catalog/p93_rel_shampoo.png"
+        "/Image/catalog/p93_rel_shampoo.webp"
       ]
     },
     {
@@ -5991,9 +5991,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p92_0_0000906_dental-kit-with-paste.jpeg",
+      "img": "/Image/catalog/p92_0_0000906_dental-kit-with-paste.webp",
       "images": [
-        "/Image/catalog/p92_0_0000906_dental-kit-with-paste.jpeg"
+        "/Image/catalog/p92_0_0000906_dental-kit-with-paste.webp"
       ]
     },
     {
@@ -6009,9 +6009,9 @@
       "old": 0,
       "stock": 50,
       "weight": "660ML",
-      "img": "/Image/catalog/p91_0_0000446_aluminum-foil-container.jpeg",
+      "img": "/Image/catalog/p91_0_0000446_aluminum-foil-container.webp",
       "images": [
-        "/Image/catalog/p91_0_0000446_aluminum-foil-container.jpeg"
+        "/Image/catalog/p91_0_0000446_aluminum-foil-container.webp"
       ]
     },
     {
@@ -6027,9 +6027,9 @@
       "old": 0,
       "stock": 50,
       "weight": "450ML",
-      "img": "/Image/catalog/p90_0_0000447_aluminum-foil-container.jpeg",
+      "img": "/Image/catalog/p90_0_0000447_aluminum-foil-container.webp",
       "images": [
-        "/Image/catalog/p90_0_0000447_aluminum-foil-container.jpeg"
+        "/Image/catalog/p90_0_0000447_aluminum-foil-container.webp"
       ]
     },
     {
@@ -6045,9 +6045,9 @@
       "old": 0,
       "stock": 50,
       "weight": "970gm",
-      "img": "/Image/catalog/p89_rel_cocktail-onion.png",
+      "img": "/Image/catalog/p89_rel_cocktail-onion.webp",
       "images": [
-        "/Image/catalog/p89_rel_cocktail-onion.png"
+        "/Image/catalog/p89_rel_cocktail-onion.webp"
       ]
     },
     {
@@ -6063,9 +6063,9 @@
       "old": 0,
       "stock": 50,
       "weight": "190ML",
-      "img": "/Image/catalog/p88_0_0000154_rose-water.png",
+      "img": "/Image/catalog/p88_0_0000154_rose-water.webp",
       "images": [
-        "/Image/catalog/p88_0_0000154_rose-water.png"
+        "/Image/catalog/p88_0_0000154_rose-water.webp"
       ]
     },
     {
@@ -6081,9 +6081,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p87_0_0000472_feta-cheese_550.jpeg",
+      "img": "/Image/catalog/p87_0_0000472_feta-cheese_550.webp",
       "images": [
-        "/Image/catalog/p87_0_0000472_feta-cheese_550.jpeg"
+        "/Image/catalog/p87_0_0000472_feta-cheese_550.webp"
       ]
     },
     {
@@ -6099,9 +6099,9 @@
       "old": 0,
       "stock": 50,
       "weight": "190ML",
-      "img": "/Image/catalog/p86_rel_kewra-water.png",
+      "img": "/Image/catalog/p86_rel_kewra-water.webp",
       "images": [
-        "/Image/catalog/p86_rel_kewra-water.png"
+        "/Image/catalog/p86_rel_kewra-water.webp"
       ]
     },
     {
@@ -6117,9 +6117,9 @@
       "old": 630,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p84_0_0000149_pasta-penne-rigati-divella.png",
+      "img": "/Image/catalog/p84_0_0000149_pasta-penne-rigati-divella.webp",
       "images": [
-        "/Image/catalog/p84_0_0000149_pasta-penne-rigati-divella.png"
+        "/Image/catalog/p84_0_0000149_pasta-penne-rigati-divella.webp"
       ]
     },
     {
@@ -6135,9 +6135,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1KG",
-      "img": "/Image/catalog/p83_0_0000611_sugar-dark-brown.jpeg",
+      "img": "/Image/catalog/p83_0_0000611_sugar-dark-brown.webp",
       "images": [
-        "/Image/catalog/p83_0_0000611_sugar-dark-brown.jpeg"
+        "/Image/catalog/p83_0_0000611_sugar-dark-brown.webp"
       ]
     },
     {
@@ -6153,9 +6153,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1KG",
-      "img": "/Image/catalog/p82_0_0000146_instant-cocoa-drink-vanhouten.png",
+      "img": "/Image/catalog/p82_0_0000146_instant-cocoa-drink-vanhouten.webp",
       "images": [
-        "/Image/catalog/p82_0_0000146_instant-cocoa-drink-vanhouten.png"
+        "/Image/catalog/p82_0_0000146_instant-cocoa-drink-vanhouten.webp"
       ]
     },
     {
@@ -6171,9 +6171,9 @@
       "old": 325,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p81_0_0000147_pasta-spaghettidivella_550.png",
+      "img": "/Image/catalog/p81_0_0000147_pasta-spaghettidivella_550.webp",
       "images": [
-        "/Image/catalog/p81_0_0000147_pasta-spaghettidivella_550.png"
+        "/Image/catalog/p81_0_0000147_pasta-spaghettidivella_550.webp"
       ]
     },
     {
@@ -6189,9 +6189,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p79_0_0000143_foster-clarks-chocodrink.png",
+      "img": "/Image/catalog/p79_0_0000143_foster-clarks-chocodrink.webp",
       "images": [
-        "/Image/catalog/p79_0_0000143_foster-clarks-chocodrink.png"
+        "/Image/catalog/p79_0_0000143_foster-clarks-chocodrink.webp"
       ]
     },
     {
@@ -6207,9 +6207,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p78_0_0000142_bhanbhori-gherkin.png",
+      "img": "/Image/catalog/p78_0_0000142_bhanbhori-gherkin.webp",
       "images": [
-        "/Image/catalog/p78_0_0000142_bhanbhori-gherkin.png"
+        "/Image/catalog/p78_0_0000142_bhanbhori-gherkin.webp"
       ]
     },
     {
@@ -6225,9 +6225,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1KG",
-      "img": "/Image/catalog/p77_0_0000896_cocoa-powder-vanhouten.jpeg",
+      "img": "/Image/catalog/p77_0_0000896_cocoa-powder-vanhouten.webp",
       "images": [
-        "/Image/catalog/p77_0_0000896_cocoa-powder-vanhouten.jpeg"
+        "/Image/catalog/p77_0_0000896_cocoa-powder-vanhouten.webp"
       ]
     },
     {
@@ -6243,9 +6243,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p76_0_0000139_pasta-farfalle.png",
+      "img": "/Image/catalog/p76_0_0000139_pasta-farfalle.webp",
       "images": [
-        "/Image/catalog/p76_0_0000139_pasta-farfalle.png"
+        "/Image/catalog/p76_0_0000139_pasta-farfalle.webp"
       ]
     },
     {
@@ -6261,9 +6261,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1KG",
-      "img": "/Image/catalog/p75_0_0000452_icing-sugar_550.jpeg",
+      "img": "/Image/catalog/p75_0_0000452_icing-sugar_550.webp",
       "images": [
-        "/Image/catalog/p75_0_0000452_icing-sugar_550.jpeg"
+        "/Image/catalog/p75_0_0000452_icing-sugar_550.webp"
       ]
     },
     {
@@ -6279,9 +6279,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p74_rel_refined-sugar.jpg",
+      "img": "/Image/catalog/p74_rel_refined-sugar.webp",
       "images": [
-        "/Image/catalog/p74_rel_refined-sugar.jpg"
+        "/Image/catalog/p74_rel_refined-sugar.webp"
       ]
     },
     {
@@ -6297,9 +6297,9 @@
       "old": 0,
       "stock": 50,
       "weight": "2.65 kg",
-      "img": "/Image/catalog/p73_0_0000137_mushroom-whole.png",
+      "img": "/Image/catalog/p73_0_0000137_mushroom-whole.webp",
       "images": [
-        "/Image/catalog/p73_0_0000137_mushroom-whole.png"
+        "/Image/catalog/p73_0_0000137_mushroom-whole.webp"
       ]
     },
     {
@@ -6315,9 +6315,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850 gm",
-      "img": "/Image/catalog/p72_0_0000136_cherry-red-in-syrup.png",
+      "img": "/Image/catalog/p72_0_0000136_cherry-red-in-syrup.webp",
       "images": [
-        "/Image/catalog/p72_0_0000136_cherry-red-in-syrup.png"
+        "/Image/catalog/p72_0_0000136_cherry-red-in-syrup.webp"
       ]
     },
     {
@@ -6333,9 +6333,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400ML",
-      "img": "/Image/catalog/p71_0_0000135_bhanbhori-coconut-cream.png",
+      "img": "/Image/catalog/p71_0_0000135_bhanbhori-coconut-cream.webp",
       "images": [
-        "/Image/catalog/p71_0_0000135_bhanbhori-coconut-cream.png"
+        "/Image/catalog/p71_0_0000135_bhanbhori-coconut-cream.webp"
       ]
     },
     {
@@ -6351,9 +6351,9 @@
       "old": 0,
       "stock": 50,
       "weight": "350 gm",
-      "img": "/Image/catalog/p70_0_0000134_sliced-jalapeno.png",
+      "img": "/Image/catalog/p70_0_0000134_sliced-jalapeno.webp",
       "images": [
-        "/Image/catalog/p70_0_0000134_sliced-jalapeno.png"
+        "/Image/catalog/p70_0_0000134_sliced-jalapeno.webp"
       ]
     },
     {
@@ -6369,9 +6369,9 @@
       "old": 0,
       "stock": 50,
       "weight": "887ML",
-      "img": "/Image/catalog/p68_0_0000132_mayonnaise.png",
+      "img": "/Image/catalog/p68_0_0000132_mayonnaise.webp",
       "images": [
-        "/Image/catalog/p68_0_0000132_mayonnaise.png"
+        "/Image/catalog/p68_0_0000132_mayonnaise.webp"
       ]
     },
     {
@@ -6405,9 +6405,9 @@
       "old": 0,
       "stock": 50,
       "weight": "510G",
-      "img": "/Image/catalog/p66_0_0000129_bbq-sauce.png",
+      "img": "/Image/catalog/p66_0_0000129_bbq-sauce.webp",
       "images": [
-        "/Image/catalog/p66_0_0000129_bbq-sauce.png"
+        "/Image/catalog/p66_0_0000129_bbq-sauce.webp"
       ]
     },
     {
@@ -6423,9 +6423,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1Ltr",
-      "img": "/Image/catalog/p64_0_0000344_kikkoman-soy-sauce.png",
+      "img": "/Image/catalog/p64_0_0000344_kikkoman-soy-sauce.webp",
       "images": [
-        "/Image/catalog/p64_0_0000344_kikkoman-soy-sauce.png"
+        "/Image/catalog/p64_0_0000344_kikkoman-soy-sauce.webp"
       ]
     },
     {
@@ -6441,9 +6441,9 @@
       "old": 0,
       "stock": 50,
       "weight": "660G",
-      "img": "/Image/catalog/p63_0_0000127_sriracha-chilli-sauce-roza.png",
+      "img": "/Image/catalog/p63_0_0000127_sriracha-chilli-sauce-roza.webp",
       "images": [
-        "/Image/catalog/p63_0_0000127_sriracha-chilli-sauce-roza.png"
+        "/Image/catalog/p63_0_0000127_sriracha-chilli-sauce-roza.webp"
       ]
     },
     {
@@ -6459,9 +6459,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p61_0_0000702_orsini-olive-oil-pomace_550.jpeg",
+      "img": "/Image/catalog/p61_0_0000702_orsini-olive-oil-pomace_550.webp",
       "images": [
-        "/Image/catalog/p61_0_0000702_orsini-olive-oil-pomace_550.jpeg"
+        "/Image/catalog/p61_0_0000702_orsini-olive-oil-pomace_550.webp"
       ]
     },
     {
@@ -6477,9 +6477,9 @@
       "old": 0,
       "stock": 50,
       "weight": "430ML",
-      "img": "/Image/catalog/p60_rel_sesame-oil.png",
+      "img": "/Image/catalog/p60_rel_sesame-oil.webp",
       "images": [
-        "/Image/catalog/p60_rel_sesame-oil.png"
+        "/Image/catalog/p60_rel_sesame-oil.webp"
       ]
     },
     {
@@ -6495,9 +6495,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640ml",
-      "img": "/Image/catalog/p59_0_0000123_piu-bella-superior-light-soy-sauce-.png",
+      "img": "/Image/catalog/p59_0_0000123_piu-bella-superior-light-soy-sauce-.webp",
       "images": [
-        "/Image/catalog/p59_0_0000123_piu-bella-superior-light-soy-sauce-.png"
+        "/Image/catalog/p59_0_0000123_piu-bella-superior-light-soy-sauce-.webp"
       ]
     },
     {
@@ -6513,9 +6513,9 @@
       "old": 485,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p58_0_0000122_pasta-fettuccinedivella.png",
+      "img": "/Image/catalog/p58_0_0000122_pasta-fettuccinedivella.webp",
       "images": [
-        "/Image/catalog/p58_0_0000122_pasta-fettuccinedivella.png"
+        "/Image/catalog/p58_0_0000122_pasta-fettuccinedivella.webp"
       ]
     },
     {
@@ -6531,9 +6531,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500G",
-      "img": "/Image/catalog/p56_0_0000117_pasta-lasagne-divella_550.png",
+      "img": "/Image/catalog/p56_0_0000117_pasta-lasagne-divella_550.webp",
       "images": [
-        "/Image/catalog/p56_0_0000117_pasta-lasagne-divella_550.png"
+        "/Image/catalog/p56_0_0000117_pasta-lasagne-divella_550.webp"
       ]
     },
     {
@@ -6549,9 +6549,9 @@
       "old": 0,
       "stock": 50,
       "weight": "200G",
-      "img": "/Image/catalog/p55_0_0000625_lady-fingers-biscuits.png",
+      "img": "/Image/catalog/p55_0_0000625_lady-fingers-biscuits.webp",
       "images": [
-        "/Image/catalog/p55_0_0000625_lady-fingers-biscuits.png"
+        "/Image/catalog/p55_0_0000625_lady-fingers-biscuits.webp"
       ]
     },
     {
@@ -6567,9 +6567,9 @@
       "old": 0,
       "stock": 50,
       "weight": "830 gm",
-      "img": "/Image/catalog/p53_0_0000114_tomato-paste.png",
+      "img": "/Image/catalog/p53_0_0000114_tomato-paste.webp",
       "images": [
-        "/Image/catalog/p53_0_0000114_tomato-paste.png"
+        "/Image/catalog/p53_0_0000114_tomato-paste.webp"
       ]
     },
     {
@@ -6585,9 +6585,9 @@
       "old": 0,
       "stock": 50,
       "weight": "567G",
-      "img": "/Image/catalog/p52_0_0000113_water-chestnut.png",
+      "img": "/Image/catalog/p52_0_0000113_water-chestnut.webp",
       "images": [
-        "/Image/catalog/p52_0_0000113_water-chestnut.png"
+        "/Image/catalog/p52_0_0000113_water-chestnut.webp"
       ]
     },
     {
@@ -6603,9 +6603,9 @@
       "old": 0,
       "stock": 50,
       "weight": "640ML",
-      "img": "/Image/catalog/p47_0_0000108_piu-bella-superior-dark-soy-sauce.png",
+      "img": "/Image/catalog/p47_0_0000108_piu-bella-superior-dark-soy-sauce.webp",
       "images": [
-        "/Image/catalog/p47_0_0000108_piu-bella-superior-dark-soy-sauce.png"
+        "/Image/catalog/p47_0_0000108_piu-bella-superior-dark-soy-sauce.webp"
       ]
     },
     {
@@ -6621,9 +6621,9 @@
       "old": 0,
       "stock": 50,
       "weight": "600ML",
-      "img": "/Image/catalog/p46_0_0000107_oyster-sauce.png",
+      "img": "/Image/catalog/p46_0_0000107_oyster-sauce.webp",
       "images": [
-        "/Image/catalog/p46_0_0000107_oyster-sauce.png"
+        "/Image/catalog/p46_0_0000107_oyster-sauce.webp"
       ]
     },
     {
@@ -6675,9 +6675,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000G",
-      "img": "/Image/catalog/p43_0_0000101_red-curry-paste.png",
+      "img": "/Image/catalog/p43_0_0000101_red-curry-paste.webp",
       "images": [
-        "/Image/catalog/p43_0_0000101_red-curry-paste.png"
+        "/Image/catalog/p43_0_0000101_red-curry-paste.webp"
       ]
     },
     {
@@ -6693,9 +6693,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400G",
-      "img": "/Image/catalog/p39_0_0000095_chick-peas-classic.png",
+      "img": "/Image/catalog/p39_0_0000095_chick-peas-classic.webp",
       "images": [
-        "/Image/catalog/p39_0_0000095_chick-peas-classic.png"
+        "/Image/catalog/p39_0_0000095_chick-peas-classic.webp"
       ]
     },
     {
@@ -6711,9 +6711,9 @@
       "old": 115,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p38_0_0000918_hotel-guest-toiletries-amenities.jpeg",
+      "img": "/Image/catalog/p38_0_0000918_hotel-guest-toiletries-amenities.webp",
       "images": [
-        "/Image/catalog/p38_0_0000918_hotel-guest-toiletries-amenities.jpeg"
+        "/Image/catalog/p38_0_0000918_hotel-guest-toiletries-amenities.webp"
       ]
     },
     {
@@ -6729,9 +6729,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p37_0_0000759_vanhouten-dark-chocolate-compound.jpeg",
+      "img": "/Image/catalog/p37_0_0000759_vanhouten-dark-chocolate-compound.webp",
       "images": [
-        "/Image/catalog/p37_0_0000759_vanhouten-dark-chocolate-compound.jpeg"
+        "/Image/catalog/p37_0_0000759_vanhouten-dark-chocolate-compound.webp"
       ]
     },
     {
@@ -6747,9 +6747,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p36_0_0000085_chocolate-white-compound-vanleer.jpeg",
+      "img": "/Image/catalog/p36_0_0000085_chocolate-white-compound-vanleer.webp",
       "images": [
-        "/Image/catalog/p36_0_0000085_chocolate-white-compound-vanleer.jpeg"
+        "/Image/catalog/p36_0_0000085_chocolate-white-compound-vanleer.webp"
       ]
     },
     {
@@ -6765,9 +6765,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 kg",
-      "img": "/Image/catalog/p35_0_0000829_vanhouten-white-chocolate.jpeg",
+      "img": "/Image/catalog/p35_0_0000829_vanhouten-white-chocolate.webp",
       "images": [
-        "/Image/catalog/p35_0_0000829_vanhouten-white-chocolate.jpeg"
+        "/Image/catalog/p35_0_0000829_vanhouten-white-chocolate.webp"
       ]
     },
     {
@@ -6783,9 +6783,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500 g",
-      "img": "/Image/catalog/p34_0_0000084_chocolate-dark-compound-vanleer.jpeg",
+      "img": "/Image/catalog/p34_0_0000084_chocolate-dark-compound-vanleer.webp",
       "images": [
-        "/Image/catalog/p34_0_0000084_chocolate-dark-compound-vanleer.jpeg"
+        "/Image/catalog/p34_0_0000084_chocolate-dark-compound-vanleer.webp"
       ]
     },
     {
@@ -6801,9 +6801,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p33_0_0000458_instant-dry-yeast_550.jpeg",
+      "img": "/Image/catalog/p33_0_0000458_instant-dry-yeast_550.webp",
       "images": [
-        "/Image/catalog/p33_0_0000458_instant-dry-yeast_550.jpeg"
+        "/Image/catalog/p33_0_0000458_instant-dry-yeast_550.webp"
       ]
     },
     {
@@ -6819,9 +6819,9 @@
       "old": 0,
       "stock": 50,
       "weight": "730 g",
-      "img": "/Image/catalog/p32_rel_sweet-chilli-sauce.jpg",
+      "img": "/Image/catalog/p32_rel_sweet-chilli-sauce.webp",
       "images": [
-        "/Image/catalog/p32_rel_sweet-chilli-sauce.jpg"
+        "/Image/catalog/p32_rel_sweet-chilli-sauce.webp"
       ]
     },
     {
@@ -6837,9 +6837,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1000g",
-      "img": "/Image/catalog/p31_0_0000083_green-curry-paste.jpeg",
+      "img": "/Image/catalog/p31_0_0000083_green-curry-paste.webp",
       "images": [
-        "/Image/catalog/p31_0_0000083_green-curry-paste.jpeg"
+        "/Image/catalog/p31_0_0000083_green-curry-paste.webp"
       ]
     },
     {
@@ -6855,9 +6855,9 @@
       "old": 0,
       "stock": 50,
       "weight": "445g",
-      "img": "/Image/catalog/p29_0_0000081_sriracha-chilli-sauce.jpeg",
+      "img": "/Image/catalog/p29_0_0000081_sriracha-chilli-sauce.webp",
       "images": [
-        "/Image/catalog/p29_0_0000081_sriracha-chilli-sauce.jpeg"
+        "/Image/catalog/p29_0_0000081_sriracha-chilli-sauce.webp"
       ]
     },
     {
@@ -6873,9 +6873,9 @@
       "old": 0,
       "stock": 50,
       "weight": "750ml",
-      "img": "/Image/catalog/p28_0_0000080_perrier-water.jpeg",
+      "img": "/Image/catalog/p28_0_0000080_perrier-water.webp",
       "images": [
-        "/Image/catalog/p28_0_0000080_perrier-water.jpeg"
+        "/Image/catalog/p28_0_0000080_perrier-water.webp"
       ]
     },
     {
@@ -6891,9 +6891,9 @@
       "old": 0,
       "stock": 50,
       "weight": "330ml",
-      "img": "/Image/catalog/p27_0_0000078_perrier-water.jpeg",
+      "img": "/Image/catalog/p27_0_0000078_perrier-water.webp",
       "images": [
-        "/Image/catalog/p27_0_0000078_perrier-water.jpeg"
+        "/Image/catalog/p27_0_0000078_perrier-water.webp"
       ]
     },
     {
@@ -6909,9 +6909,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1.6 kg",
-      "img": "/Image/catalog/p26_0_0000074_food-wrapped.jpeg",
+      "img": "/Image/catalog/p26_0_0000074_food-wrapped.webp",
       "images": [
-        "/Image/catalog/p26_0_0000074_food-wrapped.jpeg"
+        "/Image/catalog/p26_0_0000074_food-wrapped.webp"
       ]
     },
     {
@@ -6927,9 +6927,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1Kg",
-      "img": "/Image/catalog/p25_0_0000934_rosemary.png",
+      "img": "/Image/catalog/p25_0_0000934_rosemary.webp",
       "images": [
-        "/Image/catalog/p25_0_0000934_rosemary.png"
+        "/Image/catalog/p25_0_0000934_rosemary.webp"
       ]
     },
     {
@@ -6945,9 +6945,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p22_0_0000070_basil-dry.jpeg",
+      "img": "/Image/catalog/p22_0_0000070_basil-dry.webp",
       "images": [
-        "/Image/catalog/p22_0_0000070_basil-dry.jpeg"
+        "/Image/catalog/p22_0_0000070_basil-dry.webp"
       ]
     },
     {
@@ -6963,9 +6963,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p21_0_0000069_sugar-free-gold.jpeg",
+      "img": "/Image/catalog/p21_0_0000069_sugar-free-gold.webp",
       "images": [
-        "/Image/catalog/p21_0_0000069_sugar-free-gold.jpeg"
+        "/Image/catalog/p21_0_0000069_sugar-free-gold.webp"
       ]
     },
     {
@@ -6981,9 +6981,9 @@
       "old": 0,
       "stock": 50,
       "weight": "170g",
-      "img": "/Image/catalog/p20_0_0000064_tuna-chunks_550.jpeg",
+      "img": "/Image/catalog/p20_0_0000064_tuna-chunks_550.webp",
       "images": [
-        "/Image/catalog/p20_0_0000064_tuna-chunks_550.jpeg"
+        "/Image/catalog/p20_0_0000064_tuna-chunks_550.webp"
       ]
     },
     {
@@ -6999,9 +6999,9 @@
       "old": 0,
       "stock": 50,
       "weight": "850g",
-      "img": "/Image/catalog/p19_0_0000061_pineapple-slices.jpeg",
+      "img": "/Image/catalog/p19_0_0000061_pineapple-slices.webp",
       "images": [
-        "/Image/catalog/p19_0_0000061_pineapple-slices.jpeg"
+        "/Image/catalog/p19_0_0000061_pineapple-slices.webp"
       ]
     },
     {
@@ -7017,9 +7017,9 @@
       "old": 0,
       "stock": 50,
       "weight": "60ml",
-      "img": "/Image/catalog/p18_0_0000060_tabasco-pepper-sauce_550.jpeg",
+      "img": "/Image/catalog/p18_0_0000060_tabasco-pepper-sauce_550.webp",
       "images": [
-        "/Image/catalog/p18_0_0000060_tabasco-pepper-sauce_550.jpeg"
+        "/Image/catalog/p18_0_0000060_tabasco-pepper-sauce_550.webp"
       ]
     },
     {
@@ -7035,9 +7035,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400 ml",
-      "img": "/Image/catalog/p17_0_0000058_coconut-milk.jpeg",
+      "img": "/Image/catalog/p17_0_0000058_coconut-milk.webp",
       "images": [
-        "/Image/catalog/p17_0_0000058_coconut-milk.jpeg"
+        "/Image/catalog/p17_0_0000058_coconut-milk.webp"
       ]
     },
     {
@@ -7053,9 +7053,9 @@
       "old": 0,
       "stock": 50,
       "weight": "370g",
-      "img": "/Image/catalog/p16_0_0000659_dijon-mustard-sauce.jpeg",
+      "img": "/Image/catalog/p16_0_0000659_dijon-mustard-sauce.webp",
       "images": [
-        "/Image/catalog/p16_0_0000659_dijon-mustard-sauce.jpeg"
+        "/Image/catalog/p16_0_0000659_dijon-mustard-sauce.webp"
       ]
     },
     {
@@ -7071,9 +7071,9 @@
       "old": 0,
       "stock": 50,
       "weight": "623g",
-      "img": "/Image/catalog/p15_0_0000831_chocolate-syrup-orient-garden.jpeg",
+      "img": "/Image/catalog/p15_0_0000831_chocolate-syrup-orient-garden.webp",
       "images": [
-        "/Image/catalog/p15_0_0000831_chocolate-syrup-orient-garden.jpeg"
+        "/Image/catalog/p15_0_0000831_chocolate-syrup-orient-garden.webp"
       ]
     },
     {
@@ -7089,9 +7089,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500ml",
-      "img": "/Image/catalog/p14_0_0000052_balsamic-vinegar_550.jpeg",
+      "img": "/Image/catalog/p14_0_0000052_balsamic-vinegar_550.webp",
       "images": [
-        "/Image/catalog/p14_0_0000052_balsamic-vinegar_550.jpeg"
+        "/Image/catalog/p14_0_0000052_balsamic-vinegar_550.webp"
       ]
     },
     {
@@ -7107,9 +7107,9 @@
       "old": 0,
       "stock": 50,
       "weight": "397g",
-      "img": "/Image/catalog/p13_0_0000049_mustard-paste.jpeg",
+      "img": "/Image/catalog/p13_0_0000049_mustard-paste.webp",
       "images": [
-        "/Image/catalog/p13_0_0000049_mustard-paste.jpeg"
+        "/Image/catalog/p13_0_0000049_mustard-paste.webp"
       ]
     },
     {
@@ -7161,9 +7161,9 @@
       "old": 0,
       "stock": 50,
       "weight": "400g",
-      "img": "/Image/catalog/p9_0_0000054_peach-ice-tea-drink.jpeg",
+      "img": "/Image/catalog/p9_0_0000054_peach-ice-tea-drink.webp",
       "images": [
-        "/Image/catalog/p9_0_0000054_peach-ice-tea-drink.jpeg"
+        "/Image/catalog/p9_0_0000054_peach-ice-tea-drink.webp"
       ]
     },
     {
@@ -7179,9 +7179,9 @@
       "old": 325,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p6_0_0000121_pasta-fusilli-divella_550.png",
+      "img": "/Image/catalog/p6_0_0000121_pasta-fusilli-divella_550.webp",
       "images": [
-        "/Image/catalog/p6_0_0000121_pasta-fusilli-divella_550.png"
+        "/Image/catalog/p6_0_0000121_pasta-fusilli-divella_550.webp"
       ]
     },
     {
@@ -7197,9 +7197,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1kg",
-      "img": "/Image/catalog/p5_0_0000067_peanut-butter.jpeg",
+      "img": "/Image/catalog/p5_0_0000067_peanut-butter.webp",
       "images": [
-        "/Image/catalog/p5_0_0000067_peanut-butter.jpeg"
+        "/Image/catalog/p5_0_0000067_peanut-butter.webp"
       ]
     },
     {
@@ -7215,9 +7215,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p413_0_0000766_truffle-flavored-extra-virgin-olive-oil-dressing.jpeg",
+      "img": "/Image/catalog/p413_0_0000766_truffle-flavored-extra-virgin-olive-oil-dressing.webp",
       "images": [
-        "/Image/catalog/p413_0_0000766_truffle-flavored-extra-virgin-olive-oil-dressing.jpeg"
+        "/Image/catalog/p413_0_0000766_truffle-flavored-extra-virgin-olive-oil-dressing.webp"
       ]
     },
     {
@@ -7233,9 +7233,9 @@
       "old": 0,
       "stock": 50,
       "weight": "500g",
-      "img": "/Image/catalog/p221_0_0000321_victoria-instant-dry-yeast.jpeg",
+      "img": "/Image/catalog/p221_0_0000321_victoria-instant-dry-yeast.webp",
       "images": [
-        "/Image/catalog/p221_0_0000321_victoria-instant-dry-yeast.jpeg"
+        "/Image/catalog/p221_0_0000321_victoria-instant-dry-yeast.webp"
       ]
     },
     {
@@ -7251,9 +7251,9 @@
       "old": 0,
       "stock": 50,
       "weight": "1 Kg",
-      "img": "/Image/catalog/p219_0_0000886_van-houten-dark-chocolate-465.jpeg",
+      "img": "/Image/catalog/p219_0_0000886_van-houten-dark-chocolate-465.webp",
       "images": [
-        "/Image/catalog/p219_0_0000886_van-houten-dark-chocolate-465.jpeg"
+        "/Image/catalog/p219_0_0000886_van-houten-dark-chocolate-465.webp"
       ]
     },
     {
@@ -7269,9 +7269,9 @@
       "old": 0,
       "stock": 50,
       "weight": "",
-      "img": "/Image/catalog/p255_0_0000400_shampoo-kimirica_550.jpeg",
+      "img": "/Image/catalog/p255_0_0000400_shampoo-kimirica_550.webp",
       "images": [
-        "/Image/catalog/p255_0_0000400_shampoo-kimirica_550.jpeg"
+        "/Image/catalog/p255_0_0000400_shampoo-kimirica_550.webp"
       ]
     },
     {
@@ -7287,9 +7287,9 @@
       "old": 0,
       "stock": 50,
       "weight": "825 G",
-      "img": "/Image/catalog/p142_0_0000212_dark-sauce.png",
+      "img": "/Image/catalog/p142_0_0000212_dark-sauce.webp",
       "images": [
-        "/Image/catalog/p142_0_0000212_dark-sauce.png"
+        "/Image/catalog/p142_0_0000212_dark-sauce.webp"
       ]
     }
   ]
