@@ -345,14 +345,8 @@ function WholesaleVideoSection() {
   return <RevealSection aria-label="Wholesale and bulk orders">
     <div className="video-banner" style={{ '--vb-bg': '#26421E' }}>
       <div className="video-banner-body">
-        <span className="video-banner-kicker">Retailers &amp; Cafes · Bulk Supply</span>
         <h2>Wholesale &amp; Bulk Orders Made Simple.</h2>
         <p>Stocking a retail store, cafe, or office pantry in Kathmandu Valley? Get direct supplier carton rates with fast dispatch.</p>
-        <ul className="video-banner-list">
-          <li><CheckIcon /> Carton &amp; bulk discounts</li>
-          <li><TruckIcon /> Flexible mixed-item orders</li>
-          <li><MessageCircle size={16} strokeWidth={1.8} /> Dedicated WhatsApp counter</li>
-        </ul>
         <div className="video-banner-acts">
           <motion.a className="btn btn-wa" whileTap={{ scale: 0.97 }} href="https://wa.me/9779801032139?text=Hello%20Annapurna%20Suppliers%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20bulk%20orders." target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Get Wholesale Quote</motion.a>
           <motion.a href="#products" className="btn" whileTap={{ scale: 0.97 }}>Browse Catalog <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" /></motion.a>
