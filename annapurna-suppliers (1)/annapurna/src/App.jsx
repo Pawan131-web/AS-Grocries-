@@ -22,6 +22,15 @@ const getWeight = p => {
   return m ? m[1] : '';
 };
 
+function EmptyCartArt() {
+  return <motion.svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.35 }}>
+    <circle cx="36" cy="36" r="34" fill="#EAF5EE" />
+    <motion.path d="M21 26h4l4 20h17l4-14H28" stroke="#1F7A4D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
+    <circle cx="31" cy="52" r="2.5" fill="#1F7A4D" />
+    <circle cx="44" cy="52" r="2.5" fill="#1F7A4D" />
+  </motion.svg>;
+}
+
 function PageLoader({ show }) {
   return <AnimatePresence>
     {show && <motion.div className="page-loader" role="status" aria-label="Loading Annapurna Suppliers" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
@@ -89,13 +98,13 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
       </div>
       <div className="acts" onClick={e => e.stopPropagation()}>
         {qty > 0 && onSetQty && onRemove ? (
-          <div className="card-stepper" aria-label={`Quantity for ${p.name}`}>
-            <button type="button" onClick={() => qty <= 1 ? onRemove(p.id) : onSetQty(p.id, qty - 1)} aria-label="Decrease quantity"><Minus size={14} /></button>
+          <motion.div className="card-stepper" layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.16 }} aria-label={`Quantity for ${p.name}`}>
+            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => qty <= 1 ? onRemove(p.id) : onSetQty(p.id, qty - 1)} aria-label="Decrease quantity"><Minus size={14} /></motion.button>
             <span>{qty}</span>
-            <button type="button" onClick={() => onSetQty(p.id, qty + 1)} aria-label="Increase quantity"><Plus size={14} /></button>
-          </div>
+            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => onSetQty(p.id, qty + 1)} aria-label="Increase quantity"><Plus size={14} /></motion.button>
+          </motion.div>
         ) : (
-          <motion.button type="button" className="btn sm" whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+          <motion.button type="button" className="btn sm" layout whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
         )}
       </div>
     </div>
@@ -407,7 +416,7 @@ function Products({ f, setF, ...pr }) {
       ) : list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
 }
 
-function Qty({ v, set, min = 1 }) { return <div className="qty"><button type="button" onClick={() => set(Math.max(min, v - 1))} aria-label="Decrease quantity">−</button><span aria-live="polite">{v}</span><button type="button" onClick={() => set(v + 1)} aria-label="Increase quantity">+</button></div> }
+function Qty({ v, set, min = 1 }) { return <div className="qty"><motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => set(Math.max(min, v - 1))} aria-label="Decrease quantity">−</motion.button><span aria-live="polite">{v}</span><motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => set(v + 1)} aria-label="Increase quantity">+</motion.button></div> }
 
 function Detail({ p, onAdd, onView, wish, onWish, cart, onSetQty, onRemove, onSay }) {
   const [q, setQ] = useState(1);
@@ -530,7 +539,7 @@ function CartDrawer({ open, onClose, cart, setQty, remove }) {
         <div className="cd-body">
           {!items.length ? (
             <div className="empty" style={{ padding: '48px 16px' }}>
-              <CartIcon size={44} />
+              <EmptyCartArt />
               <p>Your cart is empty.</p>
               <a className="btn sm" href="#products" onClick={onClose}>Start Shopping</a>
             </div>
@@ -570,7 +579,7 @@ function Cart({ cart, setQty, remove }) {
   );
   const waUrl = `https://wa.me/9779801032139?text=${waText}`;
   return <div className="wrap cart-wrap"><h1 className="pt">Shopping Cart</h1>
-    {!items.length ? <div className="empty"><div style={{ color: 'var(--muted)' }}><CartIcon size={56} /></div><p>Your cart is empty.</p><a className="btn" href="#products">Start Shopping</a></div> : <>
+    {!items.length ? <div className="empty"><EmptyCartArt /><p>Your cart is empty.</p><a className="btn" href="#products">Start Shopping</a></div> : <>
       <div className="cart-list">{items.map(({ p, n }) => <div className="row" key={p.id}><div className="img"><img src={p.img} alt={p.name} /></div><div><a href={'#product-' + p.id} className="row-title">{p.name}</a><div className="price">{rs(p.price)}</div><button type="button" className="row-remove" onClick={() => remove(p.id)}>Remove</button></div><Qty v={n} min={0} set={v => v < 1 ? remove(p.id) : setQty(p.id, v)} /></div>)}</div>
       <div className="cart-summary">
         <div className="cart-sub"><span>Subtotal</span><span>{rs(total)}</span></div>
@@ -660,11 +669,12 @@ function App() {
   const [f, setF] = useState({ q: '', cat: '', brand: '', max: 1050, sort: 'popular' });
   const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const [menu, setMenu] = useState(false), [cartOpen, setCartOpen] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1), [toast, setToast] = useState('');
   const [hq, setHq] = useState('');
   const openQv = p => { setQvQty(1); setQv(p); };
   useEffect(() => { const t = setTimeout(() => setLoading(false), 850); return () => clearTimeout(t); }, []);
-  useEffect(() => { const onS = () => setScrolled(window.scrollY > 8); addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
+  useEffect(() => { const onS = () => { setScrolled(window.scrollY > 8); setShowTop(window.scrollY > 400); }; addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
   useEffect(() => {
@@ -744,12 +754,15 @@ function App() {
     </nav>
     <main id="main">
       <AnimatePresence mode="wait">
-        <motion.div key={route} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <motion.div key={route} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
           {page}
         </motion.div>
       </AnimatePresence>
     </main><Footer />
     <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} setQty={setQty} remove={remove} />
+    <AnimatePresence>
+      {showTop && <motion.button type="button" className="back-top" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} whileTap={{ scale: 0.92 }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"><ArrowUp size={18} /></motion.button>}
+    </AnimatePresence>
     {qv && <div className="modal" role="dialog" aria-modal="true" aria-label={qv.name} onClick={() => setQv(null)}><div className="mbox" onClick={e => e.stopPropagation()}>
       <div className="img"><img src={qv.img} alt={qv.name} /></div>
       <div className="mbox-body"><span className="card-cat">{catName(qv.cat)} · {qv.brand}</span><h2 style={{ margin: 0 }}>{qv.name}</h2>
