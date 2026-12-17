@@ -4778,3 +4778,174 @@ body {
         grid-template-columns: 1fr 1fr;
     }
 }
+
+
+/* ==========================================================================
+   Cart Rework: Stepper, Toast Undo, PDP Cart States & Drawer Confirm
+   ========================================================================== */
+.srch-item {
+    justify-content: space-between;
+}
+
+.srch-item-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.srch-item-act {
+    flex-shrink: 0;
+}
+
+.srch-item-act .card-stepper {
+    width: 96px;
+    height: 32px;
+}
+
+.srch-item-act .card-stepper button {
+    width: 30px;
+}
+
+@media (max-width: 780px) {
+    .acts .btn,
+    .card-stepper,
+    .qty button {
+        min-height: 44px;
+        height: 44px;
+    }
+}
+
+.qty-input {
+    width: 44px;
+    text-align: center;
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--fg);
+}
+
+.pdp-in-cart-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #F5F4F1;
+    border: 1px solid #0B0B0C;
+    color: #0B0B0C;
+    font-size: 12.5px;
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+.pdp-in-cart-badge svg {
+    color: #E11D2E;
+}
+
+.pdp-line-total {
+    font-family: var(--font-heading);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fg);
+}
+
+.pdp-quick-adds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pdp-qchip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fg);
+    transition: border-color .15s, background .15s;
+}
+
+.pdp-qchip:hover:not(:disabled) {
+    border-color: #0B0B0C;
+    background: #F5F4F1;
+}
+
+.pdp-qchip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cd-head-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cd-clear-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E11D2E;
+}
+
+.cd-clear-btn:hover {
+    border-color: #E11D2E;
+    background: #FDEDEE;
+}
+
+.cd-confirm {
+    background: #FDEDEE;
+    border: 1px solid #E11D2E;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cd-confirm-acts {
+    display: flex;
+    gap: 8px;
+}
+
+.cd-issue {
+    font-size: 12px;
+    font-weight: 600;
+    color: #E11D2E;
+    margin-top: 4px;
+}
+
+.cd-issue button {
+    margin-left: 8px;
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    font-weight: 700;
+    color: #0B0B0C;
+}
+
+.toast-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast-undo {
+    background: #FFFFFF;
+    color: #0B0B0C;
+    border: 0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}

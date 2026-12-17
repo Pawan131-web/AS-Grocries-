@@ -2,9 +2,10 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {
   Search, ShoppingCart, Heart, Menu, Check, Truck, Shield,
-  MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp, ArrowRight
+  MessageCircle, Eye, Plus, Minus, X, Share2, Play, Pause, ChevronLeft, ChevronRight, ArrowUp, ArrowRight, Trash2
 } from 'lucide-react';
 import { rs, CATS, BRANDS, P, SLIDES, IMG, catName, load, save, go } from './data.js';
+import { useCart, cartKey } from './cartStore.jsx';
 
 const GRID_VARIANTS = {
   hidden: {},
@@ -72,10 +73,12 @@ function TruckIcon() { return <Truck size={16} strokeWidth={1.8} aria-hidden="tr
 
 function ShieldIcon() { return <Shield size={16} strokeWidth={1.8} aria-hidden="true" /> }
 
-/* Reusable product card with uniform image box, quick view on hover, and inline stepper */
-function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemove }) {
+/* Reusable product card reading directly from CartProvider */
+function Card({ p, onView, onWish, wish = [] }) {
+  const { getItemQty, addItem, increment, decrement } = useCart();
   const wished = wish.includes(p.id);
-  const qty = cart[p.id] || 0;
+  const qty = getItemQty(p.id);
+  const key = cartKey(p.id);
   const disc = p.old > p.price ? Math.round(((p.old - p.price) / p.old) * 100) : 0;
   const weight = getWeight(p);
   return <motion.article className="card" variants={CARD_VARIANTS} whileHover={{ y: -3 }} transition={{ duration: 0.2 }} onClick={() => go('product-' + p.id)}>
@@ -97,14 +100,14 @@ function Card({ p, onAdd, onView, onWish, wish = [], cart = {}, onSetQty, onRemo
         {p.old > p.price && <span className="old">{rs(p.old)}</span>}
       </div>
       <div className="acts" onClick={e => e.stopPropagation()}>
-        {qty > 0 && onSetQty && onRemove ? (
-          <motion.div className="card-stepper" layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.16 }} aria-label={`Quantity for ${p.name}`}>
-            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => qty <= 1 ? onRemove(p.id) : onSetQty(p.id, qty - 1)} aria-label="Decrease quantity"><Minus size={14} /></motion.button>
-            <span>{qty}</span>
-            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => onSetQty(p.id, qty + 1)} aria-label="Increase quantity"><Plus size={14} /></motion.button>
+        {qty > 0 ? (
+          <motion.div className="card-stepper" layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.15 }} aria-label={`Quantity for ${p.name}`}>
+            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => decrement(key)} aria-label={`Decrease quantity of ${p.name}`}><Minus size={14} /></motion.button>
+            <motion.span key={qty} initial={{ y: -5, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.14 }}>{qty}</motion.span>
+            <motion.button type="button" whileTap={{ scale: 0.86 }} onClick={() => increment(key)} aria-label={`Increase quantity of ${p.name}`}><Plus size={14} /></motion.button>
           </motion.div>
         ) : (
-          <motion.button type="button" className="btn sm dark" layout whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => onAdd(p.id)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
+          <motion.button type="button" className="btn sm dark" layout whileTap={{ scale: 0.97 }} disabled={!p.stock} onClick={() => addItem(p, 1)}>{p.stock ? 'Add to cart' : 'Sold out'}</motion.button>
         )}
       </div>
     </div>
