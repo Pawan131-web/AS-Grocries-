@@ -47,7 +47,7 @@ export const P = CATALOG.products.map((p, idx) => ({
     name: p.name,
     slug: p.slug,
     cat: p.cat,
-    brand: p.brand || 'Kathmandu Suppliers',
+    brand: p.brand || 'Annapurna Suppliers',
     price: p.price,
     old: p.old || 0,
     img: p.img,
