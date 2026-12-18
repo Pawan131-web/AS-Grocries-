@@ -469,6 +469,8 @@ function Products({ f, setF, ...pr }) {
   const { products, categories, catLabel } = useStorefront();
   const [inStockOnly, setInStockOnly] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState(24);
   const maxCatalogPrice = useMemo(() => Math.max(1050, Math.ceil(Math.max(0, ...products.map(p => p.price || 0)) / 500) * 500), [products]);
   const effectiveMax = f.max >= 25000 ? maxCatalogPrice : f.max;
   const brandList = useMemo(() => [...new Set(products.map(p => p.brand).filter(Boolean))].sort(), [products]);
@@ -476,6 +478,26 @@ function Products({ f, setF, ...pr }) {
     let l = products.filter(p => (!f.cat || p.cat === f.cat) && (!f.brand || p.brand === f.brand) && (!inStockOnly || p.stock > 0) && p.price <= effectiveMax && p.name.toLowerCase().includes(f.q.toLowerCase()));
     const s = { popular: (a, b) => b.pop - a.pop, 'price-asc': (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, newest: (a, b) => b.isNew - a.isNew || b.id - a.id }[f.sort]; return l.sort(s)
   }, [products, f, inStockOnly, effectiveMax]);
+  useEffect(() => { setPage(1); }, [f.q, f.cat, f.brand, f.max, f.sort, inStockOnly, perPage]);
+  const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * perPage;
+  const pagedList = useMemo(() => list.slice(startIdx, startIdx + perPage), [list, startIdx, perPage]);
+  const goToPage = p => {
+    const next = Math.max(1, Math.min(totalPages, p));
+    if (next === safePage) return;
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const pageNums = useMemo(() => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    const nums = [1];
+    if (safePage > 3) nums.push('...');
+    for (let i = Math.max(2, safePage - 1); i <= Math.min(totalPages - 1, safePage + 1); i++) nums.push(i);
+    if (safePage < totalPages - 2) nums.push('...');
+    nums.push(totalPages);
+    return nums;
+  }, [totalPages, safePage]);
   const u = (k, v) => { setBusy(true); setF({ ...f, [k]: v }); setTimeout(() => setBusy(false), 160); };
   return <div className="wrap"><div className="page-head"><h1 className="pt">{f.brand ? f.brand : f.cat ? catLabel(f.cat) : 'All Products'}</h1><span className="count-pill">{list.length} {list.length === 1 ? 'item' : 'items'}</span></div>
     <div className="shop"><aside className="filters" aria-label="Product filters">
@@ -486,9 +508,41 @@ function Products({ f, setF, ...pr }) {
       <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)} style={{ width: 'auto' }} /><span>In stock only</span></label>
       <label>Sort by<select value={f.sort} onChange={e => u('sort', e.target.value)}><option value="popular">Popularity</option><option value="newest">Newest arrivals</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
       <button type="button" className="btn alt sm" onClick={() => { setInStockOnly(false); setF({ q: '', cat: '', brand: '', max: maxCatalogPrice, sort: 'popular' }); }}>Reset filters</button></aside>
-      <div>{busy ? (
-        <div className="grid grid-shop">{Array.from({ length: 8 }).map((_, idx) => <div className="skel-card" key={idx}><div className="skel" style={{ aspectRatio: '1/1' }} /><div className="skel" style={{ height: 14, width: '75%' }} /><div className="skel" style={{ height: 14, width: '45%' }} /></div>)}</div>
-      ) : list.length ? <div className="grid grid-shop">{list.map(p => <Card key={p.id} p={p} {...pr} />)}</div> : <div className="empty">No products match your filters.</div>}</div></div></div>
+      <div>
+        {list.length > 0 && <div className="shop-meta">
+          <span>Showing <strong>{startIdx + 1}–{Math.min(startIdx + perPage, list.length)}</strong> of <strong>{list.length}</strong> products</span>
+          <label className="shop-per-page">Per page
+            <select value={perPage} onChange={e => setPerPage(+e.target.value)} aria-label="Products per page">
+              <option value={12}>12</option>
+              <option value={24}>24</option>
+              <option value={48}>48</option>
+              <option value={96}>96</option>
+            </select>
+          </label>
+        </div>}
+        {busy ? (
+          <div className="grid grid-shop">{Array.from({ length: 8 }).map((_, idx) => <div className="skel-card" key={idx}><div className="skel" style={{ aspectRatio: '1/1' }} /><div className="skel" style={{ height: 14, width: '75%' }} /><div className="skel" style={{ height: 14, width: '45%' }} /></div>)}</div>
+        ) : pagedList.length ? <>
+          <div className="grid grid-shop">{pagedList.map(p => <Card key={p.id} p={p} {...pr} />)}</div>
+          {totalPages > 1 && <nav className="shop-pagi" aria-label="Product pagination">
+            <button type="button" className="pagi-btn pagi-nav" disabled={safePage <= 1} onClick={() => goToPage(safePage - 1)} aria-label="Previous page">
+              <ChevronLeft size={16} strokeWidth={2} /> Prev
+            </button>
+            <div className="pagi-pages">
+              {pageNums.map((n, idx) => n === '...' ? (
+                <span key={`e-${idx}`} className="pagi-ellipsis" aria-hidden="true">…</span>
+              ) : (
+                <button key={n} type="button" className={`pagi-btn${n === safePage ? ' active' : ''}`} onClick={() => goToPage(n)} aria-current={n === safePage ? 'page' : undefined}>
+                  {n}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="pagi-btn pagi-nav" disabled={safePage >= totalPages} onClick={() => goToPage(safePage + 1)} aria-label="Next page">
+              Next <ChevronRight size={16} strokeWidth={2} />
+            </button>
+          </nav>}
+        </> : <div className="empty">No products match your filters.</div>}
+      </div></div></div>
 }
 
 function Qty({ v, set, min = 1, max = 999, label = 'item', onDec, onInc }) {
