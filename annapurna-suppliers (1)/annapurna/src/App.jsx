@@ -74,12 +74,12 @@ const LazyAdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 const GRID_VARIANTS = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.055 } }
+  show: { transition: { staggerChildren: 0.09 } }
 };
 
 const CARD_VARIANTS = {
-  hidden: { opacity: 0.15, y: 22, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } }
+  hidden: { opacity: 0.1, y: 26, scale: 0.97 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } }
 };
 
 const getWeight = p => {
@@ -113,7 +113,7 @@ function PageLoader({ show }) {
 }
 
 function RevealSection({ children, className = 's', ...rest }) {
-  return <motion.section className={className} initial={{ opacity: 0.15, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.01, margin: '40px 0px' }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }} {...rest}>{children}</motion.section>;
+  return <motion.section className={className} initial={{ opacity: 0.1, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.01, margin: '40px 0px' }} transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }} {...rest}>{children}</motion.section>;
 }
 
 /* Brand logo with light (footer) and dark (header) variants */
