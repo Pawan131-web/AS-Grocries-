@@ -48,6 +48,9 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: env(safe-area-inset-top, 0px);
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
 }
 
 body {
@@ -58,7 +61,15 @@ body {
     font-size: var(--text-base);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+}
+
+#root,
+main {
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 h1,
@@ -5322,4 +5333,22 @@ body {
   text-align: center;
   color: var(--text-muted);
   font-weight: 600;
+}
+
+
+/* Mobile horizontal stability lock */
+.wrap,
+.s,
+.hero-wrap,
+.promo-tpl,
+.video-banner,
+.trust-strip,
+.shop,
+.grid {
+  max-width: 100%;
+}
+.promo-tpl,
+.video-banner,
+.hero-wrap {
+  overflow: hidden;
 }
