@@ -118,7 +118,10 @@ function RevealSection({ children, className = 's', ...rest }) {
 
 /* Brand logo with light (footer) and dark (header) variants */
 function Logo({ variant = 'dark' }) {
-  return <a href="#home" className={`logo logo-${variant}`} aria-label="Annapurna Suppliers home">
+  return <a href="#home" className={`logo logo-${variant}`} aria-label="Annapurna Suppliers home" onClick={e => {
+    if ((location.hash.slice(1) || 'home') === 'home') e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }}>
     <img src="/Image/logo-transparent.webp" alt="Annapurna Suppliers logo" className="logo-mark" />
     <span className="logo-text">
       <strong>ANNAPURNA</strong>
@@ -1089,7 +1092,12 @@ function StorefrontApp() {
   const [menu, setMenu] = useState(false), [cartOpen, setCartOpen] = useState(false), [qv, setQv] = useState(null), [qvQty, setQvQty] = useState(1);
   const [hq, setHq] = useState('');
   const openQv = p => { setQvQty(1); setQv(p); };
-  useEffect(() => { const t = setTimeout(() => setLoading(false), 600); return () => clearTimeout(t); }, []);
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    const t = setTimeout(() => setLoading(false), 600);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => { const onS = () => { setScrolled(window.scrollY > 8); setShowTop(window.scrollY > 400); }; addEventListener('scroll', onS, { passive: true }); return () => removeEventListener('scroll', onS); }, []);
   useEffect(() => { const h = () => { setRoute(location.hash.slice(1) || 'home'); setMenu(false); setCartOpen(false); window.scrollTo(0, 0) }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') { setMenu(false); setCartOpen(false); setQv(null); } }; addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey) }, []);
