@@ -9,8 +9,42 @@ import { useCart, cartKey } from './cartStore.jsx';
 import { useStorefront } from './storefrontData.jsx';
 import { ThemeToggle, ThemePills } from './theme.jsx';
 
+function openWhatsAppUrl(url) {
+  const w = window.open(url, '_blank');
+  if (w) {
+    try { w.opener = null; } catch {}
+  } else {
+    window.location.href = url;
+  }
+}
+
 async function submitWhatsAppOrder({ items, subtotal, customerName, phone, area, address, note, couponCode, whatsappNumber = '9779801032139' }) {
-  const win = window.open('', '_blank', 'noopener,noreferrer');
+  const buildWaUrl = (orderNumber, finalTotal, disc) => {
+    const lines = [
+      orderNumber ? `Hello Annapurna Suppliers, I would like to place an order (Order #${orderNumber}):` : 'Hello Annapurna Suppliers, I would like to place an order:',
+      '',
+      ...items.map(it => `- ${it.name} x ${it.quantity} (${rs(it.price * it.quantity)})`)
+    ];
+    if (disc > 0) lines.push('', `Coupon Discount: -${rs(disc)}`);
+    lines.push('', `Grand Total: ${rs(finalTotal)}`);
+    if (customerName && customerName.trim()) lines.push(`Name: ${customerName.trim()}`);
+    if (phone && phone.trim()) lines.push(`Phone: ${phone.trim()}`);
+    if (area && area.trim()) lines.push(`Area: ${area.trim()}`);
+    if (address && address.trim()) lines.push(`Address: ${address.trim()}`);
+    if (note && note.trim()) lines.push(`Note: ${note.trim()}`);
+    const cleanNum = String(whatsappNumber || '9779801032139').replace(/[^\d]/g, '') || '9779801032139';
+    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  if (!import.meta.env.DEV && !import.meta.env.VITE_API_URL) {
+    openWhatsAppUrl(buildWaUrl(null, subtotal, 0));
+    return null;
+  }
+
+  const win = window.open('', '_blank');
+  if (win) {
+    try { win.opener = null; } catch {}
+  }
   let orderNumber = null;
   let serverTotal = subtotal;
   let discount = 0;
@@ -48,23 +82,11 @@ async function submitWhatsAppOrder({ items, subtotal, customerName, phone, area,
     // API offline or timed out: still open WhatsApp immediately
   }
 
-  const lines = [
-    orderNumber ? `Hello Annapurna Suppliers, I would like to place an order (Order #${orderNumber}):` : 'Hello Annapurna Suppliers, I would like to place an order:',
-    '',
-    ...items.map(it => `- ${it.name} x ${it.quantity} (${rs(it.price * it.quantity)})`)
-  ];
-  if (discount > 0) lines.push('', `Coupon Discount: -${rs(discount)}`);
-  lines.push('', `Grand Total: ${rs(serverTotal)}`);
-  if (customerName && customerName.trim()) lines.push(`Name: ${customerName.trim()}`);
-  if (phone && phone.trim()) lines.push(`Phone: ${phone.trim()}`);
-  if (area && area.trim()) lines.push(`Area: ${area.trim()}`);
-  if (note && note.trim()) lines.push(`Note: ${note.trim()}`);
-
-  const waUrl = `https://wa.me/${whatsappNumber || '9779801032139'}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const waUrl = buildWaUrl(orderNumber, serverTotal, discount);
   if (win && !win.closed) {
     win.location.href = waUrl;
   } else {
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    openWhatsAppUrl(waUrl);
   }
   return orderNumber;
 }
