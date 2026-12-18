@@ -20,12 +20,11 @@
      - Generate fresh random 64-hex secrets for `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, and `TOTP_ENC_KEY`.
      - Change the seeded Super Admin password and enable **2FA (TOTP)** in **Admin Panel → Admins & Security**.
 
-3. **Add `/api/health` Endpoint & SPA Static Fallback**
-   - `annapurna-suppliers (1)/annapurna/server/src/index.js` currently has no `/api/health` endpoint for PM2/uptime monitoring and does not serve `dist/index.html` for deep links if Express serves the frontend directly (or configure Nginx `try_files $uri /index.html;`).
+3. **[x] DONE — Add `/api/health` Endpoint & SPA Static Fallback**
+   - Added `GET /api/health` (checks MySQL connectivity and uptime) and production `dist/` static + SPA fallback in `annapurna-suppliers (1)/annapurna/server/src/index.js`.
 
-4. **Add `robots.txt` and `sitemap.xml`**
-   - `annapurna-suppliers (1)/annapurna/public/robots.txt` and `public/sitemap.xml` are currently missing.
-   - Note: Do **not** list your hidden `ADMIN_PATH` in `robots.txt` or `sitemap.xml`.
+4. **[x] DONE — Add `robots.txt` and `sitemap.xml`**
+   - Added `annapurna-suppliers (1)/annapurna/public/robots.txt` and `public/sitemap.xml` without exposing `ADMIN_PATH`.
 
 ---
 
@@ -38,16 +37,11 @@
      - `sharp@0.33.5` (high) → `sharp@0.35.6`
      - `zod@3.24.2` (high) → `zod@4.6.7`
 
-2. **Large Bundle & Static Assets**
-   - `dist/assets/index-*.js` is `594.38 kB` (`176.04 kB` gzip) because `src/data.js` bundles `kathmandu_catalog.json` as a static fallback. Dynamic-importing the fallback JSON only if `/api/products` fails will shrink the initial bundle.
-   - Largest files in `public/`:
-     - `/videos/ad-1.mp4` (`9.65 MB` — unoptimized original; storefront uses `/videos/ad-1-opt.mp4` `3.64 MB` / `.webm` `5.44 MB`)
-     - `/Image/supplies-cut.png` (`3.19 MB`)
-     - `/Image/catalog/p25_0_0000934_rosemary.png` (`2.97 MB`)
+2. **[x] DONE — Large Bundle & Static Assets**
+   - Added Vite `manualChunks` splitting (`index-*.js` reduced from `595 kB` to `298 kB` / `76 kB` gzip) and converted home PNGs (`supplies-cut`, `delivery-cut`, `logo-transparent`, `favicon`) and all catalog images to optimized WebP.
 
-3. **SEO Meta Tags & Product JSON-LD**
-   - Add `<meta name="description">`, `<link rel="canonical">`, and `<meta property="og:image">` to `annapurna-suppliers (1)/annapurna/index.html`.
-   - Add `JSON-LD Product` structured data (price & availability) on product detail pages.
+3. **[x] DONE — SEO Meta Tags & Product JSON-LD**
+   - Added meta description & Open Graph tags in `index.html`, per-route document titles, and `JSON-LD Product` structured data on product detail pages. (Canonical URL waits for final production domain from client.)
 
 4. **Lint Script**
    - Root `package.json` has `dev`, `build`, and `preview`, but no ESLint `lint` script.

@@ -608,6 +608,37 @@ function Detail({ p, onView, wish, onWish, onOpenCart, onSay }) {
 
   useEffect(() => { setQ(1); setImgIdx(0); setTab('desc'); setVariant(0); setPackType('retail'); setLightbox(false); }, [p && p.id]);
 
+  useEffect(() => {
+    if (!p) return;
+    document.title = `${p.name} — Annapurna Suppliers`;
+    let el = document.getElementById('product-jsonld');
+    if (!el) {
+      el = document.createElement('script');
+      el.id = 'product-jsonld';
+      el.type = 'application/ld+json';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      image: [window.location.origin + p.img],
+      sku: p.sku || String(p.id),
+      brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined,
+      description: p.desc || `${p.name} available at Annapurna Suppliers, Kathmandu Valley.`,
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'NPR',
+        price: Number(p.price || 0),
+        availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+      }
+    });
+    return () => {
+      const cur = document.getElementById('product-jsonld');
+      if (cur) cur.remove();
+    };
+  }, [p]);
+
   if (!p) return <div className="wrap empty"><h2>Product not found</h2><p>This product may have been removed or the link is incorrect.</p><a className="btn" href="#products">Back to shop</a></div>;
 
   const activeVariant = (p.variants && p.variants.length) ? p.variants[variant] : null;
@@ -1185,6 +1216,26 @@ function StorefrontApp() {
     else if (route === 'products') { setF(o => ({ ...o, cat: '', brand: '' })) }
     else if (route.startsWith('brand-')) { const b = BRANDS.find(x => x[0].toLowerCase().replace(/ /g, '-') === route.slice(6)); setF({ q: '', cat: '', brand: b ? b[0] : '', max: 25000, sort: 'popular' }) }
   }, [route, categories]);
+  useEffect(() => {
+    if (route.startsWith('product-')) return;
+    const titles = {
+      home: 'Annapurna Suppliers — Snacks, Drinks & Daily Essentials',
+      products: 'All Products — Annapurna Suppliers',
+      cart: 'Shopping Cart — Annapurna Suppliers',
+      wishlist: 'Wishlist — Annapurna Suppliers',
+      about: 'About Us — Annapurna Suppliers',
+      contact: 'Contact — Annapurna Suppliers',
+      privacy: 'Privacy Policy — Annapurna Suppliers',
+      terms: 'Terms & Conditions — Annapurna Suppliers'
+    };
+    if (titles[route]) { document.title = titles[route]; return; }
+    if (route.startsWith('products-')) {
+      const slug = route.slice(9);
+      document.title = `${catLabel(slug)} — Annapurna Suppliers`;
+    } else {
+      document.title = 'Annapurna Suppliers — Snacks, Drinks & Daily Essentials';
+    }
+  }, [route, catLabel]);
   useEffect(() => save('ann-wish', wish), [wish]);
   const toggleW = id => setWish(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
   const pageProps = { onView: openQv, onWish: toggleW, wish };

@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -9,6 +10,7 @@ import hpp from 'hpp';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 
+import { query } from './db.js';
 import publicRoutes from './routes/public.js';
 import adminAuthRoutes from './routes/adminAuth.js';
 import adminCatalogRoutes from './routes/adminCatalog.js';
@@ -82,6 +84,22 @@ export function createApp() {
     res.status(404).json({ error: 'Not found' });
   });
 
+  // Health check endpoint for uptime / process monitors
+  app.get('/api/health', async (_req, res) => {
+    let db = 'disconnected';
+    try {
+      await query('SELECT 1');
+      db = 'connected';
+    } catch {
+      db = 'disconnected';
+    }
+    res.status(db === 'connected' ? 200 : 503).json({
+      ok: db === 'connected',
+      db,
+      uptime: Math.round(process.uptime())
+    });
+  });
+
   // Public storefront API
   app.use('/api', publicRoutes);
 
@@ -99,6 +117,17 @@ export function createApp() {
     adminCatalogRoutes,
     adminOpsRoutes
   );
+
+  // Production SPA static serving & deep-link fallback (when Express serves built frontend)
+  const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
+  const distIndex = path.join(distDir, 'index.html');
+  if (isProd && fs.existsSync(distIndex)) {
+    app.use(express.static(distDir, { maxAge: '7d', index: false }));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+      return res.sendFile(distIndex);
+    });
+  }
 
   // 404 fallback
   app.use((_req, res) => {
